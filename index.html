@@ -3629,6 +3629,38 @@
     }
     @media (max-width: 560px) { .xmas-strip .xs-full { display: none; } .xmas-strip .xs-short { display: inline; } }
     @media (prefers-reduced-motion: reduce) { .xmas-baubles .xb { animation: none; } }
+    /* ===== Christmas 2026 additions (2 Dec 2026) =====
+       1. .xmas-sleigh: a small gold Santa sleigh that crosses the top of the screen now and then (script at the end of <body>).
+       2. Extra Mondays notice (open Mon 14 and Mon 21 Dec 2026): .xmas-note (corner card), plus a line in the Christmas ribbon
+          and the Christmas hours note. The head script adds "xmas-one" from 15 Dec (only Monday 21 left) and "xmas-done"
+          from 22 Dec (both Mondays past), so the wording updates itself with no upload. */
+    .xmas-sleigh { position: fixed; top: 84px; left: 0; z-index: 950; width: clamp(112px, 13vw, 180px); display: none; pointer-events: none; color: #D4B877; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.55)) drop-shadow(0 0 6px rgba(232,212,154,0.35)); will-change: transform; }
+    .xmas-sleigh svg { display: block; width: 100%; height: auto; overflow: visible; }
+    html.xmas .xmas-sleigh.is-flying { display: block; animation: xmasFly 19s linear forwards; }
+    @keyframes xmasFly {
+      0% { transform: translate3d(-110%, 6px, 0) rotate(-3deg); opacity: 0; }
+      5% { opacity: 0.94; }
+      25% { transform: translate3d(25vw, -10px, 0) rotate(-3deg); }
+      50% { transform: translate3d(50vw, 4px, 0) rotate(-2deg); }
+      75% { transform: translate3d(75vw, -12px, 0) rotate(-3deg); }
+      95% { opacity: 0.94; }
+      100% { transform: translate3d(calc(100vw + 12%), -2px, 0) rotate(-3deg); opacity: 0; }
+    }
+    .xmp-one { display: none; }
+    html.xmas-one .xmp-both { display: none; }
+    html.xmas-one .xmp-one { display: inline; }
+    html.xmas-done .xmp-both, html.xmas-done .xmp-one, html.xmas-done .xmas-mondays { display: none; }
+    .xmas-note { position: fixed; z-index: 1500; right: 20px; bottom: 20px; width: min(350px, calc(100% - 40px)); padding: 20px 46px 20px 22px; background: linear-gradient(135deg, #56101d 0%, #7d1a2b 100%); border: 1px solid rgba(232,212,154,0.55); border-radius: 18px; box-shadow: 0 18px 50px rgba(0,0,0,0.35); color: #f6e7c1; transform: translateY(24px); opacity: 0; visibility: hidden; transition: transform 0.5s cubic-bezier(0.2,0.8,0.2,1), opacity 0.5s, visibility 0s 0.5s; }
+    .xmas-note.is-open { transform: none; opacity: 1; visibility: visible; transition-delay: 0s; }
+    .xmas-note__close { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; border: 0; border-radius: 50%; background: transparent; color: #f6e7c1; font-size: 15px; cursor: pointer; }
+    .xmas-note__close:hover { background: rgba(255,255,255,0.1); }
+    .xmas-note__eyebrow { display: block; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #E8D49A; }
+    .xmas-note__title { margin: 6px 0 4px; font-family: 'New York', ui-serif, Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 400; font-size: 1.3rem; line-height: 1.2; color: #fbeecb; }
+    .xmas-note__text { margin: 0 0 12px; font-size: 0.88rem; line-height: 1.5; }
+    .xmas-note__link { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 980px; background: #E8D49A; color: #56101d; font-size: 0.86rem; font-weight: 600; transition: background 0.2s ease; }
+    .xmas-note__link:hover { background: #fbeecb; }
+    @media (max-width: 560px) { .xmas-note { right: 12px; left: 12px; bottom: 12px; width: auto; padding: 18px 44px 18px 18px; } }
+    @media (prefers-reduced-motion: reduce) { .xmas-note { transition: none; } }
     /* 11 Nov 2026 fix (not part of the Christmas theme, keep it): on phones narrower than 400px the award line (312px, no wrap) plus the
        paddings forced the hero column to 400px, so the hero text sat about 12px right of centre and was clipped. */
     @media (max-width: 768px) { .hero { grid-template-columns: minmax(0, 1fr); } }
@@ -3712,6 +3744,9 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 (function(){ var m = /[?&]xmas=(on|closed|after|off)\b/.exec(location.search), n = Date.now(), d = document.documentElement,
   x = n < new Date(2026, 11, 27).getTime(), h = n >= new Date(2026, 11, 24).getTime() && n < new Date(2027, 0, 12).getTime();
   if (m) { x = m[1] === 'on' || m[1] === 'closed'; h = m[1] === 'closed' || m[1] === 'after'; }
+  var mo = /[?&]mon=(one|done)\b/.exec(location.search);   /* 2 Dec 2026: extra Mondays wording. "xmas-one" from 15 Dec (only Mon 21 left), "xmas-done" from 22 Dec. Preview: ?mon=one or ?mon=done */
+  if ((mo && mo[1] === 'one') || (!mo && n >= new Date(2026, 11, 15).getTime() && n < new Date(2026, 11, 22).getTime())) d.classList.add('xmas-one');
+  if ((mo && mo[1] === 'done') || (!mo && n >= new Date(2026, 11, 22).getTime())) d.classList.add('xmas-done');
   if (x) d.classList.add('xmas'); if (h) d.classList.add('hols'); })();</script>
 </head>
 
@@ -3747,6 +3782,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <div class="xmas-strip" role="note" aria-label="Christmas at Hair Avenue">
 <span class="xmas-strip__lead"><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6z"/></svg><span class="xmas-open"><span class="xs-full">Christmas at Hair Avenue</span><span class="xs-short">Christmas hours</span></span><span class="xmas-shut">Christmas break</span></span>
 <span class="xmas-strip__note"><span class="xmas-open"><span class="xs-full">December is filling fast &#183; </span>Open until <span class="xs-full">Wednesday 23 December</span><span class="xs-short">Wed 23 Dec</span></span><span class="xmas-shut">We reopen <span class="xs-full">Tuesday 12 January</span><span class="xs-short">Tue 12 Jan</span></span></span>
+<span class="xmas-strip__note xmas-open xmas-mondays"><span class="xmp-both"><span class="xs-full">Now also open Monday 14 &amp; 21 December</span><span class="xs-short">Also open Mon 14 &amp; 21 Dec</span></span><span class="xmp-one"><span class="xs-full">Now also open Monday 21 December</span><span class="xs-short">Also open Mon 21 Dec</span></span></span>
 <span class="xmas-strip__links"><a href="#services"><span class="xmas-open"><span class="xs-full">Book your December appointment</span><span class="xs-short">Filling fast: book now</span></span><span class="xmas-shut"><span class="xs-full">Book online for January</span><span class="xs-short">Book for January</span></span><span class="chev" aria-hidden="true">&rsaquo;</span></a><a href="#gift"><span class="xmas-open"><span class="xs-full">Christmas gift vouchers</span><span class="xs-short">Gift vouchers</span></span><span class="xmas-shut">Gift vouchers</span><span class="chev" aria-hidden="true">&rsaquo;</span></a></span>
 <span class="xmas-baubles" aria-hidden="true"><svg viewBox="0 0 150 150"><defs><radialGradient id="xbGold" cx="35%" cy="30%" r="78%"><stop offset="0" stop-color="#fff6dc"/><stop offset="0.32" stop-color="#e8d49a"/><stop offset="0.72" stop-color="#b8924f"/><stop offset="1" stop-color="#7a5c22"/></radialGradient><radialGradient id="xbRed" cx="35%" cy="30%" r="78%"><stop offset="0" stop-color="#e9909c"/><stop offset="0.3" stop-color="#b3384b"/><stop offset="0.74" stop-color="#7d1a2b"/><stop offset="1" stop-color="#450b16"/></radialGradient></defs><g class="xb xb--1"><line x1="34" y1="0" x2="34" y2="60" stroke="#E8D49A" stroke-opacity="0.75" stroke-width="1"/><rect x="30" y="59" width="8" height="6" rx="1.5" fill="#b8924f"/><circle cx="34" cy="85" r="21" fill="url(#xbGold)"/><ellipse cx="27" cy="76" rx="5" ry="8" fill="#ffffff" fill-opacity="0.32" transform="rotate(-28 27 76)"/></g><g class="xb xb--2"><line x1="82" y1="0" x2="82" y2="27" stroke="#E8D49A" stroke-opacity="0.75" stroke-width="1"/><rect x="78.5" y="26" width="7" height="5" rx="1.5" fill="#b8924f"/><circle cx="82" cy="46" r="15.5" fill="url(#xbRed)"/><ellipse cx="77" cy="40" rx="3.6" ry="6" fill="#ffffff" fill-opacity="0.3" transform="rotate(-28 77 40)"/></g><g class="xb xb--3"><line x1="120" y1="0" x2="120" y2="84" stroke="#E8D49A" stroke-opacity="0.75" stroke-width="1"/><rect x="117" y="83" width="6" height="5" rx="1.5" fill="#b8924f"/><circle cx="120" cy="100" r="12.5" fill="url(#xbGold)"/><ellipse cx="116" cy="95" rx="3" ry="5" fill="#ffffff" fill-opacity="0.32" transform="rotate(-28 116 95)"/></g></svg></span>
 </div>
@@ -4952,7 +4988,7 @@ window.addEventListener('load', function() {
 <a class="final-cta__voucher" href="https://www.phorest.com/salon/hairavenue/buy/voucher" target="_blank" rel="noopener">Buy a Gift Voucher<span class="chev" aria-hidden="true">&rsaquo;</span></a>
 </div>
 <p style="margin-top:18px; font-size:0.95rem; color:rgba(255,255,255,0.85); font-style:italic;">Any issues with online booking? Call us on <a href="tel:0449801937" style="color:#E8D49A; font-style:normal; font-weight:700; letter-spacing:0.03em; text-decoration:underline; text-underline-offset:3px; text-shadow:0 0 14px rgba(232,212,154,0.5); padding:6px 4px; display:inline-block;">0449 801 937</a> — we're happy to help.</p>
-<p class="xmas-hours"><strong>Christmas hours</strong>Our last day before Christmas is Wednesday 23 December. We&#8217;re closed from Thursday 24 December and reopen on Tuesday 12 January.</p>
+<p class="xmas-hours"><strong>Christmas hours</strong><span class="xmas-mondays"><span class="xmp-both">We&#8217;re also open Monday 14 and Monday 21 December for extra pre-Christmas appointments. </span><span class="xmp-one">We&#8217;re also open Monday 21 December for extra pre-Christmas appointments. </span></span>Our last day before Christmas is Wednesday 23 December. We&#8217;re closed from Thursday 24 December and reopen on Tuesday 12 January.</p>
 </div>
 <div class="final-cta__info reveal">
 <div class="final-cta__info-item">
@@ -5800,6 +5836,14 @@ window.addEventListener('load', function() {
     window.addEventListener('resize', upd); upd(); }
 })();
 </script>
+<div class="xmas-sleigh" aria-hidden="true"><svg viewBox="0 0 600 160" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><defs><g id="xsDeer"><path stroke-width="5" d="M104 58 C114 62 124 70 134 80 M98 60 C110 60 120 62 132 66 M46 62 C36 70 26 78 14 84 M54 64 C44 74 38 82 30 92"/><path fill="currentColor" stroke="none" d="M30 44 C50 40 72 38 92 38 C104 34 114 22 122 12 C126 10 130 10 130 10 C140 12 148 18 152 22 C150 26 140 28 130 28 L126 28 C124 34 116 42 108 50 C104 56 100 60 100 62 C86 68 60 68 44 64 C36 62 30 54 30 44 Z M124 12 L119 1 L129 8 Z M31 45 L21 39 L28 50 Z"/><path stroke-width="2.4" d="M130 9 C130 0 126 -8 118 -14 M127 -2 L134 -9 M123 -8 L114 -10 M129 3 L137 0"/><path stroke-width="1.8" d="M135 10 C137 2 135 -6 128 -12 M134 0 L140 -6 M131 -6 L124 -8"/></g></defs><use href="#xsDeer" x="396" y="22"/><use href="#xsDeer" x="236" y="42"/><g transform="translate(110 66)"><path stroke-width="3.2" d="M4 56 C0 64 6 72 14 72 L102 72 C112 72 118 66 118 58 C118 52 112 50 110 54"/><path stroke-width="2.6" d="M30 63 L30 72 M92 63 L92 72"/><path fill="currentColor" stroke="none" d="M16 12 C8 8 2 16 8 20 C14 24 16 30 16 38 L16 63 L100 63 L100 40 L30 40 C24 40 20 36 20 30 L20 22 C20 16 20 14 16 12 Z M26 63 L26 48 C26 38 36 34 42 40 L44 63 Z M48 63 L48 46 C48 34 56 28 64 28 C74 28 80 34 80 46 L80 63 Z M59 19 C59 9 67 4 78 7 L75 11 C68 9 63 13 62 21 Z"/><path stroke-width="3" d="M100 63 L100 46 C100 40 108 38 112 42 C116 46 112 52 108 50"/><circle fill="currentColor" stroke="none" cx="66" cy="21" r="7.5"/><circle fill="currentColor" stroke="none" cx="78" cy="7" r="3"/><path stroke-width="4.5" d="M76 42 L96 34"/><circle fill="currentColor" stroke="none" cx="96" cy="34" r="3.2"/></g><path stroke-width="1.5" opacity=".9" d="M206 100 C230 94 300 98 340 98 M206 100 C260 80 400 72 500 78"/><path stroke-width="1.6" stroke-dasharray="1.5 9" opacity=".65" d="M112 136 C80 138 50 146 10 142"/><path fill="currentColor" stroke="none" opacity=".85" d="M70 128 l1.3 3.4 3.4 1.3 -3.4 1.3 -1.3 3.4 -1.3 -3.4 -3.4 -1.3 3.4 -1.3z M36 146 l1 2.6 2.6 1 -2.6 1 -1 2.6 -1 -2.6 -2.6 -1 2.6 -1z M90 146 l.8 2 2 .8 -2 .8 -.8 2 -.8 -2 -2 -.8 2 -.8z"/></svg></div>
+<aside class="xmas-note xmas-mondays" id="xmasNote" aria-label="Extra Mondays before Christmas" hidden>
+<button class="xmas-note__close" type="button" aria-label="Close">&#10005;</button>
+<span class="xmas-note__eyebrow">By popular demand</span>
+<p class="xmas-note__title"><span class="xmp-both">Open Monday 14 &amp; 21 December</span><span class="xmp-one">Open Monday 21 December</span></p>
+<p class="xmas-note__text"><span class="xmp-both">Two extra days</span><span class="xmp-one">One extra day</span> to get in before Christmas. Book now before <span class="xmp-both">they fill</span><span class="xmp-one">it fills</span> up.</p>
+<a class="xmas-note__link" href="#services">Book now <span class="chev" aria-hidden="true">&rsaquo;</span></a>
+</aside>
 <script>/* Christmas theme (11 Nov 2026): slow gold flecks in the hero panel. Runs only while <html> has the class "xmas" and the visitor has not asked for reduced motion; pauses when the hero is off screen or the tab is hidden. */
 (function(){
   if (!document.documentElement.classList.contains('xmas')) return;
@@ -5824,6 +5868,37 @@ window.addEventListener('load', function() {
   window.addEventListener('resize', size);
   document.addEventListener('visibilitychange', function(){ if (document.hidden) stop(); else start(); });
   if ('IntersectionObserver' in window) { new IntersectionObserver(function(es){ visible = es[0].isIntersecting; if (visible) start(); else stop(); }).observe(panel); } else { start(); }
+})();</script>
+<script>/* Santa flyover (2 Dec 2026): a small gold sleigh crosses the top of the screen about once a minute, with the last flight on Christmas Day (25 Dec 2026).
+   Runs only while <html> has the class "xmas", not for visitors who prefer reduced motion, and never while the tab is hidden.
+   Preview: add ?sleigh=now to the address to see a flight straight away, then one every 20 seconds. */
+(function(){
+  var el = document.querySelector('.xmas-sleigh'); if (!el || !document.documentElement.classList.contains('xmas')) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var demo = /[?&]sleigh=now\b/.test(location.search), timer = 0;
+  if (!demo && Date.now() >= new Date(2026, 11, 26).getTime()) return;
+  var nav = document.getElementById('nav'), strip = document.querySelector('.xmas-strip');
+  function fly(){ var y = (nav ? nav.getBoundingClientRect().height : 70) + (strip && strip.offsetParent ? strip.getBoundingClientRect().height : 0) + 6;
+    el.style.top = y + 'px'; el.classList.remove('is-flying'); void el.offsetWidth; el.classList.add('is-flying'); }
+  function next(first){ clearTimeout(timer); var wait = demo ? (first ? 300 : 20000) : (first ? 6000 : 45000 + Math.random() * 30000);
+    timer = setTimeout(function(){ if (!document.hidden) fly(); next(false); }, wait); }
+  el.addEventListener('animationend', function(){ el.classList.remove('is-flying'); });
+  document.addEventListener('visibilitychange', function(){ if (document.hidden) { clearTimeout(timer); el.classList.remove('is-flying'); } else { next(true); } });
+  next(true);
+})();</script>
+<script>/* Extra Mondays notice (2 Dec 2026): the corner card (#xmasNote) appears once per visit, 3 seconds after the home page loads,
+   until the end of Monday 21 Dec 2026 (the head script adds "xmas-done" from 22 Dec). Preview: ?mondays=on shows it every time straight away; ?mondays=off hides it. */
+(function(){
+  var m = /[?&]mondays=(on|off)\b/.exec(location.search); if (m && m[1] === 'off') return;
+  if (document.documentElement.classList.contains('xmas-done') && !m) return;
+  var box = document.getElementById('xmasNote'); if (!box) return;
+  var key = 'ha-mondays-2026', seen = false; try { seen = !!sessionStorage.getItem(key); } catch (e) {}
+  if (seen && !m) return;
+  function open(){ box.hidden = false; void box.offsetWidth; box.classList.add('is-open'); try { sessionStorage.setItem(key, '1'); } catch (e) {} }
+  function close(){ box.classList.remove('is-open'); setTimeout(function(){ box.hidden = true; }, 500); }
+  box.addEventListener('click', function(e){ if (e.target.closest('.xmas-note__close, .xmas-note__link')) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && box.classList.contains('is-open')) close(); });
+  setTimeout(open, m ? 400 : 3000);
 })();</script>
 <script>
 /* Our Work rail: the two arrows move it along; on a phone it is swiped */
