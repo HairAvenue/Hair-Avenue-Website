@@ -3657,6 +3657,7 @@
     .xmas-note__eyebrow { display: block; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #E8D49A; }
     .xmas-note__title { margin: 6px 0 4px; font-family: 'New York', ui-serif, Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 400; font-size: 1.3rem; line-height: 1.2; color: #fbeecb; }
     .xmas-note__text { margin: 0 0 12px; font-size: 0.88rem; line-height: 1.5; }
+    .xmas-note__text strong { font-weight: 600; color: #fbeecb; }
     .xmas-note__link { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 980px; background: #E8D49A; color: #56101d; font-size: 0.86rem; font-weight: 600; transition: background 0.2s ease; }
     .xmas-note__link:hover { background: #fbeecb; }
     @media (max-width: 560px) { .xmas-note { right: 12px; left: 12px; bottom: 12px; width: auto; padding: 18px 44px 18px 18px; } }
@@ -5840,8 +5841,8 @@ window.addEventListener('load', function() {
 <aside class="xmas-note xmas-mondays" id="xmasNote" aria-label="Extra Mondays before Christmas" hidden>
 <button class="xmas-note__close" type="button" aria-label="Close">&#10005;</button>
 <span class="xmas-note__eyebrow">By popular demand</span>
-<p class="xmas-note__title"><span class="xmp-both">Open Monday 14 &amp; 21 December</span><span class="xmp-one">Open Monday 21 December</span></p>
-<p class="xmas-note__text"><span class="xmp-both">Two extra days</span><span class="xmp-one">One extra day</span> to get in before Christmas. Book now before <span class="xmp-both">they fill</span><span class="xmp-one">it fills</span> up.</p>
+<p class="xmas-note__title"><span class="xmp-both">Two extra days before Christmas</span><span class="xmp-one">One extra day before Christmas</span></p>
+<p class="xmas-note__text">We&#8217;re now opening <strong><span class="xmp-both">Monday 14 and Monday 21 December</span><span class="xmp-one">Monday 21 December</span></strong> so you can get in before Christmas. Book now before <span class="xmp-both">they fill</span><span class="xmp-one">it fills</span> up.</p>
 <a class="xmas-note__link" href="#services">Book now <span class="chev" aria-hidden="true">&rsaquo;</span></a>
 </aside>
 <script>/* Christmas theme (11 Nov 2026): slow gold flecks in the hero panel. Runs only while <html> has the class "xmas" and the visitor has not asked for reduced motion; pauses when the hero is off screen or the tab is hidden. */
