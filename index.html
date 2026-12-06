@@ -3662,6 +3662,103 @@
     .xmas-note__link:hover { background: #fbeecb; }
     @media (max-width: 560px) { .xmas-note { right: 12px; left: 12px; bottom: 12px; width: auto; padding: 18px 44px 18px 18px; } }
     @media (prefers-reduced-motion: reduce) { .xmas-note { transition: none; } }
+    /* ===== "Ask me anything" assistant (6 Dec 2026): chat window ===== */
+    .nav__ask-txt { display: none; }
+    @media (min-width: 1025px) { .nav__search { width: auto; padding: 0 10px 0 8px; gap: 7px; } .nav__ask-txt { display: inline; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.03em; } }
+    .gsearch__ask { flex: 0 0 auto; border: 0; border-radius: 980px; background: #2E7D42; color: #fff; font: inherit; font-weight: 600; font-size: 0.84rem; padding: 8px 16px; cursor: pointer; transition: background 0.2s ease; }
+    .gsearch__ask:hover { background: #388E4C; }
+    .gsearch__row--ask .gsearch__chip { background: #2E7D42; color: #fff; border-color: #2E7D42; }
+    .gsearch__row--ask.is-primary { background: rgba(46,125,66,0.07); }
+    .gsearch__row--ask .gsearch__row-desc { white-space: normal; }
+    .ask__chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 14px 12px; }
+    .ask__chip, .askbar__chip { border: 1px solid rgba(201,169,110,0.55); background: #fff; color: #1d1d1f; border-radius: 980px; padding: 8px 14px; font-size: 0.82rem; line-height: 1.3; cursor: pointer; font-family: inherit; text-align: left; transition: background 0.2s ease; }
+    .ask__chip:hover, .askbar__chip:hover { background: rgba(201,169,110,0.13); }
+    /* the chat window: a corner window on desktop, the whole screen on phones */
+    .chat { position: fixed; z-index: 1600; right: 20px; bottom: 20px; width: 392px; max-width: calc(100vw - 40px); height: min(640px, calc(100vh - 110px)); height: min(640px, calc(100dvh - 110px)); display: flex; flex-direction: column; margin: 0; padding: 0; background: #f7f4ec; border: 1px solid rgba(201,169,110,0.65); border-radius: 20px; box-shadow: 0 30px 80px rgba(0,0,0,0.42); overflow: hidden; text-align: left; visibility: hidden; opacity: 0; transform: translateY(18px) scale(0.97); transform-origin: 100% 100%; transition: opacity 0.22s ease, transform 0.3s cubic-bezier(0.2,0.8,0.2,1), visibility 0s linear 0.3s; }
+    .chat.is-open { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+    .chat__head { flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 14px 10px 14px 16px; background: linear-gradient(135deg, #1f4a2b 0%, #142a18 100%); border-bottom: 2px solid #C9A96E; color: #fdfcf9; }
+    .chat__logo { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: rgba(232,212,154,0.12); border: 1px solid rgba(232,212,154,0.65); }
+    .chat__logo svg { width: 18px; height: 18px; fill: #E8D49A; }
+    .chat__id { flex: 1; min-width: 0; }
+    .chat__name { font-family: 'New York', ui-serif, Georgia, 'Times New Roman', serif; font-style: italic; font-size: 1.28rem; line-height: 1.1; color: #fdfcf9; }
+    .chat__sub { display: flex; align-items: center; gap: 7px; margin-top: 4px; font-size: 0.72rem; letter-spacing: 0.02em; color: rgba(253,252,249,0.8); }
+    .chat__sub i { flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background: #6fdc8c; box-shadow: 0 0 0 3px rgba(111,220,140,0.2); }
+    .chat__hbtn { flex: 0 0 auto; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: rgba(253,252,249,0.82); cursor: pointer; padding: 0; transition: background 0.2s ease, color 0.2s ease; }
+    .chat__hbtn:hover { background: rgba(253,252,249,0.14); color: #fff; }
+    .chat__hbtn svg { width: 18px; height: 18px; }
+    .chat__log { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 12px; padding: 16px 14px 12px; }
+    .chat__msg { display: flex; align-items: flex-start; gap: 8px; }
+    .chat__msg--user { justify-content: flex-end; }
+    .chat__av { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #142a18; }
+    .chat__av svg { width: 12px; height: 12px; fill: #E8D49A; }
+    .chat__col { flex: 0 1 auto; min-width: 0; max-width: calc(100% - 36px); display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+    .chat__col.has-cards { flex: 1 1 auto; }
+    .chat__bubble { margin: 0; padding: 10px 14px; border-radius: 18px; font-size: 0.92rem; line-height: 1.5; color: #1d1d1f; overflow-wrap: anywhere; }
+    .chat__msg--bot .chat__bubble { background: #fff; border: 1px solid rgba(201,169,110,0.38); border-top-left-radius: 6px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+    .chat__msg--user .chat__bubble { max-width: 82%; background: #2E7D42; color: #fff; border-bottom-right-radius: 6px; white-space: pre-wrap; }
+    .chat__bubble p { margin: 0 0 8px; font-size: inherit; line-height: inherit; color: inherit; }
+    .chat__bubble p:last-child { margin-bottom: 0; }
+    .chat__bubble p.chat__hello { font-family: 'New York', ui-serif, Georgia, 'Times New Roman', serif; font-style: italic; font-size: 1.16rem; line-height: 1.3; margin-bottom: 5px; }
+    .chat__typing { padding: 4px 0; }
+    .chat__chips { display: flex; flex-wrap: wrap; gap: 8px; padding-left: 36px; }
+    .chat__chips .ask__chip { border-radius: 16px; }
+    .ask__card { align-self: stretch; display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 14px; border: 1px solid rgba(201,169,110,0.5); border-radius: 14px; background: #fff; }
+    .ask__card-main { flex: 1; min-width: 0; }
+    .ask__card-name { font-weight: 600; font-size: 0.9rem; line-height: 1.3; color: #1d1d1f; }
+    .ask__card-price { font-size: 0.78rem; line-height: 1.35; color: #6e6e73; margin-top: 2px; }
+    .ask__card .btn, .ask__links .btn { padding: 9px 16px; font-size: 0.82rem; flex: 0 0 auto; }
+    .ask__links { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; }
+    .ask__links a:not(.btn) { color: #2E7D42; font-weight: 600; font-size: 0.88rem; text-decoration: none; }
+    .ask__links a:not(.btn):hover { text-decoration: underline; text-underline-offset: 3px; }
+    .ask__more { display: inline-block; font-size: 0.85rem; font-weight: 600; color: #2E7D42; text-decoration: none; padding-left: 2px; }
+    .ask__more:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .ask__dot { display: inline-block; width: 7px; height: 7px; margin: 0 2px; border-radius: 50%; background: #C9A96E; animation: askPulse 1s ease-in-out infinite; }
+    .ask__dot:nth-child(2) { animation-delay: 0.2s; } .ask__dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes askPulse { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+    .chat__form { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; margin: 0; padding: 10px 12px 8px; background: #fdfcf9; border-top: 1px solid rgba(201,169,110,0.35); }
+    .chat__form input { flex: 1; min-width: 0; height: 44px; margin: 0; padding: 0 16px; border: 1px solid rgba(201,169,110,0.55); border-radius: 980px; background: #fff; outline: none; font: inherit; font-size: 0.95rem; color: #1d1d1f; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+    .chat__form input::placeholder { color: #a9a9ad; }
+    .chat__form input:focus { border-color: #2E7D42; box-shadow: 0 0 0 3px rgba(46,125,66,0.14); }
+    .chat__send { flex: 0 0 auto; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #2E7D42; color: #fff; cursor: pointer; padding: 0; transition: background 0.2s ease, opacity 0.2s ease; }
+    .chat__send:hover { background: #388E4C; }
+    .chat__send:disabled { opacity: 0.45; cursor: default; }
+    .chat__send svg { width: 19px; height: 19px; }
+    .chat__fine { flex: 0 0 auto; margin: 0; padding: 0 16px 10px; background: #fdfcf9; font-size: 0.66rem; line-height: 1.45; color: #8a948b; text-align: center; }
+    .chat__fine a { color: #6e7e6f; }
+    .askbar { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 14px 32px; align-items: center; max-width: 1040px; margin: 0 auto 26px; padding: 22px 26px 20px; background: rgba(253,252,249,0.97); border: 1px solid rgba(201,169,110,0.55); border-radius: 18px; box-shadow: 0 18px 50px rgba(0,0,0,0.25); }
+    .askbar__eyebrow { display: block; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #a8894f; }
+    .askbar__title { display: block; margin-top: 3px; font-family: 'New York', ui-serif, Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 400; font-size: 1.5rem; line-height: 1.2; color: #1d1d1f; }
+    .askbar__form { display: flex; gap: 8px; align-items: center; background: #fff; border: 1px solid rgba(201,169,110,0.5); border-radius: 980px; padding: 6px 6px 6px 18px; }
+    .askbar__form input { flex: 1; min-width: 0; border: 0; background: none; outline: none; font: inherit; font-size: 0.95rem; color: #1d1d1f; }
+    .askbar__form input::placeholder { color: #a9a9ad; }
+    .askbar__btn { border: 0; border-radius: 980px; background: #2E7D42; color: #fff; font: inherit; font-weight: 600; font-size: 0.88rem; padding: 11px 22px; cursor: pointer; transition: background 0.2s ease; }
+    .askbar__btn:hover { background: #388E4C; }
+    .askbar__chips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+    .askfab { position: fixed; z-index: 1200; right: 20px; bottom: 20px; display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px 12px 14px; border: 1.5px solid #C9A96E; border-radius: 980px; background: #2E7D42; color: #fff; font: inherit; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 12px 32px rgba(0,0,0,0.3); transform: translateY(16px); opacity: 0; transition: transform 0.5s cubic-bezier(0.2,0.8,0.2,1), opacity 0.5s, background 0.2s ease; }
+    .askfab.is-in { transform: none; opacity: 1; }
+    .askfab:hover { background: #388E4C; }
+    .askfab__ico { width: 17px; height: 17px; fill: #E8D49A; flex: 0 0 auto; }
+    html.chat-open .askfab { opacity: 0; transform: translateY(16px); pointer-events: none; visibility: hidden; }
+    html.has-askfab .xmas-note { bottom: 86px; }
+    html.chat-open .xmas-note { visibility: hidden !important; }
+    .faq-ask { -webkit-appearance: none; appearance: none; background: none; border: 0; padding: 0; margin: 0; font: inherit; color: #2E7D42; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer; }
+    .faq-ask:hover { text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 760px) {
+      .askbar { grid-template-columns: 1fr; gap: 12px; padding: 18px 16px 16px; margin: 0 0 20px; }
+      .askbar__title { font-size: 1.3rem; }
+      .askbar__chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 4px; scrollbar-width: none; }
+      .askbar__chips::-webkit-scrollbar { display: none; }
+      .askbar__chip { flex: 0 0 auto; white-space: nowrap; }
+    }
+    @media (max-width: 640px) {
+      .chat { top: 0; right: 0; bottom: auto; left: 0; width: auto; max-width: none; height: 100vh; height: 100dvh; border: 0; border-radius: 0; transform: translateY(24px); transform-origin: 50% 100%; }
+      .chat__head { padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
+      .chat__form input { font-size: 16px; }   /* under 16px iPhones zoom the page when the box is tapped */
+      .chat__fine { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+    }
+    @media (max-width: 560px) { .askfab { right: 14px; bottom: 14px; padding: 11px 16px 11px 13px; font-size: 0.86rem; } html.has-askfab .xmas-note { bottom: 72px; } }
+    @media (max-width: 400px) { .ask__card { flex-wrap: wrap; } .ask__card .btn { width: 100%; justify-content: center; } }
+    @media (prefers-reduced-motion: reduce) { .askfab, .chat { transition: none; } .ask__dot { animation: none; opacity: 0.6; } }
     /* 11 Nov 2026 fix (not part of the Christmas theme, keep it): on phones narrower than 400px the award line (312px, no wrap) plus the
        paddings forced the hero column to 400px, so the hero text sat about 12px right of centre and was clipped. */
     @media (max-width: 768px) { .hero { grid-template-columns: minmax(0, 1fr); } }
@@ -3765,18 +3862,30 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <li><a class="nav__link" href="/reviews/">Reviews</a></li>
 <li><a class="nav__book" href="#services">Book Now</a></li>
 </ul>
-<button class="nav__search" id="navSearchBtn" aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.4" y2="16.4"></line></svg></button>
+<button class="nav__search" id="navSearchBtn" aria-label="Search, or ask me anything"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.4" y2="16.4"></line></svg><span class="nav__ask-txt">Ask us</span></button>
 <a class="nav__book nav__book--persistent" href="#services">View Services</a>
 <label aria-label="Toggle navigation menu" class="nav__toggle" for="navToggleChk" id="navToggle">
 <span></span><span></span><span></span>
 </label>
 </div>
 </nav>
-<div class="gsearch" id="gsearch" role="dialog" aria-modal="true" aria-label="Site search">
+<div class="gsearch" id="gsearch" role="dialog" aria-modal="true" aria-label="Search, or ask me anything">
 <div class="gsearch__panel">
-<div class="gsearch__inputrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.4" y2="16.4"></line></svg><input id="gsearchInput" type="search" placeholder="Search services, guides, pages&#8230;" autocomplete="off" aria-label="Search the site"/><button class="gsearch__close" id="gsearchClose" aria-label="Close search">&#10005;</button></div>
+<div class="gsearch__inputrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.4" y2="16.4"></line></svg><input id="gsearchInput" type="search" placeholder="Ask me anything" autocomplete="off" aria-label="Search the site, or ask me anything" maxlength="600"/><button class="gsearch__ask" id="gsearchAsk" type="button">Ask</button><button class="gsearch__close" id="gsearchClose" aria-label="Close">&#10005;</button></div>
 <div class="gsearch__results" id="gsearchResults"></div>
 </div>
+</div>
+<button class="askfab" id="askFab" type="button" aria-label="Chat with us: ask me anything about your hair" aria-controls="askChat" aria-expanded="false"><svg class="askfab__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg><span class="askfab__txt">Ask us</span></button>
+<div class="chat" id="askChat" role="dialog" aria-label="Chat with Hair Avenue">
+<div class="chat__head">
+<span class="chat__logo" aria-hidden="true"><svg viewBox="0 0 24 22"><path d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6z"/></svg></span>
+<div class="chat__id"><div class="chat__name">Hair Avenue</div><div class="chat__sub"><i aria-hidden="true"></i>AI assistant &#183; Braddon, Canberra</div></div>
+<button type="button" class="chat__hbtn" id="askAgain" aria-label="Start again" title="Start again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v4.6h4.6"/></svg></button>
+<button type="button" class="chat__hbtn" id="chatClose" aria-label="Close chat" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div class="chat__log" id="askLog" aria-live="polite"></div>
+<form class="chat__form" id="chatForm" autocomplete="off"><input id="chatInput" type="text" maxlength="600" placeholder="Ask me anything" aria-label="Type your question" enterkeyhint="send"><button type="submit" class="chat__send" id="chatSend" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></button></form>
+<p class="chat__fine">Answers are generated by AI and can be wrong. Prices are &#8220;from&#8221; prices: your stylist confirms the final price. Please don&#8217;t share personal details. Prefer a person? Call <a href="tel:+61449801937">0449 801 937</a>.</p>
 </div>
 
 <header class="hero" id="home">
@@ -3881,6 +3990,11 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <span class="section-label">What We Offer</span>
 </div>
 <h2 class="section-title services-title reveal">Services &amp; <span class="hl hl--light">Pricing</span></h2>
+<div class="askbar reveal" id="askBar">
+<div class="askbar__lead"><span class="askbar__eyebrow">Not sure what to book?</span><span class="askbar__title">Ask us anything about your hair</span></div>
+<form class="askbar__form" id="askBarForm" autocomplete="off"><input id="askBarInput" type="text" maxlength="600" placeholder="Ask me anything about your hair&#8230;" aria-label="Ask us a question about your hair"><button type="submit" class="askbar__btn">Ask</button></form>
+<div class="askbar__chips" id="askBarChips"></div>
+</div>
 <div class="services-card svc-menu reveal">
 <div class="menu-bar" id="menuBar">
 <div class="menu-bar__title" aria-hidden="true">Services &amp; <span class="hl">Pricing</span></div>
@@ -5167,7 +5281,7 @@ window.addEventListener('load', function() {
 <div class="section-header reveal">
 <span class="section-label">Common Questions</span>
 <h2 class="section-title">Frequently Asked Questions</h2>
-<p class="section-subtitle">Everything you need to know before your visit.</p>
+<p class="section-subtitle">Everything you need to know before your visit. Can&#8217;t find it? <button type="button" class="faq-ask" data-ask-open>Ask us<span class="chev" aria-hidden="true">&rsaquo;</span></button></p>
 </div>
 <details class="faq__collapse reveal">
 <summary><span class="faq__collapse-label-closed">Show FAQs</span><span class="faq__collapse-label-open">Hide FAQs</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
@@ -5755,6 +5869,7 @@ window.addEventListener('load', function() {
     res.innerHTML = '';
     q = q.trim().toLowerCase();
     if (!q) {
+      askStarters(res);
       var lbl = document.createElement('div'); lbl.className='gsearch__label'; lbl.textContent='Quick links'; res.appendChild(lbl);
       IDX.filter(function(e){ return e.q; }).forEach(function(e){ res.appendChild(row(e)); });
       return;
@@ -5775,8 +5890,9 @@ window.addEventListener('load', function() {
     [2.5, 2].some(function(lvl){ if (!hits.some(function(h){ return h.m >= lvl; })) return false; hits = hits.filter(function(h){ return h.m >= lvl; }); return true; });
     hits.sort(function(a, b){ return b.s - a.s || a.i - b.i; });
     hits = hits.slice(0, 8);
-    if (!hits.length) { var em = document.createElement('div'); em.className='gsearch__empty'; em.textContent='No matches — try "balayage", "length guide" or "award".'; res.appendChild(em); return; }
+    if (!hits.length) { res.appendChild(askRow(inp.value, true)); return; }
     hits.forEach(function(x){ res.appendChild(row(x.e)); });
+    res.appendChild(askRow(inp.value, false));
   }
   document.getElementById('navSearchBtn').addEventListener('click', open);
   document.getElementById('gsearchClose').addEventListener('click', close);
@@ -5786,6 +5902,128 @@ window.addEventListener('load', function() {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); open(); }
   });
   inp.addEventListener('input', function(){ render(inp.value); });
+
+  /* ===== "Ask me anything" chat (6 Dec 2026). The question goes to /api/ask, a small program on our web host that asks the Claude AI model
+     with our own menu, guides, policies and house rules, and the answer streams back into the chat window. Names, prices and Book now links on
+     the answer cards come from the services menu on this page, never from the model. The search box, the bar under Services & Pricing, the FAQ
+     link and the floating button all open the same chat window. Preview: ?ask=open opens the chat, ?ask=<question> asks it. ===== */
+  var chat = document.getElementById('askChat'), log = document.getElementById('askLog'), cform = document.getElementById('chatForm'), cin = document.getElementById('chatInput'), csend = document.getElementById('chatSend'), askBtn = document.getElementById('gsearchAsk'), fab = document.getElementById('askFab');
+  var PHONE = '0449 801 937', TEL = 'tel:+61449801937', BOOK_ALL = 'https://www.phorest.com/salon/hairavenue/book';
+  var STAR = '<svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6z"/></svg>';
+  var STARTERS = ['My blonde goes brassy after a few weeks. What should I book?', 'I’m about 30% grey. Grey blending or a regrowth tint?', 'How often should I come in for balayage?', 'What should I book for a wedding?'];
+  var hist = [], busy = false, ctrl = null, lastFocus = null, vv = window.visualViewport;
+  function el(t, c, txt){ var e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; }
+  function ga(name, data){ if (typeof gtag === 'function') { try { gtag('event', name, data || {}); } catch (e) {} } }
+  function nn(x){ return (x || '').toLowerCase().replace(/[’']/g, '').replace(/\(.*?\)/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim(); }
+  var MENU = [];
+  document.querySelectorAll('.menu-item').forEach(function(d){
+    var name = d.querySelector('.menu-row__name'), price = d.querySelector('.menu-row__price'), short = d.querySelector('.menu-row__short'), tag = d.querySelector('.menu-row__tag'), a = d.querySelector('.menu-row__book');
+    if (!name || !a) return;
+    MENU.push({ n: name.textContent.replace(/\s+/g, ' ').trim(), dn: d.getAttribute('data-name') || '', p: price ? price.textContent.replace(/\s+/g, ' ').trim() : '', s: short ? short.textContent.replace(/\s+/g, ' ').trim() : '', t: tag ? tag.textContent.trim() : '', u: a.href });
+  });
+  function findService(name){ var k = nn(name), hit = null; if (!k) return null;
+    MENU.some(function(m){ if (nn(m.n) === k || nn(m.dn) === k){ hit = m; return true; } return false; });
+    if (!hit) MENU.some(function(m){ var a = nn(m.n); if (a.indexOf(k) === 0 || k.indexOf(a) === 0){ hit = m; return true; } return false; });
+    return hit; }
+  function phone(){ return !!(window.matchMedia && window.matchMedia('(max-width: 640px)').matches); }
+  function isOpen(){ return chat.classList.contains('is-open'); }
+  function toEnd(){ log.scrollTop = log.scrollHeight; }
+  /* on phones the chat fills the part of the screen the keyboard leaves free */
+  function fit(){ if (vv && phone() && isOpen()) { chat.style.height = vv.height + 'px'; chat.style.top = vv.offsetTop + 'px'; } else { chat.style.height = ''; chat.style.top = ''; } }
+  function setBusy(b){ busy = b; csend.disabled = b; if (b) log.setAttribute('aria-busy', 'true'); else log.removeAttribute('aria-busy'); }
+  function botMsg(){ var m = el('div', 'chat__msg chat__msg--bot'), av = el('span', 'chat__av'); av.innerHTML = STAR; av.setAttribute('aria-hidden', 'true'); m.appendChild(av);
+    var col = el('div', 'chat__col'); col.appendChild(el('div', 'chat__bubble ask__body')); m.appendChild(col); return m; }
+  function welcome(){ log.innerHTML = ''; var m = botMsg(), b = m.querySelector('.ask__body');
+    b.appendChild(el('p', 'chat__hello', 'Welcome to Hair Avenue in Braddon.'));
+    b.appendChild(el('p', null, 'I’m the salon’s AI assistant. Ask me anything about your hair, our services and prices, or what to book.'));
+    log.appendChild(m);
+    var box = el('div', 'chat__chips'); box.id = 'chatChips';
+    STARTERS.forEach(function(q){ var c = el('button', 'ask__chip', q); c.type = 'button'; c.addEventListener('click', function(){ ask(q, 'chip'); }); box.appendChild(c); });
+    log.appendChild(box); log.scrollTop = 0; }
+  function askReset(){ if (ctrl) { try { ctrl.abort(); } catch (e) {} ctrl = null; } setBusy(false); hist = []; welcome(); }
+  function chatOpen(focus){ if (ov.classList.contains('gsearch--open')) close();
+    if (!isOpen()) { lastFocus = document.activeElement; if (lastFocus && ov.contains(lastFocus)) lastFocus = document.getElementById('navSearchBtn');
+      if (!log.firstChild) welcome(); chat.classList.add('is-open'); document.documentElement.classList.add('chat-open'); if (fab) fab.setAttribute('aria-expanded', 'true');
+      if (phone()) document.body.style.overflow = 'hidden'; fit(); }
+    if (focus !== false && !phone()) setTimeout(function(){ cin.focus(); }, 80); }
+  function chatClose(){ if (!isOpen()) return; chat.classList.remove('is-open'); document.documentElement.classList.remove('chat-open'); if (fab) fab.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = ''; fit(); cin.blur();
+    if (lastFocus && lastFocus.focus && document.documentElement.contains(lastFocus)) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} } lastFocus = null; }
+  function askStarters(where){ where.appendChild(el('div', 'gsearch__label', 'Ask me anything')); var box = el('div', 'ask__chips');
+    STARTERS.forEach(function(q){ var b = el('button', 'ask__chip', q); b.type = 'button'; b.addEventListener('click', function(){ ask(q, 'chip'); }); box.appendChild(b); });
+    where.appendChild(box); }
+  function askRow(q, primary){ var a = el('a', 'gsearch__row gsearch__row--ask' + (primary ? ' is-primary' : '')); a.href = '#';
+    var m = el('div', 'gsearch__row-main'); m.appendChild(el('div', 'gsearch__row-title', primary ? 'No matching page — ask us instead' : 'Or ask us'));
+    m.appendChild(el('div', 'gsearch__row-desc', '“' + q.trim() + '”')); a.appendChild(m); a.appendChild(el('span', 'gsearch__chip', 'Ask'));
+    a.addEventListener('click', function(ev){ ev.preventDefault(); ask(q, 'search'); }); return a; }
+  function looksLikeQuestion(q){ var words = q.split(/\s+/).length;
+    return /\?\s*$/.test(q) || words >= 6 || (words >= 3 && /^(how|what|which|should|can|could|is|are|do|does|my|i|i’m|im|will|would|when|where|why|who|help)\b/i.test(q)); }
+  function split(raw, done){ var lines = raw.split('\n'), prose = [], books = [], pages = [], i, L, m;
+    for (i = 0; i < lines.length; i++){ L = lines[i];
+      m = /^\s*(BOOK|PAGE):\s*(.+?)\s*$/.exec(L);
+      if (m) { (m[1] === 'BOOK' ? books : pages).push(m[2]); continue; }
+      if (!done && i === lines.length - 1 && /^\s*(B|BO|BOO|BOOK|P|PA|PAG|PAGE)(:.*)?$/.test(L)) continue;   /* a directive still arriving */
+      prose.push(L); }
+    return { prose: prose.join('\n').trim(), books: books, pages: pages }; }
+  function renderProse(body, text){ body.innerHTML = '';
+    text.split(/\n\s*\n/).forEach(function(p){ p = p.replace(/^\s*[-*•]\s+/mg, '').replace(/\*\*/g, '').replace(/^#+\s*/mg, '').replace(/\s*\n\s*/g, ' ').trim(); if (p) body.appendChild(el('p', null, p)); }); }
+  function card(svc){ var c = el('div', 'ask__card'), main = el('div', 'ask__card-main'); main.appendChild(el('div', 'ask__card-name', svc.n));
+    var pl = [svc.p, svc.t, svc.s].filter(Boolean).join(' · '); if (pl) main.appendChild(el('div', 'ask__card-price', pl));
+    var a = el('a', 'btn btn--primary', 'Book now'); a.href = svc.u; a.target = '_blank'; a.rel = 'noopener';
+    a.addEventListener('click', function(){ ga('ask_book_click', { service: svc.n }); });
+    c.appendChild(main); c.appendChild(a); return c; }
+  function fail(bot, msg){ if (!bot.parentNode) return; renderProse(bot.querySelector('.ask__body'), msg);
+    var col = bot.querySelector('.chat__col'), l = el('div', 'ask__links'), b = el('a', 'btn btn--primary', 'Book online'); b.href = BOOK_ALL; b.target = '_blank'; b.rel = 'noopener'; l.appendChild(b);
+    var c = el('a', null, 'Call ' + PHONE); c.href = TEL; l.appendChild(c); col.appendChild(l); toEnd(); }
+  function finish(bot, raw){ if (!bot.parentNode) return; var r = split(raw, true), body = bot.querySelector('.ask__body'), col = bot.querySelector('.chat__col'); renderProse(body, r.prose);
+    var seen = {}; r.books.slice(0, 3).forEach(function(n){ var svc = findService(n); if (!svc || seen[svc.u]) return; seen[svc.u] = 1; col.classList.add('has-cards'); col.appendChild(card(svc)); });
+    r.pages.slice(0, 2).forEach(function(p){ var parts = p.split('|'), path = parts[0].trim(), label = (parts[1] || path).trim();
+      if (!/^\/[A-Za-z0-9\-_\/.#]*$/.test(path) || path.indexOf('//') !== -1) return;
+      var a = el('a', 'ask__more', label + ' ›'); a.href = path; col.appendChild(a); });
+    if (!r.prose && !r.books.length) fail(bot, 'Sorry, we did not get an answer that time. Please try again, or call us on ' + PHONE + '.');
+    toEnd(); }
+  function ask(q, src){ q = (q || '').trim().slice(0, 600); if (!q) return; chatOpen(false);
+    if (busy) { cin.value = q; return; }   /* one answer at a time: the question waits in the box */
+    var chips = document.getElementById('chatChips'); if (chips && chips.parentNode) chips.parentNode.removeChild(chips);
+    cin.value = ''; ga('ask_question', { ask_source: src || 'chat' });
+    var u = el('div', 'chat__msg chat__msg--user'); u.appendChild(el('div', 'chat__bubble', q)); log.appendChild(u); hist.push({ role: 'user', content: q });
+    var bot = botMsg(), body = bot.querySelector('.ask__body'); body.innerHTML = '<p class="chat__typing"><span class="ask__dot"></span><span class="ask__dot"></span><span class="ask__dot"></span></p>'; log.appendChild(bot);
+    toEnd(); setBusy(true); if (!phone()) setTimeout(function(){ cin.focus(); }, 80);
+    if (!window.fetch || !window.TextDecoder || !window.ReadableStream) { fail(bot, 'Your browser cannot run our assistant. Please call us on ' + PHONE + ' or book online.'); setBusy(false); return; }
+    ctrl = window.AbortController ? new AbortController() : null; var myCtrl = ctrl, raw = '';
+    var timer = setTimeout(function(){ if (myCtrl) myCtrl.abort(); }, 60000);
+    fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: hist.slice(-8), page: location.pathname }), signal: myCtrl ? myCtrl.signal : undefined })
+      .then(function(r){
+        if (!r.ok) { return r.text().then(function(t){ var own = (r.status === 503 || r.status === 429) && t && t.charAt(0) !== '{' && t.length < 400;
+          fail(bot, own ? t : 'Something went wrong on our side. Please try again in a moment, or call us on ' + PHONE + '.'); }); }
+        var rd = r.body.getReader(), dec = new TextDecoder();
+        function pump(){ return rd.read().then(function(x){
+          if (x.done) { raw += dec.decode(); finish(bot, raw); if (bot.parentNode) hist.push({ role: 'assistant', content: raw.slice(0, 600) }); return; }
+          raw += dec.decode(x.value, { stream: true }); var part = split(raw, false); if (part.prose) renderProse(body, part.prose); toEnd(); return pump(); }); }
+        return pump(); })
+      .catch(function(err){ var aborted = err && err.name === 'AbortError';
+        if (aborted && !bot.parentNode) return;
+        fail(bot, aborted ? 'That took too long. Please try again, or call us on ' + PHONE + '.' : 'We could not reach our assistant just now. Please check your connection and try again, or call us on ' + PHONE + '.'); })
+      .then(function(){ clearTimeout(timer); if (ctrl === myCtrl) { ctrl = null; setBusy(false); } }); }
+  /* the search box hands questions to the chat; a plain search term still opens its page */
+  inp.addEventListener('keydown', function(e){ if (e.key !== 'Enter') return; var q = inp.value.trim(); if (!q) return; e.preventDefault();
+    var pageHit = res.querySelector('.gsearch__row:not(.gsearch__row--ask)');
+    if (!pageHit || looksLikeQuestion(q)) { ask(q, 'search'); return; }
+    pageHit.click(); });
+  askBtn.addEventListener('click', function(){ var q = inp.value.trim(); if (q) ask(q, 'search'); else { ga('ask_open', { ask_source: 'search' }); chatOpen(); } });
+  cform.addEventListener('submit', function(e){ e.preventDefault(); var q = cin.value.trim(); if (q && !busy) ask(q, 'chat'); });
+  document.getElementById('askAgain').addEventListener('click', function(){ askReset(); if (!phone()) cin.focus(); });
+  document.getElementById('chatClose').addEventListener('click', chatClose);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && isOpen() && !ov.classList.contains('gsearch--open')) { e.stopPropagation(); chatClose(); } }, true);
+  if (vv) { vv.addEventListener('resize', function(){ fit(); if (isOpen() && phone()) toEnd(); }); vv.addEventListener('scroll', fit); }
+  /* the bar under Services & Pricing, the FAQ link and the floating button */
+  var form = document.getElementById('askBarForm'), fi = document.getElementById('askBarInput'), chips = document.getElementById('askBarChips');
+  if (chips) STARTERS.forEach(function(q){ var b = el('button', 'askbar__chip', q); b.type = 'button'; b.addEventListener('click', function(){ ask(q, 'bar'); }); chips.appendChild(b); });
+  if (form) form.addEventListener('submit', function(e){ e.preventDefault(); var q = fi.value.trim(); fi.value = ''; fi.blur(); if (q) ask(q, 'bar'); else { ga('ask_open', { ask_source: 'bar' }); chatOpen(); } });
+  document.querySelectorAll('[data-ask-open]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); ga('ask_open', { ask_source: 'faq' }); chatOpen(); }); });
+  if (fab) { document.documentElement.classList.add('has-askfab'); setTimeout(function(){ fab.classList.add('is-in'); }, 1200); fab.addEventListener('click', function(){ ga('ask_open', { ask_source: 'fab' }); chatOpen(); }); }
+  var pm = /[?&]ask=([^&]+)/.exec(location.search);
+  if (pm) window.addEventListener('load', function(){ setTimeout(function(){ if (pm[1] === 'open') chatOpen(); else ask(decodeURIComponent(pm[1].replace(/\+/g, ' ')), 'preview'); }, 300); });
 })();
 </script>
 <script>
