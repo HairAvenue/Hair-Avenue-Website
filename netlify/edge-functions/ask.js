@@ -18,7 +18,6 @@ const MAX_MESSAGE_CHARS = 600;      // per visitor message
 const MAX_HISTORY = 8;              // messages kept from the conversation
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX = 20;                // questions per visitor per window (best effort, per edge isolate)
-const PHONE = "0449 801 937";
 const ALLOWED_HOSTS = [/(^|\.)hairavenue\.com\.au$/, /\.netlify\.app$/, /^localhost$/, /^127\.0\.0\.1$/];
 
 const hits = new Map();
@@ -84,7 +83,7 @@ export default async (req, context) => {
   if (!originAllowed(req)) return json({ error: "Forbidden" }, 403);
 
   const ip = (context && context.ip) || req.headers.get("x-nf-client-connection-ip") || req.headers.get("x-forwarded-for") || "unknown";
-  if (rateLimited(ip)) return text(`That is a lot of questions in a row. Please wait a few minutes and try again, or call us on ${PHONE}.`, 429);
+  if (rateLimited(ip)) return text("That is a lot of questions in a row. Please wait a few minutes and try again.", 429);
 
   let body;
   try { body = await req.json(); } catch (_) { return json({ error: "Bad request" }, 400); }
@@ -93,7 +92,7 @@ export default async (req, context) => {
   const page = typeof (body && body.page) === "string" ? body.page.slice(0, 120) : "";
 
   const apiKey = env("ANTHROPIC_API_KEY");
-  if (!apiKey) return text(`Our assistant is not switched on just yet. Please call us on ${PHONE} or book online.`, 503);
+  if (!apiKey) return text("Our assistant is not switched on just yet. You can still book online.", 503);
 
   const client = new Anthropic({ apiKey, baseURL: env("ANTHROPIC_BASE_URL") || undefined, timeout: 30_000, maxRetries: 1 });
 
@@ -119,16 +118,16 @@ export default async (req, context) => {
       const end = () => { if (!closed) { closed = true; controller.close(); } };
       stream.on("text", (delta) => push(delta));
       stream.finalMessage().then((message) => {
-        if (message.stop_reason === "refusal") push(`\n\nI cannot help with that one, but the salon team can: call us on ${PHONE}.`);
+        if (message.stop_reason === "refusal") push("\n\nSorry, I cannot help with that one.");
         else if (message.stop_reason === "max_tokens") push(" …");
         end();
       }).catch((err) => {
         let msg;
-        if (err instanceof Anthropic.AuthenticationError) msg = `Our assistant is not set up correctly yet. Please call us on ${PHONE} or book online.`;
-        else if (err instanceof Anthropic.RateLimitError) msg = `Lots of questions right now. Please try again in a minute, or call us on ${PHONE}.`;
-        else if (err instanceof Anthropic.APIConnectionError) msg = `We could not reach our assistant just now. Please try again, or call us on ${PHONE}.`;
-        else if (err instanceof Anthropic.APIError) msg = `Something went wrong on our side (error ${err.status}). Please try again, or call us on ${PHONE}.`;
-        else msg = `Something went wrong on our side. Please try again, or call us on ${PHONE}.`;
+        if (err instanceof Anthropic.AuthenticationError) msg = "Our assistant is not set up correctly yet. You can still book online.";
+        else if (err instanceof Anthropic.RateLimitError) msg = "Lots of questions right now. Please try again in a minute.";
+        else if (err instanceof Anthropic.APIConnectionError) msg = "We could not reach our assistant just now. Please try again.";
+        else if (err instanceof Anthropic.APIError) msg = `Something went wrong on our side (error ${err.status}). Please try again.`;
+        else msg = "Something went wrong on our side. Please try again.";
         push((closed ? "" : "\n\n") + msg);
         end();
       });
