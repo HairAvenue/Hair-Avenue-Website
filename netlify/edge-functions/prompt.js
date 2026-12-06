@@ -34,3 +34,7 @@ PAGE: /wedding-hair-canberra/ | Wedding hair in Canberra
 
 SALON INFORMATION
 `;
+
+// Netlify treats every file in this folder as an edge function and rejects the deploy when one has no default
+// function. This file only holds text for ask.js; the function below has no route, so it never runs.
+export default () => new Response(null, { status: 404 });

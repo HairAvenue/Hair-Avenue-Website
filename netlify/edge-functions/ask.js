@@ -4,7 +4,9 @@
 // environment variable ANTHROPIC_API_KEY (or is injected by Netlify's AI Gateway), never in the page.
 //   GET  /api/ask  -> health check (no tokens spent)
 //   POST /api/ask  -> { messages: [{ role: "user" | "assistant", content: "..." }], page: "/" }
-import Anthropic from "npm:@anthropic-ai/sdk";
+// The official Claude SDK, loaded by URL: this site has no build step or package.json, and a URL import is the
+// route Netlify documents for edge functions in that case. The version is pinned so a deploy never changes it.
+import Anthropic from "https://esm.sh/@anthropic-ai/sdk@1.17.0?target=es2022";
 import { INSTRUCTIONS } from "./prompt.js";
 import { KNOWLEDGE, BUILT } from "./knowledge.js";
 
