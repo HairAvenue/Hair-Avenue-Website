@@ -1,2 +1,5 @@
 /terms-and-conditions    /hair-avenue-policy.html    200
 /terms-and-conditions/   /hair-avenue-policy.html    200
+
+# The assistant's code lives in /netlify/edge-functions/ and runs on Netlify's servers; never show it as a page
+/netlify/*    /404.html    404!
