@@ -3256,20 +3256,30 @@
     .ba-item__tag { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.55); color: #fff; font-size: 0.6rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; padding: 2px 8px; border-radius: 980px; }
     .desc-after-book { margin: 14px 0 0; }
     .reviews-ed { background: #f6f4ee; }
-    .reviews-ed__rating { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px; margin: 0 auto 28px; max-width: 760px; text-align: center; }
-    .reviews-ed__big { font-family: var(--ff-display); font-size: 3.4rem; font-weight: 700; color: #142a18; line-height: 1; letter-spacing: -0.03em; }
-    .reviews-ed__stars { color: #C9A96E; font-size: 1.35rem; letter-spacing: 0.12em; }
-    .reviews-ed__count { font-size: 0.92rem; font-weight: 600; color: #142a18; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(201,169,110,0.6); }
-    .reviews-ed__count { display: inline-flex; flex-direction: column; align-items: flex-start; text-align: left; line-height: 1.3; }
-    .reviews-ed__count b { font-weight: 600; }
-    .reviews-ed__count small { margin-top: 2px; font-size: 0.82rem; font-weight: 400; color: #46584a; }
-    /* 7 Dec 2026: award shown with its badge and one sentence on what it is */
-    .reviews-ed__award { flex-basis: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 16px; margin-top: 8px; color: #142a18; text-align: left; }
+    /* 8 Dec 2026: the Google rating and the award are two things, shown side by side and joined by an ampersand (stacked on tablets and phones); the owner picked this from three mock-ups */
+    .reviews-ed__rating { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; max-width: 1040px; margin: 0 auto 34px; }
+    .reviews-ed__side { display: flex; align-items: center; gap: 18px; color: #142a18; text-align: left; }
+    .reviews-ed__count { justify-self: end; }
+    .reviews-ed__award { justify-self: start; }
+    .reviews-ed__big { font-family: var(--ff-display); font-size: 3.9rem; font-weight: 700; color: #142a18; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .reviews-ed__stars { display: block; color: #C9A96E; font-size: 1.3rem; line-height: 1; letter-spacing: 0.12em; margin-bottom: 7px; }
+    .reviews-ed__side-t { display: block; }
+    .reviews-ed__side-t b { display: block; font-size: 1rem; font-weight: 700; line-height: 1.35; color: #142a18; }
+    .reviews-ed__side-t small { display: block; margin-top: 3px; font-size: 0.86rem; font-weight: 400; line-height: 1.5; color: #46584a; }
+    .reviews-ed__side:hover b { text-decoration: underline; text-underline-offset: 3px; }
+    .reviews-ed__award .reviews-ed__side-t { max-width: 400px; }
     .reviews-ed__badge { flex: 0 0 auto; width: 88px; height: 88px; }
-    .reviews-ed__award-t { display: block; max-width: 440px; }
-    .reviews-ed__award-t b { display: block; font-size: 1rem; font-weight: 700; color: #142a18; }
-    .reviews-ed__award-t small { display: block; margin-top: 3px; font-size: 0.86rem; font-weight: 400; line-height: 1.5; color: #46584a; }
-    @media (max-width: 560px) { .reviews-ed__count { align-items: center; text-align: center; } .reviews-ed__award { flex-direction: column; gap: 10px; text-align: center; } .reviews-ed__badge { width: 80px; height: 80px; } }
+    .reviews-ed__amp { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 0 44px; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 2.5rem; line-height: 1; color: #b9965a; }
+    .reviews-ed__amp::before, .reviews-ed__amp::after { content: ""; width: 1px; height: 26px; background: linear-gradient(180deg, rgba(201,169,110,0), rgba(201,169,110,0.85)); }
+    .reviews-ed__amp::after { transform: scaleY(-1); }
+    @media (max-width: 900px) {
+      .reviews-ed__rating { grid-template-columns: 1fr; justify-items: center; margin-bottom: 26px; }
+      .reviews-ed__count, .reviews-ed__award { justify-self: center; }
+      .reviews-ed__amp { flex-direction: row; gap: 14px; margin: 14px 0; font-size: 2.1rem; }
+      .reviews-ed__amp::before, .reviews-ed__amp::after { width: 64px; height: 1px; background: linear-gradient(90deg, rgba(201,169,110,0), rgba(201,169,110,0.85)); }
+      .reviews-ed__amp::after { transform: scaleX(-1); }
+    }
+    @media (max-width: 560px) { .reviews-ed__award { flex-direction: column; gap: 10px; text-align: center; } .reviews-ed__badge { width: 80px; height: 80px; } }
     .rslider { position: relative; }
     .rslider__track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 4px 2px 10px; -webkit-overflow-scrolling: touch; outline: none; }
     .rslider__track::-webkit-scrollbar { display: none; }
@@ -3292,7 +3302,7 @@
     @media (max-width: 768px) {
       .rv-ed { flex-basis: 100%; padding: 22px 20px 18px; }
       .rv-ed__head { font-size: 1.12rem; }
-      .reviews-ed__big { font-size: 2.8rem; }
+      .reviews-ed__big { font-size: 3.2rem; }
       .rslider__track { gap: 14px; }
     }
     /* ===== services: one-list price menu (10 Nov 2026) =====
@@ -3527,7 +3537,7 @@
     a:hover .chev, button:hover .chev { transform: translateX(3px); }
     .reviews-ed__award .chev { background: none; color: inherit; border-radius: 0; padding: 0; margin-left: 0; font-size: inherit; letter-spacing: 0; } /* the award pill styles its spans; the chevron is not a badge */
     .panel-more, .link-green, .reviews-ed__count, .reviews-ed__write, .reviews-ed__award, .length-strip__line a { text-decoration: none; }
-    .panel-more:hover, .link-green:hover, .reviews-ed__count:hover, .reviews-ed__write:hover, .reviews-ed__award:hover, .length-strip__line a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .panel-more:hover, .link-green:hover, .reviews-ed__write:hover, .length-strip__line a:hover { text-decoration: underline; text-underline-offset: 3px; }
     .salon-story .salon-story__cta { padding: 0; border: 0; border-radius: 0; background: none; color: #2E7D42; font-size: 0.9rem; letter-spacing: 0; gap: 0; }
     .salon-story .salon-story__cta:hover { background: none; text-decoration: underline; text-underline-offset: 3px; }
     .final-cta__actions .final-cta__voucher { display: inline-flex; align-items: center; background: none; border: 0; box-shadow: none; padding: 8px 2px; font-size: 1rem; font-weight: 600; letter-spacing: 0.01em; color: #E8D49A; text-decoration: none; white-space: nowrap; }
@@ -4691,10 +4701,9 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <p class="section-subtitle">Real words from real visits, word for word from our Google reviews.</p>
 </div>
 <div class="reviews-ed__rating reveal">
-<div class="reviews-ed__big">4.9</div>
-<div class="reviews-ed__stars" role="img" aria-label="4.9 out of 5 stars"><span class="st" style="--i:0">&#9733;</span><span class="st" style="--i:1">&#9733;</span><span class="st" style="--i:2">&#9733;</span><span class="st" style="--i:3">&#9733;</span><span class="st" style="--i:4">&#9733;</span></div>
-<a class="reviews-ed__count" href="https://maps.google.com/?cid=145449772508684422" target="_blank" rel="noopener"><b>Based on 200+ Google reviews<span class="chev" aria-hidden="true">&rsaquo;</span></b><small>Real clients, real results</small></a>
-<a class="reviews-ed__award" href="/news/client-experience-award-2026/"><img class="reviews-ed__badge" src="images/phorest-cea-2026.png" alt="" width="88" height="88" loading="lazy"/><span class="reviews-ed__award-t"><b>2026 Phorest Client Experience Award winner</b><small>It can&#8217;t be entered or bought. It goes to salons whose clients rate their visits highly across a full year of verified appointments. <span class="chev" aria-hidden="true">&rsaquo;</span></small></span></a>
+<a class="reviews-ed__side reviews-ed__count" href="https://maps.google.com/?cid=145449772508684422" target="_blank" rel="noopener"><span class="reviews-ed__big">4.9</span><span class="reviews-ed__side-t"><span class="reviews-ed__stars" role="img" aria-label="4.9 out of 5 stars"><span class="st" style="--i:0">&#9733;</span><span class="st" style="--i:1">&#9733;</span><span class="st" style="--i:2">&#9733;</span><span class="st" style="--i:3">&#9733;</span><span class="st" style="--i:4">&#9733;</span></span><b>Based on 200+ Google reviews<span class="chev" aria-hidden="true">&rsaquo;</span></b><small>Real clients, real results</small></span></a>
+<span class="reviews-ed__amp" aria-hidden="true">&amp;</span>
+<a class="reviews-ed__side reviews-ed__award" href="/news/client-experience-award-2026/"><img class="reviews-ed__badge" src="images/phorest-cea-2026.png" alt="" width="88" height="88" loading="lazy"/><span class="reviews-ed__side-t"><b>2026 Phorest Client Experience Award winner</b><small>The Award goes only to salons whose clients consistently rate their visits as outstanding, measured across an entire year of real, verified appointments. <span class="chev" aria-hidden="true">&rsaquo;</span></small></span></a>
 </div>
 <!-- home-review-categories:bar:start --><div class="rcats reveal" id="rcats" hidden role="group" aria-label="Show reviews about"><button class="rcat" type="button" data-v="all" aria-pressed="true">All <small>195</small></button><button class="rcat" type="button" data-v="bb" aria-pressed="false">Balayage &amp; blonde <small>26</small></button><button class="rcat" type="button" data-v="col" aria-pressed="false">Colour <small>33</small></button><button class="rcat" type="button" data-v="grey" aria-pressed="false">Grey blending <small>3</small></button><button class="rcat" type="button" data-v="cut" aria-pressed="false">Cuts <small>73</small></button><button class="rcat" type="button" data-v="perm" aria-pressed="false">Perms &amp; curls <small>2</small></button><button class="rcat" type="button" data-v="smooth" aria-pressed="false">Smoothing <small>2</small></button><button class="rcat" type="button" data-v="style" aria-pressed="false">Blow waves &amp; upstyles <small>17</small></button><button class="rcat" type="button" data-v="salon" aria-pressed="false">Salon experience <small>82</small></button></div><!-- home-review-categories:bar:end -->
 <div class="rslider reveal" id="rslider">
