@@ -754,23 +754,33 @@
     .hero__panel::before { content: none; }
     .hero__content {
       text-align: center;
-      max-width: 460px;
+      max-width: 760px; /* 8 Dec 2026: was 460px; the pair under the button needs the room (the headline breaks by hand, so it is unchanged) */
       position: relative;
     }
-    .hero__proof { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 26px 0 0; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.78); }
-    .hero__proof > a, .hero__proof > span { white-space: nowrap; }
-    .hero__proof .star { color: #C9A96E; font-size: 0.9rem; }
-    .hero__proof a { color: inherit; cursor: pointer; transition: color 0.25s ease; }
-    .hero__proof a:hover { color: rgba(255,255,255,0.92); }
-    .hero__proof .badge-count { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; text-decoration-color: rgba(232,212,154,0.4); transition: text-decoration-color 0.25s ease; }
-    .hero__proof a:hover .badge-count { text-decoration-color: #E8D49A; }
-    .hero__eyebrow { display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 18px; transition: opacity 0.25s ease; }
-    .hero__eyebrow:hover { opacity: 0.8; }
-    .hero__eyebrow-badge { display: block; width: 30px; height: 30px; border-radius: 50%; flex: 0 0 auto; box-shadow: 0 0 0 1px rgba(201,169,110,0.55), 0 4px 12px rgba(0,0,0,0.35); }
-    .hero__eyebrow span { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #E8D49A; white-space: nowrap; }
-    @media (max-width: 480px) {
-      .hero__eyebrow-badge { width: 25px; height: 25px; }
-      .hero__eyebrow span { font-size: 0.65rem; letter-spacing: 0.14em; }
+    /* 8 Dec 2026: the Google rating and the award sit under the button as a pair joined by an ampersand, echoing the reviews section
+       (the owner picked this from three mock-ups). The award line above the headline is gone; "Official Wella Partner" is a quiet line beneath. */
+    .hero__pair { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin: 30px auto 0; max-width: 760px; }
+    .hero__pair a { display: flex; align-items: center; gap: 13px; color: #f4ecdc; text-align: left; transition: opacity 0.25s ease; }
+    .hero__pair a:hover { opacity: 0.82; }
+    .hero__pair-g { justify-self: end; }
+    .hero__pair-a { justify-self: start; }
+    .hero__pair-num { font-family: var(--ff-display); font-size: 2.6rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: #f4ecdc; }
+    .hero__pair-t { display: block; }
+    .hero__pair-stars { display: block; color: #C9A96E; font-size: 0.98rem; letter-spacing: 0.14em; line-height: 1; margin-bottom: 7px; }
+    .hero__pair-l { display: block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; line-height: 1.5; color: #E8D49A; white-space: nowrap; }
+    .hero__pair-badge { display: block; width: 50px; height: 50px; border-radius: 50%; flex: 0 0 auto; box-shadow: 0 0 0 1px rgba(201,169,110,0.55), 0 4px 12px rgba(0,0,0,0.35); }
+    .hero__pair-amp { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0 30px; font-family: 'New York', ui-serif, Georgia, 'Times New Roman', serif; font-style: italic; font-size: 1.9rem; line-height: 1; color: #C9A96E; }
+    .hero__pair-amp::before, .hero__pair-amp::after { content: ""; width: 1px; height: 14px; background: linear-gradient(180deg, rgba(201,169,110,0), rgba(201,169,110,0.8)); }
+    .hero__pair-amp::after { transform: scaleY(-1); }
+    .hero__partner { margin: 15px 0 0; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.58); }
+    @media (max-width: 700px) {
+      .hero__pair { grid-template-columns: 1fr; justify-items: center; margin-top: 28px; }
+      .hero__pair-g, .hero__pair-a { justify-self: center; }
+      .hero__pair-amp { flex-direction: row; gap: 12px; margin: 9px 0; font-size: 1.6rem; }
+      .hero__pair-amp::before, .hero__pair-amp::after { width: 46px; height: 1px; background: linear-gradient(90deg, rgba(201,169,110,0), rgba(201,169,110,0.8)); }
+      .hero__pair-amp::after { transform: scaleX(-1); }
+      .hero__pair-num { font-size: 2.3rem; }
+      .hero__pair-badge { width: 44px; height: 44px; }
     }
     .hero__title {
       font-family: var(--ff-display);
@@ -2733,7 +2743,6 @@
       .hero__img { width: 100%; height: auto; }
       .hero__panel { padding: 26px 28px 56px; } /* 25 Nov 2026: no divider tick; the text sits just under the cropped fan */
       .hero__content { max-width: 100%; }
-      .hero__eyebrow { margin-bottom: 20px; }
       .hero__title { margin-bottom: 40px; }
       body::before {
         content: '';
@@ -2749,7 +2758,6 @@
       .hero [style*="margin-bottom:16px"] { margin-bottom: 12px !important; }
       .hero__accent { font-size: 1.52rem !important; letter-spacing: 0 !important; }
       
-      .hero__proof { flex-direction: column; gap: 7px; font-size: 0.75rem; letter-spacing: 0.12em; margin: 26px 0 0; } .hero__proof-sep { display: none; }
       .hero__link { font-size: 0.82rem; padding: 12px 30px; }
 
       
@@ -3279,7 +3287,18 @@
       .reviews-ed__amp::before, .reviews-ed__amp::after { width: 64px; height: 1px; background: linear-gradient(90deg, rgba(201,169,110,0), rgba(201,169,110,0.85)); }
       .reviews-ed__amp::after { transform: scaleX(-1); }
     }
-    @media (max-width: 560px) { .reviews-ed__award { flex-direction: column; gap: 10px; text-align: center; } .reviews-ed__badge { width: 80px; height: 80px; } }
+    /* 8 Dec 2026: tighter on phones (owner picked this from two mock-ups): smaller gaps, and the award badge sits beside its wording so both halves read the same way, mark on the left and words on the right */
+    @media (max-width: 768px) {
+      #reviews .section-header { margin-bottom: 26px; }
+      .reviews-ed__rating { margin-bottom: 20px; }
+      .reviews-ed__amp { margin: 8px 0; font-size: 1.9rem; }
+    }
+    @media (max-width: 560px) {
+      .reviews-ed__side { width: 100%; max-width: 344px; gap: 14px; }
+      .reviews-ed__big { flex: 0 0 76px; text-align: center; }
+      .reviews-ed__badge { width: 66px; height: 66px; margin: 0 5px; }
+      .reviews-ed__side-t { flex: 1 1 auto; min-width: 0; }
+    }
     .rslider { position: relative; }
     .rslider__track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 4px 2px 10px; -webkit-overflow-scrolling: touch; outline: none; }
     .rslider__track::-webkit-scrollbar { display: none; }
@@ -3604,9 +3623,8 @@
     /* 25 Nov 2026: short desktop windows (old 1366x768 laptops) get tighter text under the banner */
     @media (min-width: 769px) and (max-height: 700px) {
       .hero__panel { padding: 4px 56px 28px; }
-      .hero__eyebrow { margin-bottom: 12px; }
       .hero__title { margin-bottom: 22px; }
-      .hero__proof { margin-top: 18px; }
+      .hero__pair { margin-top: 20px; }
     }
     html.xmas .xmas-strip, html.hols .xmas-strip { position: relative; z-index: 3; grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 22px; padding: 9px 20px; background: linear-gradient(90deg, #56101d 0%, #7d1a2b 50%, #56101d 100%); border-top: 1px solid rgba(232,212,154,0.5); border-bottom: 1px solid rgba(232,212,154,0.5); color: #f6e7c1; font-size: 0.84rem; line-height: 1.4; letter-spacing: 0.02em; text-align: center; }
     .xmas-strip__lead { display: inline-flex; align-items: center; gap: 8px; font-family: 'New York', ui-serif, Georgia, 'Times New Roman', serif; font-style: italic; font-size: 1.02rem; color: #fbeecb; white-space: nowrap; }
@@ -3826,15 +3844,53 @@
       .work-band__foot { margin-top: 30px; }
     }
     @media (prefers-reduced-motion: reduce) { .work-band__tile img, .work-band__tile::after, .work-band__cap { transition: none; } }
-    /* "What You Can Expect" panel, moved out of #why on 19 Nov 2026 to sit between the price list and the reviews.
+    /* "What You Can Expect" panel, moved out of #why on 19 Nov 2026 to sit after the price list. Since 8 Dec 2026 "Why Choose Us" follows it
+       (it traded places with the reviews at the owner's request), so the band has its own bottom padding instead of running into the next section.
        The four #expect rules repeat the #why ones so the cards look exactly as they did there. */
-    .expect-band { background: #f6f4ee; padding: 84px 0 0; }
+    .expect-band { background: #f6f4ee; padding: 84px 0; }
     .expect-band .expect-bg-wrapper { margin-top: 0; box-shadow: 0 18px 50px rgba(20,42,24,0.16); }
     #expect .expect-card { background: rgba(255,255,255,0.08); }
     #expect .expect-card__title { color: #ffffff; }
     #expect .expect-card__text { color: rgba(255,255,255,0.75); }
     #expect .expect-card__icon { color: #E8D49A; }
-    @media (max-width: 768px) { .expect-band { padding-top: 60px; } }
+    @media (max-width: 768px) { .expect-band { padding: 60px 0; } }
+    /* 8 Dec 2026: the reviews now sit just above this band on the same cream background (owner's request), so the band has no top padding there:
+       the reviews section's own bottom padding is the gap. */
+    #reviews + .expect-band { padding-top: 0; }
+    /* ===== Why Choose Us + What You Can Expect, merged into one section (8 Dec 2026; the owner picked "photo and four lines" from three mock-ups) =====
+       The colour-consult photo sits beside the heading, the intro and four numbered lines that hold what the eleven cards used to say.
+       The old .why__* and .expect-* rules above are no longer used by this page. */
+    .why-ed { position: relative; background: linear-gradient(135deg, #0c1d10 0%, #173320 55%, #22472b 100%); color: #ffffff; padding: 110px 0; }
+    .why-ed::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, rgba(201,169,110,0), #C9A96E 30%, #E8D49A 50%, #C9A96E 70%, rgba(201,169,110,0)); }
+    .why-ed a { color: #E8D49A; text-decoration: underline; text-decoration-color: rgba(232,212,154,0.55); text-underline-offset: 3px; transition: color 0.2s ease; }
+    .why-ed a:hover { color: #ffffff; }
+    .why-ed__grid { display: grid; grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr); gap: 84px; align-items: center; max-width: 1120px; margin: 0 auto; }
+    .why-ed__photo { position: relative; }
+    .why-ed__photo::before { content: ""; position: absolute; inset: 20px -20px -20px 20px; border: 1px solid rgba(201,169,110,0.6); border-radius: 24px; }
+    .why-ed__photo img { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 24px; box-shadow: 0 30px 60px rgba(0,0,0,0.38); }
+    .why-ed .section-label { color: #E8D49A; border-color: rgba(232,212,154,0.5); margin-bottom: 16px; }
+    .why-ed .section-title { color: #ffffff; text-align: left; margin-bottom: 14px; }
+    .why-ed__intro { margin: 0 0 24px; max-width: 560px; font-size: 1.05rem; line-height: 1.65; color: rgba(255,255,255,0.86); }
+    .why-ed__sub { margin: 0 0 12px; font-family: 'New York', ui-serif, Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 400; font-size: 1.22rem; line-height: 1.3; color: #E8D49A; }
+    .why-ed__list { list-style: none; margin: 0; padding: 0; counter-reset: whyed; }
+    .why-ed__list li { counter-increment: whyed; display: grid; grid-template-columns: 58px 1fr; padding: 17px 0; border-top: 1px solid rgba(201,169,110,0.26); }
+    .why-ed__list li::before { content: "0" counter(whyed); font-family: 'New York', ui-serif, Georgia, 'Times New Roman', serif; font-style: italic; font-size: 1.75rem; line-height: 1.05; color: #C9A96E; }
+    .why-ed__h { margin: 0 0 3px; font-size: 1.08rem; font-weight: 600; line-height: 1.35; color: #ffffff; }
+    .why-ed__t { margin: 0; font-size: 0.95rem; line-height: 1.55; color: rgba(255,255,255,0.76); }
+    @media (max-width: 900px) {
+      .why-ed { padding: 46px 0 50px; }
+      .why-ed__grid { grid-template-columns: 1fr; gap: 34px; max-width: 620px; }
+      .why-ed__photo { margin: 0 12px 0 0; }
+      .why-ed__photo::before { inset: 12px -12px -12px 12px; border-radius: 18px; }
+      .why-ed__photo img { aspect-ratio: 16 / 10; border-radius: 18px; }
+      .why-ed__text { text-align: center; }
+      .why-ed .section-title { text-align: center; }
+      .why-ed__intro { margin: 0 auto 20px; font-size: 0.95rem; }
+      .why-ed__sub { font-size: 1.12rem; margin-bottom: 10px; }
+      .why-ed__list { text-align: left; }
+      .why-ed__list li { grid-template-columns: 46px 1fr; padding: 14px 0; }
+      .why-ed__list li::before { font-size: 1.5rem; }
+    }
     /* home-review-categories:css:start */
     .rcats { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 auto 22px; max-width: 900px; }
     .rcats[hidden] { display: none; }
@@ -3940,55 +3996,20 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <div class="hero__panel">
 <div class="hero__content">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="hlvs" d="M0 0 Q4.5 -3.2 9 0 Q4.5 3.2 0 0 Z"/></defs></svg>
-<a class="hero__eyebrow" href="#reviews" aria-label="Read about our 2026 Client Experience Award"><img class="hero__eyebrow-badge" src="images/phorest-cea-2026.png" alt="" width="30" height="30"><span>2026 Client Experience Award Winner</span></a>
 <h1 class="hero__title">
 <span class="sr-only">Hair Avenue Braddon — Canberra hairdresser and hair salon for colour, cuts and care. </span>
 <span class="hero__accent">Come for the services.<br/>Stay for the <span class="hl hl--light">experience.</span></span>
 </h1>
 <a class="hero__link" href="#services">View our services</a>
-<p class="hero__proof"><a href="#reviews" aria-label="Read our Google reviews"><span class="star">★</span> 4.9 · <span class="badge-count">200+ Google Reviews</span></a><span class="hero__proof-sep" aria-hidden="true">·</span><span>Official Wella Partner</span></p>
+<div class="hero__pair">
+<a class="hero__pair-g" href="#reviews" aria-label="Rated 4.9 out of 5 from 200+ Google reviews: read our reviews"><span class="hero__pair-num">4.9</span><span class="hero__pair-t"><span class="hero__pair-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="hero__pair-l">200+ Google reviews</span></span></a>
+<span class="hero__pair-amp" aria-hidden="true">&amp;</span>
+<a class="hero__pair-a" href="#reviews" aria-label="Read about our 2026 Client Experience Award"><img class="hero__pair-badge" src="images/phorest-cea-2026.png" alt="" width="50" height="50"/><span class="hero__pair-t"><span class="hero__pair-l">2026 Client Experience</span><span class="hero__pair-l">Award winner</span></span></a>
+</div>
+<p class="hero__partner">Official Wella Partner</p>
 </div>
 </div>
 </header>
-<section class="section careers-bg" id="why" style="background-image: url('images/salon/09-colour-consult.webp');">
-<div class="container">
-<div class="section-header reveal">
-<span class="section-label">Why Choose Us</span>
-<h2 class="section-title">More Than Just a <span class="hl hl--light">Salon</span></h2>
-<p class="section-subtitle lit-text">We believe every person deserves to feel seen, heard, and celebrated. That's why Hair Avenue isn't just another Braddon hairdresser — it's a place to feel at home. Women, men and kids are all welcome.</p>
-</div>
-<div class="why__grid" style="margin-bottom: 40px;">
-<div class="why__card reveal">
-<div aria-hidden="true" class="why__icon"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path></svg></div>
-<div class="why__card-info">
-<h3 class="why__card-title">Hair Health Experts</h3>
-<p class="why__card-text">SmoothFiller, nanoplasty &amp; grey blending — care few salons offer</p>
-</div>
-</div>
-<div class="why__card why__card--link reveal">
-<div aria-hidden="true" class="why__icon"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" x2="7.01" y1="7" y2="7"></line></svg></div>
-<div class="why__card-info">
-<h3 class="why__card-title">Upfront, Clear Pricing</h3>
-<p class="why__card-text">Every service has its price listed — <a class="why__card-link" href="#services">see our services menu</a></p>
-</div>
-</div>
-<div class="why__card reveal">
-<div aria-hidden="true" class="why__icon"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
-<div class="why__card-info">
-<h3 class="why__card-title">Women-Owned</h3>
-<p class="why__card-text">Founded by Kelly — built on genuine care, not corporate formulas</p>
-</div>
-</div>
-<div class="why__card reveal">
-<div aria-hidden="true" class="why__icon"><svg viewBox="0 0 76 40" width="40" height="21" aria-hidden="true"><g transform="translate(0 -1) scale(0.44)"><path d="M36 80 C20 64 14 42 22 10" fill="none" stroke="#C9A96E" stroke-width="2.2" stroke-linecap="round"/><g fill="#C9A96E"><use href="#hlvs" transform="translate(31 68) rotate(-140) scale(1.25)"/><use href="#hlvs" transform="translate(25 56) rotate(-122) scale(1.25)"/><use href="#hlvs" transform="translate(21 44) rotate(-105) scale(1.25)"/><use href="#hlvs" transform="translate(20 32) rotate(-92) scale(1.25)"/><use href="#hlvs" transform="translate(21 21) rotate(-78) scale(1.25)"/><use href="#hlvs" transform="translate(24 11) rotate(-62) scale(1.25)"/></g></g><g transform="translate(76 -1) scale(-0.44 0.44)"><path d="M36 80 C20 64 14 42 22 10" fill="none" stroke="#C9A96E" stroke-width="2.2" stroke-linecap="round"/><g fill="#C9A96E"><use href="#hlvs" transform="translate(31 68) rotate(-140) scale(1.25)"/><use href="#hlvs" transform="translate(25 56) rotate(-122) scale(1.25)"/><use href="#hlvs" transform="translate(21 44) rotate(-105) scale(1.25)"/><use href="#hlvs" transform="translate(20 32) rotate(-92) scale(1.25)"/><use href="#hlvs" transform="translate(21 21) rotate(-78) scale(1.25)"/><use href="#hlvs" transform="translate(24 11) rotate(-62) scale(1.25)"/></g></g><path d="M38 8l2.4 4.8 5.3.8-3.8 3.7.9 5.3-4.8-2.5-4.8 2.5.9-5.3-3.8-3.7 5.3-.8L38 8z" fill="#E8D49A"/></svg></div>
-<div class="why__card-info">
-<h3 class="why__card-title">Award-Winning Experience</h3>
-<p class="why__card-text">2026 Client Experience Award &#183; 4.9&#9733; from 200+ Google reviews</p>
-</div>
-</div>
-</div>
-</div>
-</section>
 <section class="work-band" id="work" aria-labelledby="work-title">
 <div class="container">
 <div class="work-band__head reveal">
@@ -4606,93 +4627,6 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 </div>
 </section>
 
-<section class="expect-band" id="expect" aria-label="What you can expect">
-<div class="container">
-<div class="expect-bg-wrapper reveal">
-<div class="expect-bg-split">
-<img alt="Hair Avenue salon styling stations" loading="lazy" src="images/hair-avenue-salon-styling-stat-1.jpg" width="960" height="640"/>
-<img alt="Hair Avenue salon products and basin" loading="lazy" src="images/hair-avenue-salon-products-and-1.jpg" width="960" height="640"/>
-</div>
-<h3 style="font-family: var(--ff-display); font-size: clamp(1.1rem, 2.5vw, 1.4rem); color: rgba(255,255,255,0.9); margin-bottom: 8px; text-align: center; font-weight: 400; letter-spacing: 0.06em;">What You Can Expect</h3>
-<div style="width: 30px; height: 1.5px; background: #C9A96E; margin: 0 auto 28px;"></div>
-<div class="expect-scroll-wrapper">
-<div class="expect-grid">
-<div class="expect-card">
-<div class="expect-card__icon"><svg fill="none" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="28"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg></div>
-<div class="expect-card__body"><h4 class="expect-card__title">Premium Wella Products</h4>
-<p class="expect-card__text">Exclusively Wella professional-grade colour and care.</p></div>
-</div>
-<div class="expect-card">
-<div class="expect-card__icon"><svg fill="none" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="28"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></div>
-<div class="expect-card__body"><h4 class="expect-card__title">Massage Chairs at Every Basin</h4>
-<p class="expect-card__text">Relax in massage chairs while your hair is treated.</p></div>
-</div>
-<div class="expect-card">
-<div class="expect-card__icon"><svg fill="none" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="28"><path d="M12 22c-4-4-8-7.5-8-12a8 8 0 0 1 16 0c0 4.5-4 8-8 12z"></path><path d="M12 10v6"></path><path d="M9 13l3-3 3 3"></path></svg></div>
-<div class="expect-card__body"><h4 class="expect-card__title">Best-Equipped Salon in Braddon</h4>
-<p class="expect-card__text">State-of-the-art tools and a beautifully designed space.</p></div>
-</div>
-<div class="expect-card">
-<div class="expect-card__icon"><svg fill="none" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="28"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></div>
-<div class="expect-card__body"><h4 class="expect-card__title">Personalised Consultations</h4>
-<p class="expect-card__text">We listen to your vision and tailor a plan just for you.</p></div>
-</div>
-<div class="expect-card">
-<div class="expect-card__icon"><svg fill="none" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="28"><rect height="17" rx="2" transform="rotate(45 12 12)" width="17" x="3.5" y="3.5"></rect></svg></div>
-<div class="expect-card__body"><h4 class="expect-card__title">Luxury Without the Luxury Price</h4>
-<p class="expect-card__text">Premium experience at prices that won't break the bank.</p></div>
-</div>
-<div class="expect-card">
-<div class="expect-card__icon"><svg fill="none" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="28"><path d="M17 8h1a4 4 0 1 1 0 8h-1"></path><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path><line x1="6" x2="6" y1="2" y2="4"></line><line x1="10" x2="10" y1="2" y2="4"></line><line x1="14" x2="14" y1="2" y2="4"></line></svg></div>
-<div class="expect-card__body"><h4 class="expect-card__title">Complimentary Drinks &amp; Snacks</h4>
-<p class="expect-card__text">Free drinks from our menu plus snacks while you relax.</p></div>
-</div>
-<div class="expect-card">
-<div class="expect-card__icon"><svg fill="none" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="28"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
-<div class="expect-card__body"><h4 class="expect-card__title">Open Saturdays &amp; Late Nights</h4>
-<p class="expect-card__text">Book around your schedule, not the other way around.</p></div>
-</div>
-<div aria-hidden="true" class="expect-card">
-<div class="expect-card__icon"><svg fill="none" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="28"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg></div>
-<div class="expect-card__body"><h4 class="expect-card__title">Premium Wella Products</h4>
-<p class="expect-card__text">Exclusively Wella professional-grade colour and care.</p></div>
-</div>
-<div aria-hidden="true" class="expect-card">
-<div class="expect-card__icon"><svg fill="none" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="28"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></div>
-<div class="expect-card__body"><h4 class="expect-card__title">Massage Chairs at Every Basin</h4>
-<p class="expect-card__text">Relax in massage chairs while your hair is treated.</p></div>
-</div>
-<div aria-hidden="true" class="expect-card">
-<div class="expect-card__icon"><svg fill="none" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="28"><path d="M12 22c-4-4-8-7.5-8-12a8 8 0 0 1 16 0c0 4.5-4 8-8 12z"></path><path d="M12 10v6"></path><path d="M9 13l3-3 3 3"></path></svg></div>
-<div class="expect-card__body"><h4 class="expect-card__title">Best-Equipped Salon in Braddon</h4>
-<p class="expect-card__text">State-of-the-art tools and a beautifully designed space.</p></div>
-</div>
-<div aria-hidden="true" class="expect-card">
-<div class="expect-card__icon"><svg fill="none" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="28"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></div>
-<div class="expect-card__body"><h4 class="expect-card__title">Personalised Consultations</h4>
-<p class="expect-card__text">We listen to your vision and tailor a plan just for you.</p></div>
-</div>
-<div aria-hidden="true" class="expect-card">
-<div class="expect-card__icon"><svg fill="none" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="28"><rect height="17" rx="2" transform="rotate(45 12 12)" width="17" x="3.5" y="3.5"></rect></svg></div>
-<div class="expect-card__body"><h4 class="expect-card__title">Luxury Without the Luxury Price</h4>
-<p class="expect-card__text">Premium experience at prices that won't break the bank.</p></div>
-</div>
-<div aria-hidden="true" class="expect-card">
-<div class="expect-card__icon"><svg fill="none" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="28"><path d="M17 8h1a4 4 0 1 1 0 8h-1"></path><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path><line x1="6" x2="6" y1="2" y2="4"></line><line x1="10" x2="10" y1="2" y2="4"></line><line x1="14" x2="14" y1="2" y2="4"></line></svg></div>
-<div class="expect-card__body"><h4 class="expect-card__title">Complimentary Drinks &amp; Snacks</h4>
-<p class="expect-card__text">Free drinks from our menu plus snacks while you relax.</p></div>
-</div>
-<div aria-hidden="true" class="expect-card">
-<div class="expect-card__icon"><svg fill="none" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="28"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
-<div class="expect-card__body"><h4 class="expect-card__title">Open Saturdays &amp; Late Nights</h4>
-<p class="expect-card__text">Book around your schedule, not the other way around.</p></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-
 <section class="section reviews-ed" id="reviews">
 <div class="container">
 <div class="section-header reveal">
@@ -4746,6 +4680,26 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 </div>
 </div>
 <p class="reviews-ed__more reveal"><a class="btn btn--primary" href="https://maps.google.com/?cid=145449772508684422" target="_blank" rel="noopener">Read all 200+ reviews on Google</a><a class="reviews-ed__write" href="https://g.page/r/CYagCifMvQQCEBM/review" target="_blank" rel="noopener">Leave a Google review<span class="chev" aria-hidden="true">&rsaquo;</span></a></p>
+</div>
+</section>
+
+<section class="why-ed" id="why">
+<div class="container">
+<div class="why-ed__grid">
+<div class="why-ed__photo reveal"><img src="images/salon/09-colour-consult.webp" alt="A Hair Avenue stylist showing colour swatches to clients in the salon" width="1066" height="1600" loading="lazy"/></div>
+<div class="why-ed__text reveal">
+<span class="section-label">Why Choose Us</span>
+<h2 class="section-title">More Than Just a <span class="hl hl--light">Salon</span></h2>
+<p class="why-ed__intro lit-text">We believe every person deserves to feel seen, heard, and celebrated. That's why Hair Avenue isn't just another Braddon hairdresser — it's a place to feel at home. Women, men and kids are all welcome.</p>
+<h3 class="why-ed__sub">What you can expect</h3>
+<ol class="why-ed__list">
+<li><div><h4 class="why-ed__h">Expert care</h4><p class="why-ed__t">SmoothFiller, nanoplasty and grey blending, with premium Wella colour and a plan tailored to you.</p></div></li>
+<li><div><h4 class="why-ed__h">Real comfort</h4><p class="why-ed__t">Massage chairs at every basin, complimentary drinks and snacks, in the best-equipped salon in Braddon.</p></div></li>
+<li><div><h4 class="why-ed__h">Fair &amp; easy</h4><p class="why-ed__t">Every price listed upfront in <a href="#services">our services menu</a>, luxury without the luxury price, and open Saturdays and late nights.</p></div></li>
+<li><div><h4 class="why-ed__h">Trusted &amp; loved</h4><p class="why-ed__t">Women-owned and founded by Kelly. Winner of the 2026 Client Experience Award, rated 4.9&#9733; from 200+ Google reviews.</p></div></li>
+</ol>
+</div>
+</div>
 </div>
 </section>
 
