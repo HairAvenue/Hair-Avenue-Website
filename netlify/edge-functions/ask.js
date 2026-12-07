@@ -3,7 +3,9 @@
 // Claude answers, and the answer streams back as plain text. The API key lives in the Netlify
 // environment variable ANTHROPIC_API_KEY (or is injected by Netlify's AI Gateway), never in the page.
 //   GET  /api/ask  -> health check (no tokens spent)
-//   POST /api/ask  -> { messages: [{ role: "user" | "assistant", content: "..." }], page: "/" }
+//   POST /api/ask  -> { messages: [{ role: "user" | "assistant", content: "..." }], page: "/", cid: "random chat id" }
+// Since 7 Dec 2026 each question and its answer is also saved for the salon to review: see "Saving questions and
+// answers" below.
 // The official Claude SDK, loaded by URL: this site has no build step or package.json, and a URL import is the
 // route Netlify documents for edge functions in that case. The version is pinned so a deploy never changes it.
 import Anthropic from "https://esm.sh/@anthropic-ai/sdk@1.17.0?target=es2022";
@@ -75,9 +77,104 @@ function todayInCanberra() {
   return new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Canberra", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date());
 }
 
+// ---- Saving questions and answers (7 Dec 2026) -----------------------------------------------------------------
+// Every question and its answer is added to one text file per month in Netlify Blobs: store "ask-log", file
+// "chat-2026-12.txt" and so on. The salon reads or downloads it in Netlify under Data & Storage > Blobs.
+// Nothing that identifies the visitor is saved: no name, no IP address, only the random id the page makes up for
+// each chat so the questions of one conversation can be read together.
+// The storage library is loaded at the moment something is saved, inside try/catch, so a problem with it can never
+// stop the chat from answering. The same record also goes to the function log, which Netlify keeps for about a day.
+const LOG_STORE = "ask-log";
+const LOG_MAX_FILE_CHARS = 3_000_000;  // a month this busy falls back to one small file per question
+const LOG_TIMEOUT_MS = 8000;
+let blobsModule = null;
+
+async function loadBlobs() {
+  // Pinned, like the SDK above. 10.0.0 is the last small build that has "only write if nobody else has" (etag) writes.
+  if (!blobsModule) blobsModule = await import("https://esm.sh/@netlify/blobs@10.0.0?target=es2022");
+  return blobsModule;
+}
+
+function errText(err) {
+  return String((err && err.message) || err).slice(0, 200);
+}
+
+function canberraStamp(d) {
+  const zone = "Australia/Canberra";
+  const parts = (opts) => {
+    const out = {};
+    for (const x of new Intl.DateTimeFormat("en-AU", { timeZone: zone, ...opts }).formatToParts(d)) out[x.type] = x.value;
+    return out;
+  };
+  const a = parts({ weekday: "short", day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true });
+  const b = parts({ year: "numeric", month: "2-digit" });
+  const c = parts({ month: "long", year: "numeric" });
+  return {
+    when: `${a.weekday} ${a.day} ${a.month} ${a.year}, ${a.hour}:${a.minute} ${(a.dayPeriod || "").toLowerCase()}`.trim(),
+    month: `${b.year}-${b.month}`,        // 2026-12
+    monthName: `${c.month} ${c.year}`,    // December 2026
+  };
+}
+
+function logEntry(rec) {
+  const head = [rec.when, `chat ${rec.cid}`, rec.followUp ? "follow-up question" : "first question", rec.page ? `page ${rec.page}` : ""].filter(Boolean).join(" | ");
+  return `${"-".repeat(70)}\n${head}\nQ: ${rec.q}\nA: ${rec.a || "(no answer)"}${rec.note ? `\n[${rec.note}]` : ""}\n\n`;
+}
+
+async function appendToMonth(store, rec, entry) {
+  const key = `chat-${rec.month}.txt`;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const cur = await store.getWithMetadata(key, { type: "text", consistency: "strong" });
+    const before = cur && typeof cur.data === "string" ? cur.data : "";
+    if (before.length > LOG_MAX_FILE_CHARS) throw new Error("the monthly file is full");
+    // The first character is a byte-order mark so Notepad and TextEdit open the file as UTF-8.
+    const header = before ? "" : `\uFEFFHair Avenue chat assistant: questions and answers, ${rec.monthName} (Canberra time). Newest at the bottom.\n\n`;
+    const entries = ((cur && cur.metadata && Number(cur.metadata.entries)) || 0) + 1;
+    const opts = { metadata: { entries, last: rec.iso } };
+    // Two visitors can finish at the same moment: write only if the file is still the one just read, else read again.
+    if (cur && cur.etag) opts.onlyIfMatch = cur.etag;
+    else if (!cur) opts.onlyIfNew = true;
+    const res = await store.set(key, before + header + entry, opts);
+    if (!res || res.modified !== false) return;
+  }
+  throw new Error("the monthly file was busy");
+}
+
+async function saveExchange(rec) {
+  const entry = logEntry(rec);
+  try { console.log("ask-log " + JSON.stringify({ t: rec.iso, chat: rec.cid, page: rec.page, q: rec.q, a: rec.a, note: rec.note || undefined })); } catch (_) { /* logging is best effort */ }
+  try {
+    const blobs = await loadBlobs();
+    try {
+      await appendToMonth(blobs.getStore({ name: LOG_STORE, consistency: "strong" }), rec, entry);
+    } catch (err) {
+      // The monthly file could not be updated: keep the record anyway, as a small file of its own in the same store.
+      await blobs.getStore(LOG_STORE).set(`single/${rec.month}/${rec.iso.replace(/[:.]/g, "-")}-${rec.cid}.txt`, entry);
+      console.log("ask-log: saved as a single file because " + errText(err));
+    }
+  } catch (err) {
+    console.log("ask-log: not saved: " + errText(err));
+  }
+}
+
+async function logHealth() {
+  try {
+    const blobs = await loadBlobs();
+    const now = new Date();
+    const meta = await blobs.getStore({ name: LOG_STORE, consistency: "strong" }).getMetadata(`chat-${canberraStamp(now).month}.txt`);
+    const last = meta && meta.metadata && meta.metadata.last ? Date.parse(meta.metadata.last) : 0;
+    return { ok: true, savedInLastTenMinutes: !!last && now.getTime() - last < 10 * 60 * 1000 };
+  } catch (err) {
+    return { ok: false, error: errText(err) };
+  }
+}
+
+const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 export default async (req, context) => {
   if (req.method === "GET") {
-    return json({ ok: true, model: MODEL, keyPresent: !!env("ANTHROPIC_API_KEY"), gateway: !!env("ANTHROPIC_BASE_URL"), knowledgeBuilt: BUILT, knowledgeChars: KNOWLEDGE.length });
+    const log = await Promise.race([logHealth(), pause(5000).then(() => ({ ok: false, error: "timed out" }))]);
+    return json({ ok: true, model: MODEL, keyPresent: !!env("ANTHROPIC_API_KEY"), gateway: !!env("ANTHROPIC_BASE_URL"), knowledgeBuilt: BUILT, knowledgeChars: KNOWLEDGE.length, log });
   }
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
   if (!originAllowed(req)) return json({ error: "Forbidden" }, 403);
@@ -90,6 +187,7 @@ export default async (req, context) => {
   const messages = cleanMessages(body && body.messages);
   if (!messages.length) return json({ error: "No question" }, 400);
   const page = typeof (body && body.page) === "string" ? body.page.slice(0, 120) : "";
+  const cid = typeof (body && body.cid) === "string" && /^[a-z0-9]{6,12}$/.test(body.cid) ? body.cid : "unknown";
 
   const apiKey = env("ANTHROPIC_API_KEY");
   if (!apiKey) return text("Our assistant is not switched on just yet. You can still book online.", 503);
@@ -105,34 +203,56 @@ export default async (req, context) => {
     system: [
       // Stable, cached: instructions + salon knowledge. Anything that changes per request goes after this block.
       { type: "text", text: INSTRUCTIONS + KNOWLEDGE, cache_control: { type: "ephemeral" } },
-      { type: "text", text: `Today in Canberra is ${todayInCanberra()}.` + (page ? ` The visitor is on the page ${page} of hairavenue.com.au.` : "") },
+      { type: "text", text: `Today in Canberra is ${todayInCanberra()}.` + (page ? ` The visitor is on the page ${page} of hairavenue.com.au.` : "")
+          + " The questions and answers in this chat are saved, without names or IP addresses, so the salon can review and improve the answers. If the visitor asks whether the chat is saved, say so plainly." },
     ],
     messages,
   });
 
+  // The record of this question. It is saved once, after the answer has gone out; context.waitUntil keeps the
+  // function alive for that without holding up the visitor.
+  const started = new Date();
+  const stamp = canberraStamp(started);
+  let answer = "", recorded = false, finishSave = () => {};
+  const saveDone = new Promise((resolve) => { finishSave = resolve; });
+  try { if (context && typeof context.waitUntil === "function") context.waitUntil(saveDone); } catch (_) { /* older runtimes */ }
+  const record = (note) => {
+    if (recorded) return;
+    recorded = true;
+    const rec = { iso: started.toISOString(), when: stamp.when, month: stamp.month, monthName: stamp.monthName, cid, page, followUp: messages.length > 1, q: messages[messages.length - 1].content, a: answer.trim(), note };
+    Promise.race([saveExchange(rec), pause(LOG_TIMEOUT_MS)]).then(finishSave, finishSave);
+  };
+
   const encoder = new TextEncoder();
+  let closed = false, cancelled = false;
   const readable = new ReadableStream({
     start(controller) {
-      let closed = false;
       const push = (s) => { if (!closed && s) controller.enqueue(encoder.encode(s)); };
       const end = () => { if (!closed) { closed = true; controller.close(); } };
-      stream.on("text", (delta) => push(delta));
+      stream.on("text", (delta) => { answer += delta; push(delta); });
       stream.finalMessage().then((message) => {
-        if (message.stop_reason === "refusal") push("\n\nSorry, I cannot help with that one.");
-        else if (message.stop_reason === "max_tokens") push(" …");
+        let tail = "";
+        if (message.stop_reason === "refusal") tail = "\n\nSorry, I cannot help with that one.";
+        else if (message.stop_reason === "max_tokens") tail = " …";
+        answer += tail;
+        push(tail);
         end();
+        record(message.stop_reason === "refusal" ? "the model declined to answer" : "");
       }).catch((err) => {
+        if (cancelled) { record("the visitor closed the chat before the answer finished"); return; }
         let msg;
         if (err instanceof Anthropic.AuthenticationError) msg = "Our assistant is not set up correctly yet. You can still book online.";
         else if (err instanceof Anthropic.RateLimitError) msg = "Lots of questions right now. Please try again in a minute.";
         else if (err instanceof Anthropic.APIConnectionError) msg = "We could not reach our assistant just now. Please try again.";
         else if (err instanceof Anthropic.APIError) msg = `Something went wrong on our side (error ${err.status}). Please try again.`;
         else msg = "Something went wrong on our side. Please try again.";
+        answer += "\n\n" + msg;
         push((closed ? "" : "\n\n") + msg);
         end();
+        record("the visitor saw an error message: " + ((err && (err.status || err.name)) || "unknown"));
       });
     },
-    cancel() { try { stream.abort(); } catch (_) { /* already finished */ } },
+    cancel() { cancelled = true; closed = true; try { stream.abort(); } catch (_) { /* already finished */ } },
   });
 
   return new Response(readable, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
