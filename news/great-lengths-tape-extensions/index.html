@@ -168,6 +168,19 @@ html.xmas p.footer__xmas{display:block;margin:0 0 4px;font-family:'New York',ui-
 html.xmas p.footer__hols,html.hols p.footer__hols{display:block;margin:0 0 16px;font-size:.82rem;letter-spacing:.04em;color:#E8D49A;opacity:1}
 @media (max-width:768px){html.xmas .xmas-strip,html.hols .xmas-strip{padding:8px 12px;gap:2px 14px;font-size:.8rem}.xmas-strip__lead{font-size:.96rem}.xmas-strip__links{gap:2px 14px}}
 @media (max-width:560px){.xmas-strip .xs-full{display:none}.xmas-strip .xs-short{display:inline}}
+/* Reviews + award proof strip (7 Dec 2026): hero and closing band */
+.hero-proof{margin:22px auto 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 30px;font-size:.88rem;line-height:1.35;color:rgba(255,255,255,.72)}
+.hero-proof .hp{display:inline-flex;align-items:center;gap:10px;color:inherit;text-align:left}
+.hero-proof .hp b{display:block;font-weight:600;color:rgba(255,255,255,.95)}
+.hero-proof .hp small{display:block;font-size:.8rem;color:rgba(255,255,255,.68)}
+.hero-proof .hp:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(232,212,154,.75)}
+.hero-proof .star{color:#E8D49A;font-size:1.5rem;letter-spacing:.05em;line-height:1}
+.hero-proof .hp{gap:12px}
+@media(max-width:480px){.hero-proof .hp:first-child{flex-direction:column;gap:7px;text-align:center}}
+.hero-proof img{flex:0 0 auto;width:40px;height:40px}
+.hero p+.hero-proof{margin-top:0}
+.cta-band .hero-proof{margin:0 auto 6px}
+.cta-band a.btn+.hero-proof{margin-top:22px}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8BM4ZYQCSS"></script>
@@ -206,6 +219,7 @@ html.xmas p.footer__hols,html.hols p.footer__hols{display:block;margin:0 0 16px;
 <h1>Great Lengths Tape-In Hair Extensions Have Arrived in Braddon</h1>
 <p>Hair Avenue is now an official Great Lengths salon. Longer, fuller hair in a single appointment, colour-matched to your own, with every stylist on our team trained to fit it.</p>
 <a class="btn" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV_2roBoXxupMvYk2LVDPdAg" target="_blank" rel="noopener">Book a Consultation</a>
+<div class="hero-proof"><a class="hp" href="/reviews/"><span class="star" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span><b>4.9 from 200+ Google reviews</b><small>Real clients, real results</small></span></a><a class="hp" href="/news/client-experience-award-2026/"><img src="/images/phorest-cea-2026.png" alt="" width="40" height="40"/><span><b>2026 Client Experience Award</b><small>Decided by our clients&#8217; ratings</small></span></a></div>
 </header>
 <div class="container">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; News &rsaquo; Great Lengths Tape Extensions</nav>

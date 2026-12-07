@@ -111,8 +111,19 @@ footer a:hover{text-decoration:underline}
 .home-btn:hover{background:#2E7D42;color:#fff;border-color:#2E7D42}
 .cta-band .home-btn{background:transparent;color:#E8D49A;border-color:rgba(201,169,110,.7)}
 .cta-band .home-btn:hover{background:rgba(201,169,110,.18);color:#fff;border-color:#E8D49A}
-.hero-proof{margin-top:20px;font-size:.74rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.65)}
-.hero-proof .star{color:#E8D49A;letter-spacing:0}
+/* Reviews + award proof strip (7 Dec 2026): hero and closing band */
+.hero-proof{margin:22px auto 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 30px;font-size:.88rem;line-height:1.35;color:rgba(255,255,255,.72)}
+.hero-proof .hp{display:inline-flex;align-items:center;gap:10px;color:inherit;text-align:left}
+.hero-proof .hp b{display:block;font-weight:600;color:rgba(255,255,255,.95)}
+.hero-proof .hp small{display:block;font-size:.8rem;color:rgba(255,255,255,.68)}
+.hero-proof .hp:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(232,212,154,.75)}
+.hero-proof .star{color:#E8D49A;font-size:1.5rem;letter-spacing:.05em;line-height:1}
+.hero-proof .hp{gap:12px}
+@media(max-width:480px){.hero-proof .hp:first-child{flex-direction:column;gap:7px;text-align:center}}
+.hero-proof img{flex:0 0 auto;width:40px;height:40px}
+.hero p+.hero-proof{margin-top:0}
+.cta-band .hero-proof{margin:0 auto 6px}
+.cta-band a.btn+.hero-proof{margin-top:22px}
 .gq{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 .gq div{background:#fff;border:1.5px solid rgba(201,169,110,.3);border-radius:14px;padding:18px;font-size:.88rem;color:#424245;font-style:italic}
 .gq .st{display:block;color:#C9A96E;font-style:normal;font-size:.8rem;letter-spacing:.1em;margin-bottom:6px}
@@ -139,6 +150,12 @@ html.xmas p.footer__xmas{display:block;margin:0 0 4px;font-family:'New York',ui-
 html.xmas p.footer__hols,html.hols p.footer__hols{display:block;margin:0 0 16px;font-size:.82rem;letter-spacing:.04em;color:#E8D49A;opacity:1}
 @media (max-width:768px){html.xmas .xmas-strip,html.hols .xmas-strip{padding:8px 12px;gap:2px 14px;font-size:.8rem}.xmas-strip__lead{font-size:.96rem}.xmas-strip__links{gap:2px 14px}}
 @media (max-width:560px){.xmas-strip .xs-full{display:none}.xmas-strip .xs-short{display:inline}}
+/* Top client quote (7 Dec 2026) */
+.review-pull{background:#fff;border:1.5px solid rgba(201,169,110,.35);border-left:4px solid #C9A96E;border-radius:14px;padding:20px 24px;margin:8px 0 0;font-style:italic;color:#424245}
+.review-pull+h2{margin-top:30px}
+.review-pull .src{display:block;margin-top:8px;font-style:normal;font-size:.78rem;color:var(--mut)}
+.review-pull .src a{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.review-pull .star{color:#C9A96E}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8BM4ZYQCSS"></script>
@@ -176,7 +193,7 @@ html.xmas p.footer__hols,html.hols p.footer__hols{display:block;margin:0 0 16px;
 <h1>Weekday Hair Salon Specials in Canberra</h1>
 <p>Book a weekday and save on colour, foils, balayage, smoothing and blow waves &#8212; with a discounted haircut add-on on most packages. Same stylists, same Wella products, same relaxed Hair Avenue experience, just on a quieter day of the week.</p>
 <a class="btn" href="https://www.phorest.com/salon/hairavenue/book/service-selection" target="_blank" rel="noopener">Book a Weekday Special</a>
-<div class="hero-proof"><span class="star">★</span> 4.9 stars · 200+ Google reviews &#183; 2026 Client Experience Award</div>
+<div class="hero-proof"><a class="hp" href="/reviews/"><span class="star" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span><b>4.9 from 200+ Google reviews</b><small>Real clients, real results</small></span></a><a class="hp" href="/news/client-experience-award-2026/"><img src="/images/phorest-cea-2026.png" alt="" width="40" height="40"/><span><b>2026 Client Experience Award</b><small>Decided by our clients&#8217; ratings</small></span></a></div>
 </header>
 <div class="container">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/#services">Services</a> &rsaquo; Weekday Specials</nav>
@@ -187,6 +204,7 @@ html.xmas p.footer__hols,html.hols p.footer__hols{display:block;margin:0 0 16px;
 <h2>Why weekdays?</h2>
 <p>Weekdays are our quieter days, so we pass the saving on. Every special is the full service &#8212; the same consultation, the same colour specialists, the same Wella Professional products and the same massage chair at the basin &#8212; at a lower package price than the weekend.</p>
 <p>Most packages also include a <strong>discounted haircut add-on</strong>: $45 instead of $65 when you add a cut on the day.</p>
+<div class="review-pull"><span class="star">&#9733;</span> &#8220;Undoubtedly the best hair experience I&#8217;ve had in Canberra for such a good price.&#8221;<span class="src">&#8212; Ahona, <a href="https://maps.google.com/?cid=145449772508684422" target="_blank" rel="noopener">Google review</a></span></div>
 <h2>How it works</h2>
 <p>Choose a package below and book it online for any Tuesday, Wednesday, Thursday or Friday. Prices marked &#8220;from&#8221; are for short hair &#8212; pick the length closest to yours when you book and your stylist will confirm the final price before starting. Not sure which package suits you? Book a consultation first ($35) and we&#8217;ll recommend one.</p>
 </div>
@@ -241,6 +259,7 @@ html.xmas p.footer__hols,html.hols p.footer__hols{display:block;margin:0 0 16px;
 <h2>Ready to book a weekday special?</h2>
 <p>Hair Avenue Braddon · Lonsdale St, Braddon · Weekdays</p>
 <p><a class="btn" href="https://www.phorest.com/salon/hairavenue/book/service-selection" target="_blank" rel="noopener">Book Online</a></p>
+<div class="hero-proof"><a class="hp" href="/reviews/"><span class="star" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span><b>4.9 from 200+ Google reviews</b><small>Real clients, real results</small></span></a><a class="hp" href="/news/client-experience-award-2026/"><img src="/images/phorest-cea-2026.png" alt="" width="40" height="40" loading="lazy"/><span><b>2026 Client Experience Award</b><small>Decided by our clients&#8217; ratings</small></span></a></div>
 <p style="margin-top:16px"><a class="home-btn" href="/#services">&larr; Back to Services</a></p>
 </div>
 

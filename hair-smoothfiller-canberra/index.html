@@ -179,8 +179,19 @@ footer a:hover{text-decoration:underline}
 .home-btn:hover{background:#2E7D42;color:#fff;border-color:#2E7D42}
 .cta-band .home-btn{background:transparent;color:#E8D49A;border-color:rgba(201,169,110,.7)}
 .cta-band .home-btn:hover{background:rgba(201,169,110,.18);color:#fff;border-color:#E8D49A}
-.hero-proof{margin-top:20px;font-size:.74rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.65)}
-.hero-proof .star{color:#E8D49A;letter-spacing:0}
+/* Reviews + award proof strip (7 Dec 2026): hero and closing band */
+.hero-proof{margin:22px auto 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 30px;font-size:.88rem;line-height:1.35;color:rgba(255,255,255,.72)}
+.hero-proof .hp{display:inline-flex;align-items:center;gap:10px;color:inherit;text-align:left}
+.hero-proof .hp b{display:block;font-weight:600;color:rgba(255,255,255,.95)}
+.hero-proof .hp small{display:block;font-size:.8rem;color:rgba(255,255,255,.68)}
+.hero-proof .hp:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(232,212,154,.75)}
+.hero-proof .star{color:#E8D49A;font-size:1.5rem;letter-spacing:.05em;line-height:1}
+.hero-proof .hp{gap:12px}
+@media(max-width:480px){.hero-proof .hp:first-child{flex-direction:column;gap:7px;text-align:center}}
+.hero-proof img{flex:0 0 auto;width:40px;height:40px}
+.hero p+.hero-proof{margin-top:0}
+.cta-band .hero-proof{margin:0 auto 6px}
+.cta-band a.btn+.hero-proof{margin-top:22px}
 .pricing-proof{font-size:.82rem;color:var(--mut);margin:-6px 0 16px}
 .pricing-proof .star{color:#C9A96E}
 .gq{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
@@ -245,6 +256,7 @@ html.xmas p.footer__hols,html.hols p.footer__hols{display:block;margin:0 0 16px;
 <span class="label">Hair Health Specialists</span>
 <h1>Hair SmoothFiller in Canberra</h1>
 <p>Tired of fighting frizz every morning? SmoothFiller by Wella Professionals transforms your hair in a single salon visit — building new bonds from the inside out for smoothness that lasts up to three months, while keeping your natural waves and curls.</p>
+<div class="hero-proof"><a class="hp" href="/reviews/"><span class="star" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span><b>4.9 from 200+ Google reviews</b><small>Real clients, real results</small></span></a><a class="hp" href="/news/client-experience-award-2026/"><img src="/images/phorest-cea-2026.png" alt="" width="40" height="40"/><span><b>2026 Client Experience Award</b><small>Decided by our clients&#8217; ratings</small></span></a></div>
 </header>
 <div class="container">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/#services">Services</a> &rsaquo; Hair SmoothFiller in Canberra</nav>
@@ -273,7 +285,7 @@ html.xmas p.footer__hols,html.hols p.footer__hols{display:block;margin:0 0 16px;
 <h2>What clients say on Google</h2>
 <div class="gq">
 <div><span class="st">★★★★★</span>“I couldn’t be happier with the results! With naturally thick, wavy and very unruly hair, I am so so happy with my sleek new look. Trin knows her stuff and is a beautiful person as well. You won’t regret the nanoplasty treatment 😉”<b>— Finch</b><small>Google review</small></div>
-<div><span class="st">★★★★★</span>“Absolutely love my new hair — it feels so much better and healthier and it is exactly what I wanted. Thank you so much, the staff were so lovely 😊”<b>— Jasmyn D.</b><small>Google review</small></div>
+<div><span class="st">★★★★★</span>“Absolutely love my new hair — it feels so much better and healthier and it is exactly what I wanted. Thank you so much, the staff were so lovely 😊”<b>— Jasmyn</b><small>Google review</small></div>
 <div><span class="st">★★★★★</span>“My hair is thick and wild but the team knew exactly what to do to tame the beast.”<b>— Google review</b><small>Hair Avenue Braddon on Google</small></div>
 </div>
 <p class="gq-more">4.9 stars from 200+ Google reviews. <a href="https://maps.google.com/?cid=145449772508684422" target="_blank" rel="noopener">Read them all on Google</a> or <a href="https://g.page/r/CYagCifMvQQCEBM/review" target="_blank" rel="noopener">leave your own</a>.</p>
@@ -297,6 +309,7 @@ html.xmas p.footer__hols,html.hols p.footer__hols{display:block;margin:0 0 16px;
 <div class="cta-band">
 <h2>Ready for your best hair?</h2>
 <p>Hair Avenue Braddon · Lonsdale St, Braddon · Walk-ins welcome</p>
+<div class="hero-proof"><a class="hp" href="/reviews/"><span class="star" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span><b>4.9 from 200+ Google reviews</b><small>Real clients, real results</small></span></a><a class="hp" href="/news/client-experience-award-2026/"><img src="/images/phorest-cea-2026.png" alt="" width="40" height="40" loading="lazy"/><span><b>2026 Client Experience Award</b><small>Decided by our clients&#8217; ratings</small></span></a></div>
 <p style="margin-top:16px"><a class="home-btn" href="/#services">&larr; Back to Services</a></p>
 </div>
 <footer>
