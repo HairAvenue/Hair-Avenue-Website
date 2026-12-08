@@ -15,7 +15,10 @@ import { KNOWLEDGE, BUILT } from "./knowledge.js";
 export const config = { path: "/api/ask" };
 
 const MODEL = "claude-opus-5-5";
-const MAX_OUTPUT_TOKENS = 700;      // answers are short by design
+// A backstop only, not the length of an answer: the instructions keep answers short. Claude Opus 5.5 always thinks
+// before it writes and that thinking counts towards this limit, so the old limit of 700 cut some answers off
+// part-way, or before the first word (seen in the chat log on 8 Dec 2026).
+const MAX_OUTPUT_TOKENS = 4000;
 const MAX_MESSAGE_CHARS = 600;      // per visitor message
 const MAX_HISTORY = 8;              // messages kept from the conversation
 const RATE_WINDOW_MS = 10 * 60 * 1000;
@@ -174,7 +177,7 @@ const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 export default async (req, context) => {
   if (req.method === "GET") {
     const log = await Promise.race([logHealth(), pause(5000).then(() => ({ ok: false, error: "timed out" }))]);
-    return json({ ok: true, model: MODEL, keyPresent: !!env("ANTHROPIC_API_KEY"), gateway: !!env("ANTHROPIC_BASE_URL"), knowledgeBuilt: BUILT, knowledgeChars: KNOWLEDGE.length, log });
+    return json({ ok: true, model: MODEL, keyPresent: !!env("ANTHROPIC_API_KEY"), gateway: !!env("ANTHROPIC_BASE_URL"), knowledgeBuilt: BUILT, knowledgeChars: KNOWLEDGE.length, promptChars: INSTRUCTIONS.length, maxOutputTokens: MAX_OUTPUT_TOKENS, log });
   }
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
   if (!originAllowed(req)) return json({ error: "Forbidden" }, 403);
@@ -231,13 +234,19 @@ export default async (req, context) => {
       const end = () => { if (!closed) { closed = true; controller.close(); } };
       stream.on("text", (delta) => { answer += delta; push(delta); });
       stream.finalMessage().then((message) => {
-        let tail = "";
-        if (message.stop_reason === "refusal") tail = "\n\nSorry, I cannot help with that one.";
-        else if (message.stop_reason === "max_tokens") tail = " …";
+        let tail = "", note = "";
+        if (message.stop_reason === "refusal") { tail = "\n\nSorry, I cannot help with that one."; note = "the model declined to answer"; }
+        else if (message.stop_reason === "max_tokens") {
+          // The length limit was reached before the answer finished. With no words written yet, say so plainly
+          // instead of showing a lone ellipsis; either way the saved record says the answer was cut off.
+          tail = answer.trim() ? " …" : "Sorry, I did not manage to finish that answer. Please ask again, or put it a slightly different way.";
+          const used = message.usage && message.usage.output_tokens;
+          note = "the answer was cut off at the length limit" + (used ? ` (${used} output tokens used)` : "");
+        }
         answer += tail;
         push(tail);
         end();
-        record(message.stop_reason === "refusal" ? "the model declined to answer" : "");
+        record(note);
       }).catch((err) => {
         if (cancelled) { record("the visitor closed the chat before the answer finished"); return; }
         let msg;
