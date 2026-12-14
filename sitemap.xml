@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://hairavenue.com.au/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -39,7 +39,7 @@
   </url>
   <url>
     <loc>https://hairavenue.com.au/hair-colour-canberra/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -69,7 +69,7 @@
   </url>
   <url>
     <loc>https://hairavenue.com.au/balayage-canberra/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -99,7 +99,7 @@
   </url>
   <url>
     <loc>https://hairavenue.com.au/blonde-specialist-canberra/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -128,6 +128,51 @@
     </image:image>
   </url>
   <url>
+    <loc>https://hairavenue.com.au/foils-canberra/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://hairavenue.com.au/images/salon/13-foils-action.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hairavenue.com.au/images/work-thumbs/09-icy-blonde-highlights.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hairavenue.com.au/images/work-thumbs/18-long-golden-highlights.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hairavenue.com.au/images/work-thumbs/15-sleek-blonde-highlights.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hairavenue.com.au/images/work-thumbs/17-golden-highlights-straight.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hairavenue.com.au/images/work-thumbs/30-sleek-ash-highlights.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hairavenue.com.au/images/work-thumbs/23-brunette-caramel-highlights.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hairavenue.com.au/images/work-thumbs/32-straight-brunette-highlights.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hairavenue.com.au/images/work-thumbs/28-face-framing-caramel.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://hairavenue.com.au/colour-correction-canberra/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://hairavenue.com.au/images/salon/09-colour-consult.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hairavenue.com.au/images/salon/22-regrowth-action.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://hairavenue.com.au/hair-smoothfiller-canberra/</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
@@ -135,7 +180,7 @@
   </url>
   <url>
     <loc>https://hairavenue.com.au/nanoplasty-canberra/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -156,13 +201,13 @@
   </url>
   <url>
     <loc>https://hairavenue.com.au/mens-haircuts-braddon/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hairavenue.com.au/regrowth-canberra/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -246,7 +291,7 @@
   </url>
   <url>
     <loc>https://hairavenue.com.au/gift-vouchers/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -441,7 +486,7 @@
   </url>
   <url>
     <loc>https://hairavenue.com.au/guides/how-much-does-grey-blending-cost/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -471,7 +516,7 @@
   </url>
   <url>
     <loc>https://hairavenue.com.au/tue-fri-specials/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -495,7 +540,7 @@
   </url>
   <url>
     <loc>https://hairavenue.com.au/guides/balayage-vs-foils/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

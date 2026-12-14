@@ -202,7 +202,7 @@
      "name": "Do I need a consultation before nanoplasty?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No, you can book straight in online by hair length. If you are not sure it suits your hair, or your hair is very fragile, book a 15-minute consultation ($35) first. Consultations are available Monday to Friday."
+      "text": "No, you can book straight in online by hair length. If you are not sure it suits your hair, or your hair is very fragile, book a 15-minute consultation ($35) first. Consultations are available on weekdays."
      }
     },
     {
@@ -386,9 +386,11 @@ details a{color:#2E7D42;text-decoration:underline}
 /* ===== Christmas strip + footer greeting (11 Nov 2026) =====
    Shown only while <html> has the class "xmas" (Christmas look, until 26 Dec 2026) or "hols" (salon closed, 24 Dec 2026 to 11 Jan 2027).
    The script at the end of <head> sets them by date, so the page goes back to normal by itself. Preview: ?xmas=on, ?xmas=closed, ?xmas=after, ?xmas=off. */
-.xmas-strip,.xmas-shut,.xmas-strip .xs-short,p.footer__xmas,p.footer__hols{display:none}
+.xmas-strip,.xmas-shut,.xmas-merry,.xmas-strip .xs-short,p.footer__xmas,p.footer__hols{display:none}
 html.hols .xmas-open{display:none}
 html.hols .xmas-shut{display:inline}
+html.merry .xmas-merry{display:inline}
+html.merry .xmas-shut.xmas-eve{display:none}
 html.xmas .xmas-strip,html.hols .xmas-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 22px;margin:0;padding:9px 20px;background:linear-gradient(90deg,#56101d 0%,#7d1a2b 50%,#56101d 100%);border-bottom:1px solid rgba(232,212,154,.5);color:#f6e7c1;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:.84rem;font-weight:400;line-height:1.4;letter-spacing:.02em;text-align:center}
 .xmas-strip__lead{display:inline-flex;align-items:center;gap:8px;font-family:'New York',ui-serif,Georgia,'Times New Roman',serif;font-style:italic;font-size:1.02rem;color:#fbeecb;white-space:nowrap}
 .xmas-strip__lead svg{width:12px;height:12px;flex:0 0 auto;fill:#E8D49A}
@@ -412,11 +414,14 @@ html.xmas p.footer__hols,html.hols p.footer__hols{display:block;margin:0 0 16px;
 </script>
 <script>/* Christmas switch (11 Nov 2026). Sets two classes on <html> by date, so nothing needs editing or uploading afterwards:
    "xmas" = Christmas look, on until the end of 26 Dec 2026.  "hols" = salon closed, 24 Dec 2026 to 11 Jan 2027 (last day open is Wed 23 Dec, back Tue 12 Jan).
-   From 12 Jan 2027 neither is set and the site shows as normal. To end it sooner, delete this script. Preview: add ?xmas=on, ?xmas=closed, ?xmas=after or ?xmas=off to the address. */
-(function(){ var m = /[?&]xmas=(on|closed|after|off)\b/.exec(location.search), n = Date.now(), d = document.documentElement,
-  x = n < new Date(2026, 11, 27).getTime(), h = n >= new Date(2026, 11, 24).getTime() && n < new Date(2027, 0, 12).getTime();
-  if (m) { x = m[1] === 'on' || m[1] === 'closed'; h = m[1] === 'closed' || m[1] === 'after'; }
-  if (x) d.classList.add('xmas'); if (h) d.classList.add('hols'); })();</script>
+   "merry" = the ribbon wishes a Merry Christmas and a Happy New Year, 25 Dec 2026 to 11 Jan 2027 (added 14 Dec 2026, the owner's plan).
+   From 12 Jan 2027 none is set and the site shows as normal. To end it sooner, delete this script.
+   Preview: add ?xmas=on (before 24 Dec), ?xmas=eve (24 Dec), ?xmas=closed (25 and 26 Dec), ?xmas=after (27 Dec to 11 Jan) or ?xmas=off to the address. */
+(function(){ var m = /[?&]xmas=(on|eve|closed|after|off)\b/.exec(location.search), n = Date.now(), d = document.documentElement,
+  x = n < new Date(2026, 11, 27).getTime(), h = n >= new Date(2026, 11, 24).getTime() && n < new Date(2027, 0, 12).getTime(),
+  g = n >= new Date(2026, 11, 25).getTime() && n < new Date(2027, 0, 12).getTime();
+  if (m) { x = m[1] === 'on' || m[1] === 'eve' || m[1] === 'closed'; h = m[1] === 'eve' || m[1] === 'closed' || m[1] === 'after'; g = m[1] === 'closed' || m[1] === 'after'; }
+  if (x) d.classList.add('xmas'); if (h) d.classList.add('hols'); if (g) d.classList.add('merry'); })();</script>
 </head>
 <body>
 <nav class="nav" aria-label="Main navigation">
@@ -429,9 +434,9 @@ html.xmas p.footer__hols,html.hols p.footer__hols{display:block;margin:0 0 16px;
 </div>
 </nav>
 <div class="xmas-strip" role="note" aria-label="Christmas at Hair Avenue">
-<span class="xmas-strip__lead"><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6z"/></svg><span class="xmas-open"><span class="xs-full">Christmas at Hair Avenue</span><span class="xs-short">Christmas hours</span></span><span class="xmas-shut">Christmas break</span></span>
-<span class="xmas-strip__note"><span class="xmas-open"><span class="xs-full">December is filling fast &#183; </span>Open until <span class="xs-full">Wednesday 23 December</span><span class="xs-short">Wed 23 Dec</span></span><span class="xmas-shut">We reopen <span class="xs-full">Tuesday 12 January</span><span class="xs-short">Tue 12 Jan</span></span></span>
-<span class="xmas-strip__links"><a href="/#services"><span class="xmas-open"><span class="xs-full">Book your December appointment</span><span class="xs-short">Filling fast: book now</span></span><span class="xmas-shut"><span class="xs-full">Book online for January</span><span class="xs-short">Book for January</span></span><span class="chev" aria-hidden="true">&rsaquo;</span></a><a href="/gift-vouchers/"><span class="xmas-open"><span class="xs-full">Christmas gift vouchers</span><span class="xs-short">Gift vouchers</span></span><span class="xmas-shut">Gift vouchers</span><span class="chev" aria-hidden="true">&rsaquo;</span></a></span>
+<span class="xmas-strip__lead"><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6z"/></svg><span class="xmas-open"><span class="xs-full">Christmas at Hair Avenue</span><span class="xs-short">Christmas hours</span></span><span class="xmas-shut xmas-eve">Christmas break</span><span class="xmas-merry"><span class="xs-full">Merry Christmas &amp; a Happy New Year</span><span class="xs-short">Merry Christmas &amp; Happy New Year</span></span></span>
+<span class="xmas-strip__note"><span class="xmas-open"><span class="xs-full">December is filling fast &#183; </span>Open until <span class="xs-full">Wednesday 23 December</span><span class="xs-short">Wed 23 Dec</span></span><span class="xmas-shut xmas-eve">We reopen <span class="xs-full">Tuesday 12 January</span><span class="xs-short">Tue 12 Jan</span></span><span class="xmas-merry"><span class="xs-full">We&#8217;re closed for our Christmas break and return on Tuesday 12 January</span><span class="xs-short">Closed &#183; back Tue 12 Jan</span></span></span>
+<span class="xmas-strip__links"><a href="/#services"><span class="xmas-open"><span class="xs-full">Book your December appointment</span><span class="xs-short">Filling fast: book now</span></span><span class="xmas-shut xmas-eve"><span class="xs-full">Book online for January</span><span class="xs-short">Book for January</span></span><span class="xmas-merry"><span class="xs-full">You can still book online</span><span class="xs-short">Book online</span></span><span class="chev" aria-hidden="true">&rsaquo;</span></a><a href="/gift-vouchers/"><span class="xmas-open"><span class="xs-full">Christmas gift vouchers</span><span class="xs-short">Gift vouchers</span></span><span class="xmas-shut">Gift vouchers</span><span class="chev" aria-hidden="true">&rsaquo;</span></a></span>
 </div>
 <header class="hero" style="--hero-img:url('/images/salon/17-nanoplasty-action.webp')">
 <span class="label">Advanced Smoothing</span>
@@ -535,7 +540,7 @@ html.xmas p.footer__hols,html.hols p.footer__hols{display:block;margin:0 0 16px;
 <div class="price-card"><div class="row"><span class="name">Nanoplasty, weekdays</span><span class="price">from $410</span></div><p>The same treatment, with lower midweek prices for medium and longer hair: Short $410 &#183; Medium $520 &#183; Long $570 &#183; Extra long or very thick $650. Add a haircut for $45 (normally $65).</p><a href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV5nIgzydhxXWsBD0jQxgjD0" target="_blank" rel="noopener">Book Now</a></div>
 <div class="price-card"><div class="row"><span class="name">Hair SmoothFiller</span><span class="price">from $314</span></div><p>Smooths frizz for 8&#8211;12 weeks and keeps your natural texture. The price includes the $35 consultation.</p><a href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFVxYFTEV4nabNlcEqjEKQA1U" target="_blank" rel="noopener">Book Now</a></div>
 <div class="price-card"><div class="row"><span class="name">Permanent Straightening &#8212; Shiseido</span><span class="price">from $415</span></div><p>Japanese straightening that permanently restructures the hair for a poker-straight finish. The price includes the $35 consultation.</p><a href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV-zzElVzy_MmGWgG3taNIog" target="_blank" rel="noopener">Book Now</a></div>
-<div class="price-card"><div class="row"><span class="name">Hair Consultation (colour, nanoplasty or perm)</span><span class="price">$35</span></div><p>Fifteen minutes with a stylist, Monday to Friday, if you are not sure which smoothing treatment suits your hair.</p><a href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV_2roBoXxupMvYk2LVDPdAg" target="_blank" rel="noopener">Book Consultation</a></div>
+<div class="price-card"><div class="row"><span class="name">Hair Consultation (colour, nanoplasty or perm)</span><span class="price">$35</span></div><p>Fifteen minutes with a stylist, on weekdays, if you are not sure which smoothing treatment suits your hair.</p><a href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV_2roBoXxupMvYk2LVDPdAg" target="_blank" rel="noopener">Book Consultation</a></div>
 <p class="fine">Length guide: short is above the chin, medium is chin to shoulder, long is shoulder to mid arm and extra long is below mid arm to the elbow, or very thick hair. See our <a href="/guides/hair-length-guide/">hair length guide</a>. Not sure which to pick? Choose the closest match and we&#8217;ll confirm at your appointment.</p>
 <p class="fine">&#8220;From&#8221; prices are a guide. The final price depends on your hair length, thickness and the complexity of your service, and if your hair needs extra product on the day an additional $50 to $100 may apply. Our guide, <a href="/guides/how-much-does-nanoplasty-cost/">how much does nanoplasty cost?</a>, explains what changes the price.</p>
 </div>
@@ -586,7 +591,7 @@ html.xmas p.footer__hols,html.hols p.footer__hols{display:block;margin:0 0 16px;
 <details><summary>Can I colour my hair as well?</summary><p>Yes. Nanoplasty is suitable for colour-treated hair, and our stylists regularly pair it with colour. We plan the order and timing of the two services with you to protect your hair.</p></details>
 <details><summary>What is the aftercare?</summary><p>It is simple. There is no strict no-wash window, and a sulphate-free shampoo helps your results last. The smoothness grows out gradually rather than washing out.</p></details>
 <details><summary>Is nanoplasty cheaper on weekdays?</summary><p>Yes, for medium and longer hair. On weekdays, medium is $520, long $570 and extra long or very thick $650, and you can add a haircut for $45 (normally $65). Short hair is $410 on any day.</p></details>
-<details><summary>Do I need a consultation before nanoplasty?</summary><p>No, you can book straight in online by hair length. If you are not sure it suits your hair, or your hair is very fragile, book a 15-minute consultation ($35) first. Consultations are available Monday to Friday.</p></details>
+<details><summary>Do I need a consultation before nanoplasty?</summary><p>No, you can book straight in online by hair length. If you are not sure it suits your hair, or your hair is very fragile, book a 15-minute consultation ($35) first. Consultations are available on weekdays.</p></details>
 <details><summary>Where can I get nanoplasty in Canberra?</summary><p>Hair Avenue Braddon offers nanoplasty at Unit 102/16 Lonsdale Street, Braddon, a few minutes from Civic, from $410. The salon is rated 4.9 stars from 200+ Google reviews, and parking and the light rail are close by.</p></details>
 </div>
 </section>
@@ -606,7 +611,7 @@ html.xmas p.footer__hols,html.hols p.footer__hols{display:block;margin:0 0 16px;
 <footer>
 <div class="container">
 <p class="footer__xmas">Merry Christmas and a Happy New Year from all of us at Hair Avenue.</p>
-<p class="footer__hols">Open until Wednesday 23 December &#183; Back Tuesday 12 January</p>
+<p class="footer__hols"><span class="xmas-open">Open until Wednesday 23 December</span><span class="xmas-shut">Closed for our Christmas break</span> &#183; Back Tuesday 12 January</p>
 <p><strong>Hair Avenue Braddon</strong> — Unit 102/16 Lonsdale St, Braddon ACT 2612 · <a href="tel:0449801937">0449 801 937</a></p>
 <p style="margin-top:8px"><a href="/">Home</a> · <a href="/#services">Services</a> · <a href="/reviews/">Reviews</a> · <a href="/terms-and-conditions/">Terms &amp; Conditions</a></p>
 <p style="margin-top:8px;opacity:.6">© 2026 Hair Avenue Braddon. All rights reserved.</p>

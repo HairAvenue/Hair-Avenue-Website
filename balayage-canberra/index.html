@@ -65,8 +65,8 @@
    "mainEntity": [
     { "@type": "Question", "name": "How long does balayage take?", "acceptedAnswer": { "@type": "Answer", "text": "Allow 2.5 to 4 hours depending on hair length, thickness and how much lift we are creating. Ultra blonde and corrective work can take longer; we give you an accurate time at your consultation." } },
     { "@type": "Question", "name": "How often do I need to redo balayage?", "acceptedAnswer": { "@type": "Answer", "text": "Most clients book a refresh every 12 to 16 weeks. Because the colour is hand-painted with a soft root blend, it grows out without a harsh line." } },
-    { "@type": "Question", "name": "Will balayage damage my hair?", "acceptedAnswer": { "@type": "Answer", "text": "We use Wella Blondor with Wellaplex bond protection, which reduces breakage by up to 97% compared to traditional lightening. Your stylist assesses your hair's condition first and recommends the safest path to your goal." } },
-    { "@type": "Question", "name": "Do you offer a balayage consultation?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. A 15-minute colour consultation is $35. We assess your hair, discuss tones and placement, and give you an exact quote before you commit." } },
+    { "@type": "Question", "name": "Will balayage damage my hair?", "acceptedAnswer": { "@type": "Answer", "text": "We use Wella Blondor with Wellaplex bond protection. Wella reports up to 97% less hair breakage when its bond builder is used with the lightener, compared with the lightener alone (source: Wella Professionals). Your stylist assesses your hair's condition first and recommends the safest path to your goal." } },
+    { "@type": "Question", "name": "Do you offer a balayage consultation?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. A consultation is included at the start of every balayage appointment. If you would rather talk it through before you book, a separate 15-minute colour consultation is $35: we assess your hair, discuss tones and placement, and give you an exact quote before you commit." } },
     { "@type": "Question", "name": "How much does balayage cost in Canberra?", "acceptedAnswer": { "@type": "Answer", "text": "At Hair Avenue Braddon the Balayage Signature Package is from $415 for short hair ($470 medium, $505 long, $565 extra long) and includes a gloss or toner, WellaPlex bond protection, a hydration mask with scalp massage and a blow wave. On weekdays the Balayage Signature Special is from $395 ($439 medium, $469 long, $490 extra long) with a haircut add-on for $45. Ultra blonde is $570 weekdays or $595 Saturdays, and colour correction $620 weekdays or $670 Saturdays. Thick or very dense hair is $50 more, and you get an exact quote at your consultation." } },
     { "@type": "Question", "name": "Does balayage work on dark or brunette hair?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Caramel, honey and bronde balayage add dimension to dark hair without turning it blonde, and a shadow root keeps the grow-out soft. A very light blonde result on a dark base may be planned over two visits so the hair stays healthy." } },
     { "@type": "Question", "name": "Can I have balayage on short hair?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Bobs and lobs suit balayage well; we adjust the placement so the lightness frames the face and catches the light rather than sitting only on the ends." } },
@@ -234,9 +234,11 @@ details a{color:#2E7D42;text-decoration:underline}
 /* ===== Christmas strip + footer greeting (11 Nov 2026) =====
    Shown only while <html> has the class "xmas" (Christmas look, until 26 Dec 2026) or "hols" (salon closed, 24 Dec 2026 to 11 Jan 2027).
    The script at the end of <head> sets them by date, so the page goes back to normal by itself. Preview: ?xmas=on, ?xmas=closed, ?xmas=after, ?xmas=off. */
-.xmas-strip,.xmas-shut,.xmas-strip .xs-short,p.footer__xmas,p.footer__hols{display:none}
+.xmas-strip,.xmas-shut,.xmas-merry,.xmas-strip .xs-short,p.footer__xmas,p.footer__hols{display:none}
 html.hols .xmas-open{display:none}
 html.hols .xmas-shut{display:inline}
+html.merry .xmas-merry{display:inline}
+html.merry .xmas-shut.xmas-eve{display:none}
 html.xmas .xmas-strip,html.hols .xmas-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 22px;margin:0;padding:9px 20px;background:linear-gradient(90deg,#56101d 0%,#7d1a2b 50%,#56101d 100%);border-bottom:1px solid rgba(232,212,154,.5);color:#f6e7c1;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:.84rem;font-weight:400;line-height:1.4;letter-spacing:.02em;text-align:center}
 .xmas-strip__lead{display:inline-flex;align-items:center;gap:8px;font-family:'New York',ui-serif,Georgia,'Times New Roman',serif;font-style:italic;font-size:1.02rem;color:#fbeecb;white-space:nowrap}
 .xmas-strip__lead svg{width:12px;height:12px;flex:0 0 auto;fill:#E8D49A}
@@ -266,11 +268,14 @@ html.xmas p.footer__hols,html.hols p.footer__hols{display:block;margin:0 0 16px;
 </script>
 <script>/* Christmas switch (11 Nov 2026). Sets two classes on <html> by date, so nothing needs editing or uploading afterwards:
    "xmas" = Christmas look, on until the end of 26 Dec 2026.  "hols" = salon closed, 24 Dec 2026 to 11 Jan 2027 (last day open is Wed 23 Dec, back Tue 12 Jan).
-   From 12 Jan 2027 neither is set and the site shows as normal. To end it sooner, delete this script. Preview: add ?xmas=on, ?xmas=closed, ?xmas=after or ?xmas=off to the address. */
-(function(){ var m = /[?&]xmas=(on|closed|after|off)\b/.exec(location.search), n = Date.now(), d = document.documentElement,
-  x = n < new Date(2026, 11, 27).getTime(), h = n >= new Date(2026, 11, 24).getTime() && n < new Date(2027, 0, 12).getTime();
-  if (m) { x = m[1] === 'on' || m[1] === 'closed'; h = m[1] === 'closed' || m[1] === 'after'; }
-  if (x) d.classList.add('xmas'); if (h) d.classList.add('hols'); })();</script>
+   "merry" = the ribbon wishes a Merry Christmas and a Happy New Year, 25 Dec 2026 to 11 Jan 2027 (added 14 Dec 2026, the owner's plan).
+   From 12 Jan 2027 none is set and the site shows as normal. To end it sooner, delete this script.
+   Preview: add ?xmas=on (before 24 Dec), ?xmas=eve (24 Dec), ?xmas=closed (25 and 26 Dec), ?xmas=after (27 Dec to 11 Jan) or ?xmas=off to the address. */
+(function(){ var m = /[?&]xmas=(on|eve|closed|after|off)\b/.exec(location.search), n = Date.now(), d = document.documentElement,
+  x = n < new Date(2026, 11, 27).getTime(), h = n >= new Date(2026, 11, 24).getTime() && n < new Date(2027, 0, 12).getTime(),
+  g = n >= new Date(2026, 11, 25).getTime() && n < new Date(2027, 0, 12).getTime();
+  if (m) { x = m[1] === 'on' || m[1] === 'eve' || m[1] === 'closed'; h = m[1] === 'eve' || m[1] === 'closed' || m[1] === 'after'; g = m[1] === 'closed' || m[1] === 'after'; }
+  if (x) d.classList.add('xmas'); if (h) d.classList.add('hols'); if (g) d.classList.add('merry'); })();</script>
 </head>
 <body>
 <nav class="nav" aria-label="Main navigation">
@@ -283,9 +288,9 @@ html.xmas p.footer__hols,html.hols p.footer__hols{display:block;margin:0 0 16px;
 </div>
 </nav>
 <div class="xmas-strip" role="note" aria-label="Christmas at Hair Avenue">
-<span class="xmas-strip__lead"><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6z"/></svg><span class="xmas-open"><span class="xs-full">Christmas at Hair Avenue</span><span class="xs-short">Christmas hours</span></span><span class="xmas-shut">Christmas break</span></span>
-<span class="xmas-strip__note"><span class="xmas-open"><span class="xs-full">December is filling fast &#183; </span>Open until <span class="xs-full">Wednesday 23 December</span><span class="xs-short">Wed 23 Dec</span></span><span class="xmas-shut">We reopen <span class="xs-full">Tuesday 12 January</span><span class="xs-short">Tue 12 Jan</span></span></span>
-<span class="xmas-strip__links"><a href="/#services"><span class="xmas-open"><span class="xs-full">Book your December appointment</span><span class="xs-short">Filling fast: book now</span></span><span class="xmas-shut"><span class="xs-full">Book online for January</span><span class="xs-short">Book for January</span></span><span class="chev" aria-hidden="true">&rsaquo;</span></a><a href="/gift-vouchers/"><span class="xmas-open"><span class="xs-full">Christmas gift vouchers</span><span class="xs-short">Gift vouchers</span></span><span class="xmas-shut">Gift vouchers</span><span class="chev" aria-hidden="true">&rsaquo;</span></a></span>
+<span class="xmas-strip__lead"><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6z"/></svg><span class="xmas-open"><span class="xs-full">Christmas at Hair Avenue</span><span class="xs-short">Christmas hours</span></span><span class="xmas-shut xmas-eve">Christmas break</span><span class="xmas-merry"><span class="xs-full">Merry Christmas &amp; a Happy New Year</span><span class="xs-short">Merry Christmas &amp; Happy New Year</span></span></span>
+<span class="xmas-strip__note"><span class="xmas-open"><span class="xs-full">December is filling fast &#183; </span>Open until <span class="xs-full">Wednesday 23 December</span><span class="xs-short">Wed 23 Dec</span></span><span class="xmas-shut xmas-eve">We reopen <span class="xs-full">Tuesday 12 January</span><span class="xs-short">Tue 12 Jan</span></span><span class="xmas-merry"><span class="xs-full">We&#8217;re closed for our Christmas break and return on Tuesday 12 January</span><span class="xs-short">Closed &#183; back Tue 12 Jan</span></span></span>
+<span class="xmas-strip__links"><a href="/#services"><span class="xmas-open"><span class="xs-full">Book your December appointment</span><span class="xs-short">Filling fast: book now</span></span><span class="xmas-shut xmas-eve"><span class="xs-full">Book online for January</span><span class="xs-short">Book for January</span></span><span class="xmas-merry"><span class="xs-full">You can still book online</span><span class="xs-short">Book online</span></span><span class="chev" aria-hidden="true">&rsaquo;</span></a><a href="/gift-vouchers/"><span class="xmas-open"><span class="xs-full">Christmas gift vouchers</span><span class="xs-short">Gift vouchers</span></span><span class="xmas-shut">Gift vouchers</span><span class="chev" aria-hidden="true">&rsaquo;</span></a></span>
 </div>
 <header class="hero" style="--hero-img:url('/images/salon/13-foils-action.webp')">
 <span class="label">Colour Specialists</span>
@@ -348,7 +353,7 @@ html.xmas p.footer__hols,html.hols p.footer__hols{display:block;margin:0 0 16px;
 <h2>Balayage vs foils vs foilyage</h2>
 <div class="cmp">
 <div><b>Balayage</b><ul><li>Hand-painted, freehand placement</li><li>Soft, natural gradient with no regrowth line</li><li>Best for low maintenance: 12&#8211;16 weeks between visits</li><li>Brightness builds over one or two visits</li><li>From $395 weekdays, $415 Saturdays</li></ul></div>
-<div><b>Foils (highlights)</b><ul><li>Lightener sealed in foil from close to the root</li><li>The brightest, most even blonde</li><li>Refresh every 8&#8211;12 weeks</li><li>Half head from $319, full head from $370</li><li>See our <a href="/blonde-specialist-canberra/" style="color:#2E7D42;text-decoration:underline">blonde specialists</a> page</li></ul></div>
+<div><b>Foils (highlights)</b><ul><li>Lightener sealed in foil from close to the root</li><li>The brightest, most even blonde</li><li>Refresh every 8&#8211;12 weeks</li><li>Half head from $319, full head from $370</li><li>See our <a href="/foils-canberra/" style="color:#2E7D42;text-decoration:underline">foils and highlights</a> page</li></ul></div>
 <div><b>Foilyage</b><ul><li>Painted like balayage, wrapped like foils</li><li>More lift than balayage, softer than foils</li><li>Refresh every 10&#8211;14 weeks</li><li>Ideal for darker bases wanting a brighter blonde</li><li>Priced as balayage &#8212; quoted at consultation</li></ul></div>
 </div>
 </div>
@@ -428,13 +433,13 @@ html.xmas p.footer__hols,html.hols p.footer__hols{display:block;margin:0 0 16px;
 <h2>Frequently Asked Questions</h2>
 <details><summary>How long does balayage take?</summary><p>Allow 2.5–4 hours depending on hair length, thickness and how much lift we&#x27;re creating. Ultra blonde and corrective work can take longer — we&#x27;ll give you an accurate time at your consultation.</p></details>
 <details><summary>How often do I need to redo balayage?</summary><p>Most clients book a refresh every 12–16 weeks. Because the colour is hand-painted with a soft root blend, it grows out without a harsh line.</p></details>
-<details><summary>Will balayage damage my hair?</summary><p>We use Wella Blondor with Wellaplex bond protection, which reduces breakage by up to 97% compared to traditional lightening. Your stylist will assess your hair&#x27;s condition first and recommend the safest path to your goal.</p></details>
-<details><summary>Do you offer a balayage consultation?</summary><p>Yes — a 15-minute colour consultation is $35. We&#x27;ll assess your hair, discuss tones and placement, and give you an exact quote before you commit.</p></details>
+<details><summary>Will balayage damage my hair?</summary><p>We use Wella Blondor with Wellaplex bond protection. Wella reports up to 97% less hair breakage when its bond builder is used with the lightener, compared with the lightener alone (source: <a href="https://www.wella.com/professional/en-AU/blog/hair-colour/new-blondorplex-formula" target="_blank" rel="noopener">Wella Professionals</a>). Your stylist will assess your hair&#x27;s condition first and recommend the safest path to your goal.</p></details>
+<details><summary>Do you offer a balayage consultation?</summary><p>Yes. A consultation is included at the start of every balayage appointment. If you would rather talk it through before you book, a separate 15-minute colour consultation is $35: we&#x27;ll assess your hair, discuss tones and placement, and give you an exact quote before you commit.</p></details>
 
 <details><summary>How much does balayage cost in Canberra?</summary><p>At Hair Avenue Braddon the Balayage Signature Package is from $415 for short hair ($470 medium, $505 long, $565 extra long) and includes a gloss or toner, WellaPlex bond protection, a hydration mask with scalp massage and a blow wave. On weekdays the Balayage Signature Special is from $395 ($439 medium, $469 long, $490 extra long) with a haircut add-on for $45. Ultra blonde is $570 weekdays or $595 Saturdays, and colour correction $620 weekdays or $670 Saturdays. Thick or very dense hair is $50 more, and you get an exact quote at your consultation.</p></details>
 <details><summary>Does balayage work on dark or brunette hair?</summary><p>Beautifully. Caramel, honey and bronde balayage add dimension to dark hair without turning it blonde, and a shadow root keeps the grow-out soft. If you want a very light blonde result on a dark base, we may plan it over two visits so the hair stays healthy.</p></details>
 <details><summary>Can I have balayage on short hair?</summary><p>Yes. Bobs and lobs suit balayage particularly well &#x2014; we adjust the placement so the lightness sits where it frames your face and catches the light, rather than only on the ends.</p></details>
-<details><summary>Can I get balayage over box dye or previously coloured hair?</summary><p>Usually, but it needs a careful assessment first. Box dye and old colour lift unevenly, so your stylist may recommend a colour-correction approach, a strand test or a two-step plan. Bring photos of your hair history to the consultation.</p></details>
+<details><summary>Can I get balayage over box dye or previously coloured hair?</summary><p>Usually, but it needs a careful assessment first. Box dye and old colour lift unevenly, so your stylist may recommend a <a href="/colour-correction-canberra/" style="color:#2E7D42;text-decoration:underline">colour-correction</a> approach, a strand test or a two-step plan. Bring photos of your hair history to the consultation.</p></details>
 <details><summary>How should I prepare for my appointment?</summary><p>Come with clean, dry hair washed a day or two before, wear your hair the way you normally do so we can see how it falls, and bring inspiration photos. If you&#x27;re also booking a haircut, the colour goes first so the cut shows off the finished blend.</p></details>
 <details><summary>Can I add a haircut to my balayage?</summary><p>Any day of the week you can add a cut and blow wave when you book. On weekdays, the Balayage Special Deal includes a discounted haircut add-on ($45 instead of $65).</p></details>
 </div>
@@ -442,7 +447,7 @@ html.xmas p.footer__hols,html.hols p.footer__hols{display:block;margin:0 0 16px;
 <section style="padding-top:0">
 <div class="container">
 <h2>Explore more services</h2>
-<div class="cross"><a href="/blonde-specialist-canberra/">Blonde Specialists</a><a href="/hair-colour-canberra/">Hair Colour</a><a href="/hair-smoothfiller-canberra/">Hair SmoothFiller</a><a href="/nanoplasty-canberra/">Nanoplasty</a><a href="/guides/how-long-does-balayage-last/">Guide: How long does balayage last?</a><a href="/guides/balayage-vs-foils/">Guide: Balayage vs foils</a><a href="/grey-blending-canberra/">Grey Blending</a><a href="/hair-extensions-canberra/">Hair Extensions</a><a href="/#services">All Services &amp; Pricing</a></div>
+<div class="cross"><a href="/blonde-specialist-canberra/">Blonde Specialists</a><a href="/foils-canberra/">Foils &amp; Highlights</a><a href="/colour-correction-canberra/">Colour Correction</a><a href="/hair-colour-canberra/">Hair Colour</a><a href="/hair-smoothfiller-canberra/">Hair SmoothFiller</a><a href="/nanoplasty-canberra/">Nanoplasty</a><a href="/guides/how-long-does-balayage-last/">Guide: How long does balayage last?</a><a href="/guides/balayage-vs-foils/">Guide: Balayage vs foils</a><a href="/grey-blending-canberra/">Grey Blending</a><a href="/hair-extensions-canberra/">Hair Extensions</a><a href="/#services">All Services &amp; Pricing</a></div>
 </div>
 </section>
 <div class="cta-band">
@@ -454,7 +459,7 @@ html.xmas p.footer__hols,html.hols p.footer__hols{display:block;margin:0 0 16px;
 <footer>
 <div class="container">
 <p class="footer__xmas">Merry Christmas and a Happy New Year from all of us at Hair Avenue.</p>
-<p class="footer__hols">Open until Wednesday 23 December &#183; Back Tuesday 12 January</p>
+<p class="footer__hols"><span class="xmas-open">Open until Wednesday 23 December</span><span class="xmas-shut">Closed for our Christmas break</span> &#183; Back Tuesday 12 January</p>
 <p><strong>Hair Avenue Braddon</strong> — Unit 102/16 Lonsdale St, Braddon ACT 2612 · <a href="tel:0449801937">0449 801 937</a></p>
 <p style="margin-top:8px"><a href="/">Home</a> · <a href="/#services">Services</a> · <a href="/reviews/">Reviews</a> · <a href="/terms-and-conditions/">Terms &amp; Conditions</a></p>
 <p style="margin-top:8px;opacity:.6">© 2026 Hair Avenue Braddon. All rights reserved.</p>

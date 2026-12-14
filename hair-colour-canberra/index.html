@@ -218,7 +218,7 @@
      "name": "Do I need a consultation before colouring?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "For all over colour, regrowth and toner you can book straight in online, and choosing your shade is part of the appointment. For a big change, going lighter or a colour correction, or if you are not sure what to book, book a 15-minute consultation ($35) first. Consultations are available Monday to Friday."
+      "text": "For all over colour, regrowth and toner you can book straight in online, and choosing your shade is part of the appointment. For a big change, going lighter or a colour correction, or if you are not sure what to book, book a 15-minute consultation ($35) first. Consultations are available on weekdays."
      }
     },
     {
@@ -416,9 +416,11 @@ details a{color:#2E7D42;text-decoration:underline}
 /* ===== Christmas strip + footer greeting (11 Nov 2026) =====
    Shown only while <html> has the class "xmas" (Christmas look, until 26 Dec 2026) or "hols" (salon closed, 24 Dec 2026 to 11 Jan 2027).
    The script at the end of <head> sets them by date, so the page goes back to normal by itself. Preview: ?xmas=on, ?xmas=closed, ?xmas=after, ?xmas=off. */
-.xmas-strip,.xmas-shut,.xmas-strip .xs-short,p.footer__xmas,p.footer__hols{display:none}
+.xmas-strip,.xmas-shut,.xmas-merry,.xmas-strip .xs-short,p.footer__xmas,p.footer__hols{display:none}
 html.hols .xmas-open{display:none}
 html.hols .xmas-shut{display:inline}
+html.merry .xmas-merry{display:inline}
+html.merry .xmas-shut.xmas-eve{display:none}
 html.xmas .xmas-strip,html.hols .xmas-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 22px;margin:0;padding:9px 20px;background:linear-gradient(90deg,#56101d 0%,#7d1a2b 50%,#56101d 100%);border-bottom:1px solid rgba(232,212,154,.5);color:#f6e7c1;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:.84rem;font-weight:400;line-height:1.4;letter-spacing:.02em;text-align:center}
 .xmas-strip__lead{display:inline-flex;align-items:center;gap:8px;font-family:'New York',ui-serif,Georgia,'Times New Roman',serif;font-style:italic;font-size:1.02rem;color:#fbeecb;white-space:nowrap}
 .xmas-strip__lead svg{width:12px;height:12px;flex:0 0 auto;fill:#E8D49A}
@@ -448,11 +450,14 @@ html.xmas p.footer__hols,html.hols p.footer__hols{display:block;margin:0 0 16px;
 </script>
 <script>/* Christmas switch (11 Nov 2026). Sets two classes on <html> by date, so nothing needs editing or uploading afterwards:
    "xmas" = Christmas look, on until the end of 26 Dec 2026.  "hols" = salon closed, 24 Dec 2026 to 11 Jan 2027 (last day open is Wed 23 Dec, back Tue 12 Jan).
-   From 12 Jan 2027 neither is set and the site shows as normal. To end it sooner, delete this script. Preview: add ?xmas=on, ?xmas=closed, ?xmas=after or ?xmas=off to the address. */
-(function(){ var m = /[?&]xmas=(on|closed|after|off)\b/.exec(location.search), n = Date.now(), d = document.documentElement,
-  x = n < new Date(2026, 11, 27).getTime(), h = n >= new Date(2026, 11, 24).getTime() && n < new Date(2027, 0, 12).getTime();
-  if (m) { x = m[1] === 'on' || m[1] === 'closed'; h = m[1] === 'closed' || m[1] === 'after'; }
-  if (x) d.classList.add('xmas'); if (h) d.classList.add('hols'); })();</script>
+   "merry" = the ribbon wishes a Merry Christmas and a Happy New Year, 25 Dec 2026 to 11 Jan 2027 (added 14 Dec 2026, the owner's plan).
+   From 12 Jan 2027 none is set and the site shows as normal. To end it sooner, delete this script.
+   Preview: add ?xmas=on (before 24 Dec), ?xmas=eve (24 Dec), ?xmas=closed (25 and 26 Dec), ?xmas=after (27 Dec to 11 Jan) or ?xmas=off to the address. */
+(function(){ var m = /[?&]xmas=(on|eve|closed|after|off)\b/.exec(location.search), n = Date.now(), d = document.documentElement,
+  x = n < new Date(2026, 11, 27).getTime(), h = n >= new Date(2026, 11, 24).getTime() && n < new Date(2027, 0, 12).getTime(),
+  g = n >= new Date(2026, 11, 25).getTime() && n < new Date(2027, 0, 12).getTime();
+  if (m) { x = m[1] === 'on' || m[1] === 'eve' || m[1] === 'closed'; h = m[1] === 'eve' || m[1] === 'closed' || m[1] === 'after'; g = m[1] === 'closed' || m[1] === 'after'; }
+  if (x) d.classList.add('xmas'); if (h) d.classList.add('hols'); if (g) d.classList.add('merry'); })();</script>
 </head>
 <body>
 <nav class="nav" aria-label="Main navigation">
@@ -465,9 +470,9 @@ html.xmas p.footer__hols,html.hols p.footer__hols{display:block;margin:0 0 16px;
 </div>
 </nav>
 <div class="xmas-strip" role="note" aria-label="Christmas at Hair Avenue">
-<span class="xmas-strip__lead"><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6z"/></svg><span class="xmas-open"><span class="xs-full">Christmas at Hair Avenue</span><span class="xs-short">Christmas hours</span></span><span class="xmas-shut">Christmas break</span></span>
-<span class="xmas-strip__note"><span class="xmas-open"><span class="xs-full">December is filling fast &#183; </span>Open until <span class="xs-full">Wednesday 23 December</span><span class="xs-short">Wed 23 Dec</span></span><span class="xmas-shut">We reopen <span class="xs-full">Tuesday 12 January</span><span class="xs-short">Tue 12 Jan</span></span></span>
-<span class="xmas-strip__links"><a href="/#services"><span class="xmas-open"><span class="xs-full">Book your December appointment</span><span class="xs-short">Filling fast: book now</span></span><span class="xmas-shut"><span class="xs-full">Book online for January</span><span class="xs-short">Book for January</span></span><span class="chev" aria-hidden="true">&rsaquo;</span></a><a href="/gift-vouchers/"><span class="xmas-open"><span class="xs-full">Christmas gift vouchers</span><span class="xs-short">Gift vouchers</span></span><span class="xmas-shut">Gift vouchers</span><span class="chev" aria-hidden="true">&rsaquo;</span></a></span>
+<span class="xmas-strip__lead"><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6z"/></svg><span class="xmas-open"><span class="xs-full">Christmas at Hair Avenue</span><span class="xs-short">Christmas hours</span></span><span class="xmas-shut xmas-eve">Christmas break</span><span class="xmas-merry"><span class="xs-full">Merry Christmas &amp; a Happy New Year</span><span class="xs-short">Merry Christmas &amp; Happy New Year</span></span></span>
+<span class="xmas-strip__note"><span class="xmas-open"><span class="xs-full">December is filling fast &#183; </span>Open until <span class="xs-full">Wednesday 23 December</span><span class="xs-short">Wed 23 Dec</span></span><span class="xmas-shut xmas-eve">We reopen <span class="xs-full">Tuesday 12 January</span><span class="xs-short">Tue 12 Jan</span></span><span class="xmas-merry"><span class="xs-full">We&#8217;re closed for our Christmas break and return on Tuesday 12 January</span><span class="xs-short">Closed &#183; back Tue 12 Jan</span></span></span>
+<span class="xmas-strip__links"><a href="/#services"><span class="xmas-open"><span class="xs-full">Book your December appointment</span><span class="xs-short">Filling fast: book now</span></span><span class="xmas-shut xmas-eve"><span class="xs-full">Book online for January</span><span class="xs-short">Book for January</span></span><span class="xmas-merry"><span class="xs-full">You can still book online</span><span class="xs-short">Book online</span></span><span class="chev" aria-hidden="true">&rsaquo;</span></a><a href="/gift-vouchers/"><span class="xmas-open"><span class="xs-full">Christmas gift vouchers</span><span class="xs-short">Gift vouchers</span></span><span class="xmas-shut">Gift vouchers</span><span class="chev" aria-hidden="true">&rsaquo;</span></a></span>
 </div>
 <header class="hero" style="--hero-img:url('/images/salon/09-colour-consult.webp')">
 <span class="label">Wella Colour Salon</span>
@@ -521,8 +526,8 @@ html.xmas p.footer__hols,html.hols p.footer__hols{display:block;margin:0 0 16px;
 <div class="type" style="--sw:linear-gradient(#bdb9b3,#5a4638)"><b>Grey coverage</b><p>Permanent colour with up to 100% grey coverage, matched to your natural shade so it looks like your own hair.</p><a href="#grey">How we cover grey &rsaquo;</a></div>
 <div class="type" style="--sw:linear-gradient(#f1ede4,#cfc6b4)"><b>Grey blending</b><p>Fine highlights and a gloss soften silver instead of hiding it, with no hard regrowth line. From $440.</p><a href="/grey-blending-canberra/">More about grey blending &rsaquo;</a></div>
 <div class="type" style="--sw:linear-gradient(#5a4030,#e3c690)"><b>Balayage</b><p>Hand-painted lightness that melts from a deeper root to brighter ends and grows out softly. From $395 on weekdays.</p><a href="/balayage-canberra/">More about balayage &rsaquo;</a></div>
-<div class="type" style="--sw:linear-gradient(#f6ecd2,#e2c98f)"><b>Foils and blonde</b><p>Half or full head foils for the brightest blonde, toned icy, creamy or golden. Half head from $319.</p><a href="/blonde-specialist-canberra/">Meet our blonde specialists &rsaquo;</a></div>
-<div class="type" style="--sw:linear-gradient(#b5562f,#3a2418)"><b>Colour correction</b><p>Box dye, banding or a colour that went wrong, corrected step by step. It starts with a 15-minute consultation ($35).</p><a href="#change">Changing or fixing a colour &rsaquo;</a></div>
+<div class="type" style="--sw:linear-gradient(#f6ecd2,#e2c98f)"><b>Foils and blonde</b><p>Half or full head foils for the brightest blonde, toned icy, creamy or golden. Half head from $319.</p><a href="/foils-canberra/">More about foils and highlights &rsaquo;</a></div>
+<div class="type" style="--sw:linear-gradient(#b5562f,#3a2418)"><b>Colour correction</b><p>Box dye, banding or a colour that went wrong, corrected step by step. It starts with a 15-minute consultation ($35).</p><a href="/colour-correction-canberra/">More about colour correction &rsaquo;</a></div>
 </div>
 </div>
 </section>
@@ -540,7 +545,7 @@ html.xmas p.footer__hols,html.hols p.footer__hols{display:block;margin:0 0 16px;
 <p><b>Going darker or richer.</b> Chocolate, espresso, mocha or back to your natural shade: this is all over colour, with one even tone from roots to ends.</p>
 <p><b>Coppers and reds.</b> From soft rose copper to vivid red. These are the quickest shades to fade, so a gloss between colours keeps them bright.</p>
 <p><b>Going lighter.</b> Permanent colour can lift natural, uncoloured hair by up to five levels. It cannot lighten hair that already has colour in it, so going lighter over old colour or box dye means foils, balayage or a colour correction. That is work for our <a href="/blonde-specialist-canberra/">blonde specialists</a>.</p>
-<p><b>Fixing a colour.</b> Box dye that went too dark, bands of different colour or patchy bleach are colour corrections. They are booked as a separate service, from $620 on weekdays or $670 on Saturdays, and removing old colour is quoted separately. Start with a <a href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV_2roBoXxupMvYk2LVDPdAg" target="_blank" rel="noopener">15-minute consultation ($35)</a>, where we look at your hair&#8217;s history and tell you what is achievable and how many visits it may take.</p>
+<p><b>Fixing a colour.</b> Box dye that went too dark, bands of different colour or patchy bleach are <a href="/colour-correction-canberra/">colour corrections</a>. They are booked as a separate service, from $620 on weekdays or $670 on Saturdays, and removing old colour is quoted separately. Start with a <a href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV_2roBoXxupMvYk2LVDPdAg" target="_blank" rel="noopener">15-minute consultation ($35)</a>, where we look at your hair&#8217;s history and tell you what is achievable and how many visits it may take.</p>
 </div>
 </div>
 </section>
@@ -587,8 +592,8 @@ html.xmas p.footer__hols,html.hols p.footer__hols{display:block;margin:0 0 16px;
 <div class="price-card"><div class="row"><span class="name">Regrowth + All Over Toner</span><span class="price">from $230</span></div><p>Fresh colour at the roots and a toner through the mid-lengths and ends, for regrowth with unwanted warm tones (red, orange or yellow) through the rest of your hair. Includes a hair mask at the basin and a blow wave. Short $230 &#183; Medium $250 &#183; Long $275. Add a haircut for $65.</p><a href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV7cS6yvWGVZdj26jjsS84r8" target="_blank" rel="noopener">Book Now</a></div>
 <div class="price-card"><div class="row"><span class="name">Scalp Bleach Regrowth + Toner</span><span class="price">from $320</span></div><p>For keeping up a blonde you already have: your regrowth is lifted, then toned to blend into the rest. Includes a gloss or toner, a treatment mask and a blow wave or iron finish. Short $320 &#183; Medium $350 &#183; Long $395. Add a haircut for $65.</p><a href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFVwvCD5fUIGpAR13s5zzX528" target="_blank" rel="noopener">Book Now</a></div>
 <div class="price-card"><div class="row"><span class="name">Toner / Gloss Maintenance &#8212; with Blow Wave</span><span class="price">from $165</span></div><p>A gentle, bleach-free colour over the colour you have. It takes out brassy tones, adds depth and shine and lasts around 4 to 6 weeks. Short $165 &#183; Medium $199 &#183; Long $240 &#183; Extra long $275. Bouncy blow wave upgrade + $20.</p><a href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV0qDbPSFl2GQFmyEixso_5Q" target="_blank" rel="noopener">Book Now</a></div>
-<div class="price-card"><div class="row"><span class="name">Hair Consultation (colour, extensions or perm)</span><span class="price">$35</span></div><p>Fifteen minutes with a stylist, Monday to Friday. For a big change, going lighter, a colour correction, or when you are not sure what to book. You leave with a clear plan and a quote.</p><a href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV_2roBoXxupMvYk2LVDPdAg" target="_blank" rel="noopener">Book Consultation</a></div>
-<p class="also">Lightening and grey blending have their own pages: <a href="/balayage-canberra/">balayage</a> from $395 on weekdays, <a href="/blonde-specialist-canberra/">half and full head foils</a> from $319, and <a href="/grey-blending-canberra/">grey blending</a> from $440.</p>
+<div class="price-card"><div class="row"><span class="name">Hair Consultation (colour, extensions or perm)</span><span class="price">$35</span></div><p>Fifteen minutes with a stylist, on weekdays. For a big change, going lighter, a colour correction, or when you are not sure what to book. You leave with a clear plan and a quote.</p><a href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV_2roBoXxupMvYk2LVDPdAg" target="_blank" rel="noopener">Book Consultation</a></div>
+<p class="also">Lightening and grey blending have their own pages: <a href="/balayage-canberra/">balayage</a> from $395 on weekdays, <a href="/foils-canberra/">half and full head foils</a> from $319, and <a href="/grey-blending-canberra/">grey blending</a> from $440.</p>
 <p class="fine">Length guide: short is above the chin, medium is chin to shoulder, long is shoulder to mid arm and extra long is below mid arm to the elbow. See our <a href="/guides/hair-length-guide/">hair length guide</a>. Not sure which to pick? Choose the closest match and we&#8217;ll confirm at your appointment.</p>
 <p class="fine">&#8220;From&#8221; prices are a guide. The final price depends on your hair length, thickness and the complexity of your service, and if your hair needs extra product on the day an additional $50 to $100 may apply. Colour correction is a separate service. All our midweek offers are on the <a href="/tue-fri-specials/">Weekday Specials</a> page.</p>
 </div>
@@ -646,7 +651,7 @@ html.xmas p.footer__hols,html.hols p.footer__hols{display:block;margin:0 0 16px;
 <details><summary>Can I go lighter with an all over colour?</summary><p>On natural, uncoloured hair, permanent colour can lift by up to five levels. It cannot lighten hair that already has colour in it. To go lighter over old colour or box dye you need lightening, such as <a href="/blonde-specialist-canberra/">foils</a> or <a href="/balayage-canberra/">balayage</a>, or a colour correction. If you are not sure, book a 15-minute consultation ($35) first.</p></details>
 <details><summary>Can you fix box dye or a colour that went wrong?</summary><p>Yes. Colour correction is a separate service, from $620 on weekdays or $670 on Saturdays, and removing old colour is quoted separately. Book a 15-minute consultation ($35) first: we look at your hair’s history and condition and tell you what is achievable and how many visits it may take.</p></details>
 <details><summary>Will colouring damage my hair?</summary><p>We colour with Wella Koleston Perfect ME+, whose Pure Balance Technology gives truer colour with significantly less damage, colour after colour. You can add the Intense Mist Hair Treatment for $20 with an all over colour or a regrowth to put moisture back in. If your hair is not ready for the colour you want yet, we will tell you and give you a plan to get it there.</p></details>
-<details><summary>Do I need a consultation before colouring?</summary><p>For all over colour, regrowth and toner you can book straight in online, and choosing your shade is part of the appointment. For a big change, going lighter or a colour correction, or if you are not sure what to book, book a 15-minute consultation ($35) first. Consultations are available Monday to Friday.</p></details>
+<details><summary>Do I need a consultation before colouring?</summary><p>For all over colour, regrowth and toner you can book straight in online, and choosing your shade is part of the appointment. For a big change, going lighter or a colour correction, or if you are not sure what to book, book a 15-minute consultation ($35) first. Consultations are available on weekdays.</p></details>
 <details><summary>Are there midweek specials on hair colour?</summary><p>Yes. On weekdays, all over colour is from $210: short $210, medium $234, long $269 and extra long or thick $299, and you can add a haircut for $45 (normally $65). All our midweek offers are on the <a href="/tue-fri-specials/">Weekday Specials</a> page.</p></details>
 <details><summary>Which hair colour brand do you use?</summary><p>Wella Professionals exclusively. Our permanent colour is Koleston Perfect ME+, and our glosses and toners are mixed from Wella professional colour.</p></details>
 <details><summary>Where can I get my hair coloured in Canberra?</summary><p>Hair Avenue is a Wella colour salon at Unit 102/16 Lonsdale Street, Braddon, a few minutes from Civic, rated 4.9 stars from 200+ Google reviews. Parking and the light rail are both close by. Book online, or call 0449 801 937.</p></details>
@@ -655,7 +660,7 @@ html.xmas p.footer__hols,html.hols p.footer__hols{display:block;margin:0 0 16px;
 <section style="padding-top:0">
 <div class="container">
 <h2>Explore more services</h2>
-<div class="cross"><a href="/regrowth-canberra/">Root Regrowth</a><a href="/balayage-canberra/">Balayage</a><a href="/blonde-specialist-canberra/">Blonde Specialists</a><a href="/grey-blending-canberra/">Grey Blending</a><a href="/tue-fri-specials/">Weekday Specials</a><a href="/haircuts-canberra/">Haircuts</a><a href="/our-work/">Our Work</a><a href="/guides/stop-blonde-going-brassy/">Guide: Stop blonde going brassy</a><a href="/guides/hair-length-guide/">Guide: Hair Length</a><a href="/guides/hair-salon-prices-canberra/">Guide: Salon prices</a><a href="/#services">All Services &amp; Pricing</a></div>
+<div class="cross"><a href="/regrowth-canberra/">Root Regrowth</a><a href="/foils-canberra/">Foils &amp; Highlights</a><a href="/colour-correction-canberra/">Colour Correction</a><a href="/balayage-canberra/">Balayage</a><a href="/blonde-specialist-canberra/">Blonde Specialists</a><a href="/grey-blending-canberra/">Grey Blending</a><a href="/tue-fri-specials/">Weekday Specials</a><a href="/haircuts-canberra/">Haircuts</a><a href="/our-work/">Our Work</a><a href="/guides/stop-blonde-going-brassy/">Guide: Stop blonde going brassy</a><a href="/guides/hair-length-guide/">Guide: Hair Length</a><a href="/guides/hair-salon-prices-canberra/">Guide: Salon prices</a><a href="/#services">All Services &amp; Pricing</a></div>
 </div>
 </section>
 <div class="cta-band">
@@ -668,7 +673,7 @@ html.xmas p.footer__hols,html.hols p.footer__hols{display:block;margin:0 0 16px;
 <footer>
 <div class="container">
 <p class="footer__xmas">Merry Christmas and a Happy New Year from all of us at Hair Avenue.</p>
-<p class="footer__hols">Open until Wednesday 23 December &#183; Back Tuesday 12 January</p>
+<p class="footer__hols"><span class="xmas-open">Open until Wednesday 23 December</span><span class="xmas-shut">Closed for our Christmas break</span> &#183; Back Tuesday 12 January</p>
 <p><strong>Hair Avenue Braddon</strong> — Unit 102/16 Lonsdale St, Braddon ACT 2612 · <a href="tel:0449801937">0449 801 937</a></p>
 <p style="margin-top:8px"><a href="/">Home</a> · <a href="/#services">Services</a> · <a href="/reviews/">Reviews</a> · <a href="/terms-and-conditions/">Terms &amp; Conditions</a></p>
 <p style="margin-top:8px;opacity:.6">© 2026 Hair Avenue Braddon. All rights reserved.</p>
