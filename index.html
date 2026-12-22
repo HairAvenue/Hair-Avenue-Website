@@ -3954,13 +3954,18 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
   if ((mo && mo[1] === 'one') || (!mo && n >= new Date(2026, 11, 15).getTime() && n < new Date(2026, 11, 22).getTime())) d.classList.add('xmas-one');
   if ((mo && mo[1] === 'done') || (!mo && n >= new Date(2026, 11, 22).getTime())) d.classList.add('xmas-done');
   if (x) d.classList.add('xmas'); if (h) d.classList.add('hols'); if (g) d.classList.add('merry'); })();</script>
-<style>/* Waiting list card at the bottom of the services section (22 Dec 2026) */
-.wlbar{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:620px;margin:30px auto 0;padding:14px 16px 14px 26px;text-align:left;background:rgba(253,252,249,.97);border:1px solid rgba(201,169,110,.55);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
-.wlbar__eyebrow{display:block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9a7b3c}
-.wlbar__title{display:block;margin-top:3px;font-weight:700;font-size:1.08rem;line-height:1.25;color:#1d1d1f}
-.wlbar__btn{flex:0 0 auto;background:#2E7D42;color:#fff;border:1.5px solid #C9A96E;border-radius:980px;padding:11px 22px;font-size:.9rem;font-weight:600;white-space:nowrap;transition:background .25s}
-.wlbar__btn:hover{background:#388E4C;color:#fff}
-@media(max-width:600px){.wlbar{padding:14px 14px 14px 20px}.wlbar__btn{padding:10px 16px}}
+<style>/* Quiet hiring and waiting list links (22 Dec 2026): the hiring banner is off and the waiting list card is gone. */
+/* "Work with us" shows in the menu bar from 900px wide; from 900 to 1099 the links sit a little closer to make room.
+   Narrower than that (a tablet held upright) there is no room in the bar: the footer link and the Join Our Team section cover it. */
+@media (min-width: 900px) and (max-width: 1099px) { .nav__li-jobs { display: list-item; } .nav__links { gap: clamp(12px, calc(12px + (100vw - 900px) * 0.1), 32px); } .nav__link { font-size: 0.78rem; } }
+.team-hire{max-width:640px;margin:34px auto 0;padding:20px 16px 0;border-top:1px solid rgba(232,212,154,.3);text-align:center;font-size:.98rem;line-height:1.6;color:rgba(255,255,255,.9);text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.team-hire b{color:#fff;font-weight:700}
+.team-hire a{color:#E8D49A;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(232,212,154,.6);white-space:nowrap}
+.team-hire a:hover{color:#fff;text-decoration-color:#E8D49A}
+.menu-wl{display:inline-block;margin:0 0 0 16px;font-size:.84rem;font-weight:600;color:#2E5339;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(46,83,57,.4)}
+.menu-wl:hover{color:#142a18;text-decoration-color:#2E5339}
+@media(max-width:600px){.menu-wl{display:block;margin:12px 0 0}.menu-wl + p{margin-top:14px}}
+.faq-item__a-inner a{color:#2E7D42;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 
@@ -4036,7 +4041,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 </div>
 </div>
 </header>
-<div class="hire hire--below" id="hireBanner" data-hiring="on" role="note" aria-label="We&#8217;re hiring"><span class="hire__txt"><b>We&#8217;re hiring:</b> Senior Hairdresser and apprentices. Among the best pay in Canberra.</span><a class="hire__btn" href="/work-with-us/">See the roles</a></div>
+<div class="hire hire--below" id="hireBanner" data-hiring="off" role="note" aria-label="We&#8217;re hiring"><span class="hire__txt"><b>We&#8217;re hiring:</b> Senior Hairdresser and apprentices. Among the best pay in Canberra.</span><a class="hire__btn" href="/work-with-us/">See the roles</a></div>
 <section class="work-band" id="work" aria-labelledby="work-title">
 <div class="container">
 <div class="work-band__head reveal">
@@ -4130,6 +4135,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <div class="menu-item__body">
 <p class="pricing-item__desc">Your very first grey blend &#8212; a dedicated session with the extra time and product it deserves, finished with a gloss/toner and polished blow wave. Choose this option if you&#8217;re starting grey blending with us, going lighter from a dark base, or correcting uneven colour. Short to medium hair from $575; long or thick hair from $670. Prices include the WellaPlex bond builder ($20, normally $40).</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV6mGnLVeD6QbatjKTtZVU30" rel="noopener" target="_blank" aria-label="Book first-time grey blending online">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 <details class="menu-item" id="svc-grey-blending" data-name="Grey Blending" data-price="$440 – $565">
@@ -4137,6 +4143,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <div class="menu-item__body">
 <p class="pricing-item__desc">Canberra&#8217;s grey blending specialists &#8212; embrace your grey and make it truly gorgeous, the full service start to finish. Grey blending colour tailored to your hair and colour history, a gloss or toner to perfect your tone, a WellaPlex bond treatment and intensive nourishing treatment at the basin, and a polished blow wave or iron-styled finish. It grows out naturally, so you can go longer between visits.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV6mGnLVeD6QbatjKTtZVU30" rel="noopener" target="_blank">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 <details class="menu-item" id="svc-grey-toner" data-name="Grey Blend Maintenance Toner" data-price="from $220" data-alias="Post Grey Blend Maintenance Toner|Grey Blend Double Gloss Toner|Grey Blending Toner|Grey Toner|Grey Gloss">
@@ -4145,6 +4152,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <p class="pricing-item__desc">The top-up visit for clients who already have grey blending with us. A double gloss toner sits over your existing colour, with no bleach and no foils &#8212; it takes out orange and red tones, softens your grey back into your colour and adds shine. It lasts around 4&#8211;6 weeks, and helps your grey blend go longer before your next foils.</p>
 <p class="pricing-item__desc">Finished with a smooth blow wave. Short $220 &#183; Medium $254 &#183; Long $295 &#183; Extra long $330. Prices include the Intense Mist Hair Treatment at half price ($20, normally $40). Bouncy blow wave upgrade + $20. New to grey blending? Book Grey Blending &#8212; First Time.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFVyurZGktSKP393nRjD25JjM" rel="noopener" target="_blank" aria-label="Book the Grey Blend Maintenance Toner online">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 </div>
@@ -4160,6 +4168,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <p class="pricing-item__desc">A tailored balayage colour experience designed for a vibrant, easy-to-maintain look with a gorgeous face-framing glow. Our stylists use strategic placement techniques for maximum visual impact with minimal upkeep between visits. Includes a gloss/toner, WellaPlex bond protection and a blow wave finish. Ultra Blonde (from $595) and Colour Correction (from $670) options available when you book.</p>
 <p class="pricing-item__desc menu-tiers">Short $415 &#183; Medium $470 &#183; Long $505 &#183; Extra long $565. Prices include the WellaPlex bond builder ($20, normally $40). Add a haircut for $65.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV0b39yNcvZ1XnvdShve23Mg" rel="noopener" target="_blank">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 <details class="menu-item menu-item--tf has-tf" id="svc-balayage-tf" data-name="Balayage, midweek" data-alias="Balayage Signature Special|Balayage — Weekday Special" data-price="from $395">
@@ -4181,6 +4190,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 </details>
 <p class="pricing-item__desc menu-tiers">Short $395 &#183; Medium $439 &#183; Long $469 &#183; Extra long $490. Prices include the WellaPlex bond builder ($20, normally $40). Ultra blonde from $570, colour correction from $620. Add a haircut for $45.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFVzO1Js8jlGXGQs07gAe5Sko" rel="noopener" target="_blank">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 </div>
@@ -4196,6 +4206,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <p class="pricing-item__desc">Our highlight and balayage services are powered by Wella Blondor — the professional lightening system trusted for controlled, reliable lift across the full blonde spectrum. Blondor delivers up to 9 levels of lift with built-in Bond Builder Technology for up to 97% less breakage. Anti-yellow molecules work during the lifting process to neutralise unwanted warmth, so your blonde comes out clean and exactly where you want it. Paired with Wellaplex bond protection, your hair stays strong and feels as healthy as it looks. Includes toner and blow wave. Ultra Blonde and Colour Correction options available.</p>
 <p class="pricing-item__desc menu-tiers">Short $370 &#183; Medium $415 &#183; Long $465 &#183; Extra long $490 &#183; Ultra blonde from $570 &#183; Colour correction from $670. Prices include the WellaPlex bond builder ($20, normally $40). Thick hair is $35 to $50 extra. Add a haircut for $65.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV_2sKO91oCqwKSEoY0JbueA" rel="noopener" target="_blank">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 <details class="menu-item menu-item--tf has-tf" id="svc-full-foils-tf" data-name="Full-Head Foils, midweek" data-alias="Full Head Foils Package + 50% Off Haircut|Full-Head Foils — Weekday Special" data-price="from $360">
@@ -4216,6 +4227,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 </details>
 <p class="pricing-item__desc menu-tiers">Short $360 &#183; Medium $395 &#183; Long $415 &#183; Extra long $465 &#183; Ultra blonde from $520 &#183; Colour correction from $620. Prices include the WellaPlex bond builder ($20, normally $40). Thick hair is $35 to $50 extra. Add a haircut for $45.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV2QQHpJ6hAgpy5YaNvslGa0" rel="noopener" target="_blank">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 <details class="menu-item" id="svc-half-foils" data-name="Half-Head Foils" data-alias="Half-Head Foils Package" data-price="from $319">
@@ -4224,6 +4236,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <p class="pricing-item__desc">Perfect for maintaining existing highlights, adding dimension or achieving a sun-kissed blonde while preserving your natural base colour. A low-maintenance grow-out with a soft, effortlessly stunning finish. Includes face-framing and crown foils, professional toner, treatment and a polished iron-styled finish.</p>
 <p class="pricing-item__desc menu-tiers">Short $319 &#183; Medium $355 &#183; Long $385 &#183; Thick or extra long $415. Prices include the WellaPlex bond builder ($20, normally $40). Add a haircut for $65.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV07vTBIEAvR5cyBbyLpN-Z8" rel="noopener" target="_blank">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 <details class="menu-item menu-item--tf has-tf" id="svc-half-foils-tf" data-name="Half-Head Foils, midweek" data-alias="Half-Head Foils Special Deal|Half-Head Foils — Weekday Special" data-price="from $295">
@@ -4233,6 +4246,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <p class="pricing-item__desc">Refresh your colour with a half head of hand-woven foils at a special midweek price &#8212; brightness and dimension through the top and face-framing sections, finished with a professional toner and polished styling.</p>
 <p class="pricing-item__desc menu-tiers">Short $295 &#183; Medium $330 &#183; Long $365 &#183; Thick or extra long $395. Prices include the WellaPlex bond builder ($20, normally $40). Add a haircut for $45.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV4b5ngtlA2aIcoz-AGTU3Vo" rel="noopener" target="_blank">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 </div>
@@ -4251,6 +4265,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <p class="pricing-item__desc desc-emphasis">Up to 100% grey coverage, up to 5 levels of lift, and natural depth and shine that lasts.</p>
 <p class="pricing-item__desc menu-tiers">Short $229 &#183; Medium $249 &#183; Long $279 &#183; Extra long $309. Add a haircut for $65.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFVxF_C_4mQMY3w_h9tMAd_0s" rel="noopener" target="_blank">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 <details class="menu-item menu-item--tf has-tf" id="svc-all-over-colour-tf" data-name="All Over Colour, midweek" data-alias="All Over Colour Package + 50% Off Haircut|All Over Colour Package + Midweek Haircut Discount|All Over Colour — Weekday Special" data-price="from $210">
@@ -4269,6 +4284,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 </details>
 <p class="pricing-item__desc menu-tiers">Short $210 &#183; Medium $234 &#183; Long $269 &#183; Extra long $299. Add a haircut for $45.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV3YuKrD_7sTrdGKw9pkhjg8" rel="noopener" target="_blank">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 <details class="menu-item" id="svc-toner-gloss" data-name="Toner / Gloss Maintenance" data-price="from $165" data-alias="Toner / Gloss Maintenance (with blow wave)">
@@ -4277,6 +4293,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <p class="pricing-item__desc">Bring your colour back to life between appointments. A gloss (or toner) is a gentle, bleach-free colour that sits over your existing shade &#8212; taking out brassy yellow or orange tones, evening out patchy or dull colour, and adding depth, richness and shine. Think of it as a top coat for your colour, lasting around 4&#8211;6 weeks.</p>
 <p class="pricing-item__desc">Your gloss is mixed to suit your hair using Wella professional colour, and the package is completed with a professional blow wave and styling.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV0qDbPSFl2GQFmyEixso_5Q" rel="noopener" target="_blank">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 </div>
@@ -4289,6 +4306,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <div class="menu-item__body">
 <p class="pricing-item__desc">Just need your roots refreshed? Seamlessly blend new growth with your existing colour for a flawless, natural finish &#8212; ideal for regular colour maintenance and grey cover, with no bleach needed. Includes Wella regrowth colour, shampoo &amp; a polished blow wave or iron-styled finish.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV-2CYQcH03edgARkSEc1xXo" rel="noopener" target="_blank">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 <details class="menu-item" id="svc-regrowth-toner" data-name="Regrowth + All Over Toner" data-price="from $230" data-alias="Regrowth + All Over Toner Package">
@@ -4296,6 +4314,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <div class="menu-item__body">
 <p class="pricing-item__desc">Revitalise your look with expert regrowth colour paired with a complete toner refresh. This package delivers seamless, vibrant coverage from roots to ends, ensuring your shade stays rich, even and beautifully blended throughout.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV7cS6yvWGVZdj26jjsS84r8" rel="noopener" target="_blank">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 <details class="menu-item" id="svc-scalp-bleach" data-name="Scalp Bleach Regrowth + Toner" data-price="from $320">
@@ -4303,6 +4322,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <div class="menu-item__body">
 <p class="pricing-item__desc">Lift your roots to a flawless, even blonde with our expert scalp bleach regrowth service. Carefully applied to minimise damage while achieving a seamless, bright result. Includes a professional toner &amp; polished blow wave.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFVwvCD5fUIGpAR13s5zzX528" rel="noopener" target="_blank">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 </div>
@@ -4320,6 +4340,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <p class="pricing-item__desc">A fresh, personalised haircut with a shampoo and conditioning treatment at the basin, finished with a smooth blow wave. Simply choose your hair length when booking &#8212; or select Restyle for a complete change of shape. Add the Bouncy Blow Wave upgrade for $20.</p>
 <p class="pricing-item__desc menu-tiers">Short $130 &#183; Medium $150 &#183; Long $170 &#183; Extra long, thick or restyle $185.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV7XuycL-QI0-lzV0moNr2h4" rel="noopener" target="_blank">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 <details class="menu-item menu-item--tf has-tf" id="svc-cut-blow-wave-tf" data-name="Haircut with Blow Wave, midweek" data-alias="Hair Cut &amp; Blow Wave|Haircut with Blow Wave — Weekday Special" data-price="from $120">
@@ -4329,6 +4350,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <p class="pricing-item__desc">A fresh cut with a shampoo and conditioning treatment at the basin and a smooth blow wave to finish, at the midweek price &#8212; priced by hair length when you book. Add the Bouncy Blow Wave upgrade for $20.</p>
 <p class="pricing-item__desc menu-tiers">Short $120 &#183; Medium $135 &#183; Long $150 &#183; Extra long, thick or restyle $170.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV35KZ-62IFNvfTXjj-indc4" rel="noopener" target="_blank">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 </div>
@@ -4341,6 +4363,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <div class="menu-item__body">
 <p class="pricing-item__desc">A quick, expertly executed trim to keep your current style looking sharp and fresh &#8212; no wash, no blow-dry included. Please arrive with freshly washed and dried hair so our stylists can cut with precision and accuracy. For trims only &#8212; if you&#8217;re after a restyle, have thick hair or it&#8217;s been more than three months since your last cut, book a Hair Cut with Blow Wave instead.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/services/nDM-vbXAZ4f_tM8lOQaFV-FZjR3OSDqAVu-HKYLs9m0" rel="noopener" target="_blank">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 <details class="menu-item" id="svc-fringe-trim" data-name="Fringe Trim" data-price="$27" data-alias="Just Fringe Trim">
@@ -4348,6 +4371,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <div class="menu-item__body">
 <p class="pricing-item__desc">A quick, precise fringe trim to keep your bangs looking neat and perfectly shaped between full haircut appointments. Walk-ins are always welcome for this express service. Please note that no shampoo or blow-dry is included.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/services/nDM-vbXAZ4f_tM8lOQaFV2GmuxY40GO52Rtnt9-sVQU" rel="noopener" target="_blank">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 </div>
@@ -4360,6 +4384,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <div class="menu-item__body">
 <p class="pricing-item__desc">A friendly, stress-free dry cut for kids from kindergarten through to Year 6. Our team keeps things fun and relaxed so little ones feel comfortable in the chair. Please arrive with freshly washed, dry hair &#8212; no shampoo or blow-dry is included in this service.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/services/nDM-vbXAZ4f_tM8lOQaFV957xVnKDYdJEXj4PgW1XiM" rel="noopener" target="_blank">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 </div>
@@ -4376,6 +4401,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <p class="pricing-item__desc">A polished, professional blow wave tailored to your hair &#8212; includes a relaxing shampoo with scalp massage and an Intense Hydration Mask at the basin. Want more volume? Add the Bouncy Blow Wave upgrade for $20, or $50 set with rollers for weddings and events. Wearing hair extensions? Choose the extensions option so we can allow the right time and care.</p>
 <p class="pricing-item__desc menu-tiers">Short $95 &#183; Medium $110 &#183; Long $125 &#183; Extra long $145 &#183; With extensions $165.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV-KQ8wNrIOec5oeIcIKKXuo" rel="noopener" target="_blank">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 <details class="menu-item menu-item--tf has-tf" id="svc-blow-wave-tf" data-name="Blow Wave, midweek" data-alias="Blow Wave Midweek Special|Blow Wave — Weekday Special|Blow Dry Midweek" data-price="from $80">
@@ -4385,6 +4411,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <p class="pricing-item__desc">Our professional blow wave at a special midweek price &#8212; shampoo with scalp massage and the Intense Hydration Mask at the basin included. Add the Bouncy Blow Wave upgrade for $20, or $50 set with rollers, and choose the extensions option if you wear them.</p>
 <p class="pricing-item__desc menu-tiers">Short $80 &#183; Medium $95 &#183; Long $110 &#183; Extra long $130 &#183; With extensions $145.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV3KxCYrBOa9UtdPSGe-Z638" rel="noopener" target="_blank">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 <details class="menu-item" id="svc-bouncy" data-name="Bouncy Blow Wave Upgrade" data-price="+ $20" data-alias="Bouncy Blow Wave">
@@ -4392,6 +4419,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <div class="menu-item__body">
 <p class="pricing-item__desc">Add to any blow wave for big, soft volume and movement through the ends, set with a round brush &#8212; ideal for weddings, formals and race days. For fuller volume that holds even longer, choose the roller set upgrade instead for $50. Select the upgrade when you book your blow wave.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV-KQ8wNrIOec5oeIcIKKXuo" rel="noopener" target="_blank" aria-label="Book a bouncy blow wave online">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 </div>
@@ -4404,6 +4432,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <div class="menu-item__body">
 <p class="pricing-item__desc">An elegant, beautifully crafted updo perfect for wedding hair, bridal parties, formals and special occasions. Includes a personalised consultation to design a style that complements your outfit and features. Please arrive with clean, dry hair.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/services/nDM-vbXAZ4f_tM8lOQaFV-83KVI_nv3DzoQU4cJP1o0" rel="noopener" target="_blank">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 <details class="menu-item" id="svc-upstyle-shampoo" data-name="Upstyle with Shampoo &amp; Blow Wave" data-price="from $250" data-alias="Upstyle (with Shampoo &amp; Blow Wave)">
@@ -4411,6 +4440,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <div class="menu-item__body">
 <p class="pricing-item__desc">A complete wedding and formal hair experience, including a relaxing shampoo, professional blow wave and elegant formal styling. Our stylists will create a stunning, long-lasting updo tailored to your look and occasion.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/services/nDM-vbXAZ4f_tM8lOQaFV4b5ngtlA2aIcoz-AGTU3Vo" rel="noopener" target="_blank">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 </div>
@@ -4423,6 +4453,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <div class="menu-item__body">
 <p class="pricing-item__desc">Add a touch of sparkle and eye-catching shine to your hair with beautiful, lightweight tinsel strands. Available in a range of colours to match your style, they are gentle on your hair and last for weeks with normal washing.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/services/nDM-vbXAZ4f_tM8lOQaFV_JP1OBIwk-OuH0sfzBCX8M" rel="noopener" target="_blank">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 <details class="menu-item" id="svc-tinsel-kids" data-name="Hair Tinsel for Kids" data-price="$45">
@@ -4430,6 +4461,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <div class="menu-item__body">
 <p class="pricing-item__desc">Fun, sparkly tinsel strands designed especially for kids who love a bit of extra shimmer and pizzazz. Our safe, gentle application ensures no damage to young hair. Available in a variety of bright, exciting colours. Exclusively for primary and high school students.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/services/nDM-vbXAZ4f_tM8lOQaFVz-2pXcr8IDfzE8eD9186PU" rel="noopener" target="_blank">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 </div>
@@ -4446,6 +4478,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <p class="pricing-item__desc">A premium, formaldehyde-free Brazilian smoothing treatment that rebuilds each strand with amino acids and natural proteins &#8212; beautifully frizz-free, silky-smooth hair with results lasting 6&#8211;12 months. Suitable for most hair types, including colour-treated hair. Allow 3&#8211;4.5 hours in the salon.</p>
 <p class="pricing-item__desc menu-tiers">Short $410 &#183; Medium $549 &#183; Long $599 &#183; Extra long or very thick $690. Add a haircut for $65.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV3Fnu9iG5ML_9k0LZeKK1tw" rel="noopener" target="_blank">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 <details class="menu-item menu-item--tf has-tf" id="svc-nanoplasty-tf" data-name="Nanoplasty, midweek" data-alias="Nanoplasty Smoothing Treatment|Nanoplasty — Weekday Special" data-price="from $410">
@@ -4455,6 +4488,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <p class="pricing-item__desc">Say goodbye to frizz with our premium Nanoplasty smoothing treatment at a special midweek price &#8212; deeply nourishing ingredients leave hair straighter, silkier and easier to manage for months. Book midweek and add a haircut for $45 (normally $65).</p>
 <p class="pricing-item__desc menu-tiers">Short $410 &#183; Medium $520 &#183; Long $570 &#183; Extra long or very thick $650. Add a haircut for $45.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV5nIgzydhxXWsBD0jQxgjD0" rel="noopener" target="_blank">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 </div>
@@ -4468,6 +4502,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <p class="pricing-item__desc">Hair SmoothFiller (Floractive BTX Smooth) is a luxurious, formaldehyde-free smoothing treatment that works like a filler for your strands &#8212; replenishing lost moisture, repairing damage and eliminating frizz from the inside out. Perfect for dry, frizzy, damaged or unruly hair, and safe for coloured and chemically treated hair. Prices include the $35 consultation: short $314, medium $380, long $420.</p>
 <p class="pricing-item__desc">Your natural texture stays &#8212; just smoother, healthier and dramatically easier to style, with results lasting 8&#8211;12 weeks. To keep it at its best at home, we recommend Wella Ultimate Smooth shampoo, conditioner and Miracle Oil serum. An additional $50 may apply for thick hair.</p>
 <a class="pricing-item__book" style="margin:4px 0 12px;" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFVxYFTEV4nabNlcEqjEKQA1U" rel="noopener" target="_blank">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 <p class="pricing-item__desc" style="color:#2E5339; font-weight:500;"><strong>Who it's for:</strong> Anyone dealing with frizz and hard-to-manage hair — especially if you find yourself reaching for the straightener or blow-dryer daily. Results are cumulative, so the more you do it, the smoother it gets.</p>
 <details class="smoothfiller-faq" style="margin-top:8px;">
 <summary class="panel-faq__summary">Common Questions ▾</summary>
@@ -4496,6 +4531,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <p class="pricing-item__desc">Results last several months and grow out softly with no harsh line.</p>
 <p class="pricing-item__desc">Fringe perm $99, root perm $200 and full perms from $230 (short, clipper back and sides) &#8212; priced by hair length when you book, and very long or thick hair may need extra product. First perm with us? Book the perm consultation first ($35).</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV4D4Wv0tvnnaakLnEH0gJ3A" rel="noopener" target="_blank" aria-label="Book the Women's Perm Package online">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 <details class="menu-item" id="svc-shiseido" data-name="Shiseido Permanent Straightening" data-price="from $415" data-alias="Permanent Hair Straightening – Shiseido">
@@ -4503,6 +4539,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <div class="menu-item__body">
 <p class="pricing-item__desc">A professional Shiseido Japanese hair straightening treatment that permanently restructures the hair&#8217;s internal bonds — transforming wavy, curly or coarse hair into sleek, frizz-free, low-maintenance strands. Long-lasting results &#8212; up to 8 months before regrowth shows. A consultation is required prior to booking; not recommended for heavily bleached or severely damaged hair. Formaldehyde-free and gentler than many keratin treatments. Prices include the $35 consultation: short $415, medium $515, long $615.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV-zzElVzy_MmGWgG3taNIog" rel="noopener" target="_blank">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 </div>
@@ -4521,6 +4558,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <p class="pricing-item__desc"><strong>Why it matters:</strong> no guesswork. If your hair isn&#8217;t ready for extensions yet, we&#8217;ll tell you and give you a plan to get it there &#8212; we&#8217;d rather say so now than after.</p>
 <p class="pricing-item__desc"><strong>Good to know:</strong> all installs using salon-supplied Great Lengths hair must be booked with a consultation first, so we can match and order your shades before your fitting.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV_2roBoXxupMvYk2LVDPdAg" rel="noopener" target="_blank" aria-label="Book a tape extension consultation and colour match online">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 <details class="menu-item" id="svc-ext-install" data-name="New Tape Extension Install" data-price="$270 – $570">
@@ -4532,6 +4570,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <p class="pricing-item__desc"><strong>How to prepare:</strong> arrive with clean, dry hair washed with shampoo only &#8212; no conditioner, oils or styling product near the roots, so the tapes bond properly. Booking colour as well? We&#8217;ll do the colour first so your extensions are matched to the fresh shade.</p>
 <p class="pricing-item__desc"><strong>Why clients love it:</strong> the quickest professional extension method to fit, light and comfortable for everyday wear, and the hair is reusable &#8212; it&#8217;s simply moved up every 6&#8211;8 weeks as your own hair grows.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV995KK36SVs6rASMTzwumpQ" rel="noopener" target="_blank" aria-label="Book a new tape extension install online">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 <details class="menu-item" id="svc-ext-move-up" data-name="Tape Extension Move Up" data-price="$280 – $580" data-alias="Tape Extension Move Up Package">
@@ -4543,6 +4582,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <p class="pricing-item__desc"><strong>How to prepare:</strong> come with clean, dry hair, shampoo only, with no conditioner or oils near the tapes. There&#8217;s nothing to take out beforehand &#8212; it all happens in the one visit. Try not to stretch past 8 weeks, as grown-out tapes can tangle and pull.</p>
 <p class="pricing-item__desc"><strong>Why clients love it:</strong> the same Great Lengths hair is reused visit after visit, the result stays consistent, and your natural hair is protected. Wearing extensions from another salon? We&#8217;re happy to move those up too &#8212; if the hair is in good condition we&#8217;ll re-tape it, and if it isn&#8217;t we&#8217;ll tell you honestly what your options are.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV0heQ90vSrGjXXRYL0_TBxY" rel="noopener" target="_blank" aria-label="Book a tape extension move up online">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 <details class="menu-item" id="svc-ext-removal" data-name="Tape Extension Removal" data-price="$100 – $200" data-alias="Tape Extension Removal Express">
@@ -4554,6 +4594,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <p class="pricing-item__desc"><strong>How to prepare:</strong> nothing special &#8212; come as you are. If you&#8217;d like a new set fitted straight after, tell us when you book so we can allow the time.</p>
 <p class="pricing-item__desc"><strong>Good to know:</strong> not our extensions? No problem &#8212; we remove other salons&#8217; work too.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFVz0wvkdpiZWHaYkOy2GP7BY" rel="noopener" target="_blank" aria-label="Book a tape extension removal online">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 </div>
@@ -4591,6 +4632,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <p class="pricing-item__desc">Sharp, clean men&#8217;s cuts by stylists who specialise in clipper work, skin fades and scissor styling &#8212; shaped to your head so it grows out well. Choose a buzz cut, clipper cut, skin fade, scissor style or long-hair cut, each finished with a dry-off and style. Add a shampoo if you like, or arrive with freshly washed hair for the most precise cut. The same cuts cost a little less on weekdays &#8212; pick the day that suits you.</p>
 <p class="pricing-item__desc menu-tiers">Buzz cut $40 &#183; Clipper cut $65 &#183; Skin fade or scissor cut $65 &#183; Long hair $85 &#183; Add a shampoo $15</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV-83KVI_nv3DzoQU4cJP1o0" rel="noopener" target="_blank">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 <details class="menu-item menu-item--tf has-tf" id="svc-mens-haircut-tf" data-name="Men’s Haircut, midweek" data-alias="Men’s Haircut — Weekday Special" data-price="from $40">
@@ -4600,6 +4642,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <p class="pricing-item__desc">The same men&#8217;s cuts at the weekday price.</p>
 <p class="pricing-item__desc menu-tiers">Buzz cut $40 &#183; Clipper cut $55 &#183; Skin fade or scissor cut $60 &#183; Long hair $80 &#183; Add a shampoo $10</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFVyK3W4mE5ISF_nctsewhB0U" rel="noopener" target="_blank">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 </div>
@@ -4612,6 +4655,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <div class="menu-item__body">
 <p class="pricing-item__desc">Thinking about a perm? Start here with a 15-minute chat before you book the perm itself. We check your hair&#8217;s condition and length, and your colour history &#8212; hair that has had colour, bleach, foils or box dye in the last 12 months can&#8217;t be permed &#8212; and recommend the right perm for you. The $35 covers your stylist&#8217;s time and is charged on the day. Bring a photo or two of the look you want, and come with clean, dry hair if you can.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV_2roBoXxupMvYk2LVDPdAg" rel="noopener" target="_blank" aria-label="Book a men's perm consultation online">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 <details class="menu-item" id="mens-perm" data-name="Men’s Perm" data-price="from $250">
@@ -4620,6 +4664,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <p class="pricing-item__desc">Texture, volume and an easy everyday shape that styles in minutes. Men&#8217;s short perm (clipper back and sides, perm through the top) is $230 on weekdays or $250 on Saturday. A short hair style perm (one length all over) is $300 in the perm package under Perms. Includes the perm wrap, processing and neutralising, an Intense Hydration Mask and scalp massage at the basin, and a dry-off and style with aftercare tips. Add a haircut for $65. Allow about 2.5 hours. First perm with us? Book the consultation above first.</p>
 <p class="pricing-item__desc menu-tiers">Men&#8217;s short perm, clipper back and sides. Add a haircut for $65.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFVxw9X5yojPsDTbPzZYmzIGs" rel="noopener" target="_blank">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 <details class="menu-item menu-item--tf has-tf" id="mens-perm-tf" data-name="Men’s Perm, midweek" data-alias="Men’s Perm — Weekday Special" data-price="from $230">
@@ -4629,6 +4674,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <p class="pricing-item__desc">The same men&#8217;s short perm at the weekday price. First perm with us? Book the Men&#8217;s Perm Consultation first.</p>
 <p class="pricing-item__desc menu-tiers">Men&#8217;s short perm, clipper back and sides. Add a haircut for $65.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFVx5CyZSz-fg_AwA79MuI_AM" rel="noopener" target="_blank">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 </div>
@@ -4641,6 +4687,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <span class="pkg-availability"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><rect height="18" rx="2" width="18" x="3" y="4"></rect><line x1="16" x2="16" y1="2" y2="6"></line><line x1="8" x2="8" y1="2" y2="6"></line><line x1="3" x2="21" y1="10" y2="10"></line></svg>Available on weekdays</span>
 <p class="pricing-item__desc">Not sure which service is right for you? Book a 15-minute consultation ($35) and let our experienced stylists assess your hair, discuss your goals and recommend the perfect treatment or style tailored just for you.</p>
 <a class="pricing-item__book" href="https://www.phorest.com/salon/hairavenue/book/service-groups/nDM-vbXAZ4f_tM8lOQaFV_2roBoXxupMvYk2LVDPdAg" rel="noopener" target="_blank">Book Now</a>
+<a class="menu-wl" href="/waiting-list/">Can&#8217;t find a time? Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a>
 </div>
 </details>
 </div>
@@ -4651,7 +4698,6 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <p class="length-strip__line length-strip__line--note">For an exact price, ask your stylist when you&#8217;re in the chair.</p>
 <p class="length-strip__line length-strip__line--muted">Only premium, professional salon-grade products ever touch your hair &#8212; so it looks beautiful and stays healthy. <a href="#products">See our products<span class="chev" aria-hidden="true">&rsaquo;</span></a></p>
 </div>
-<div class="wlbar" id="waitingListLink"><div><span class="wlbar__eyebrow">Can&#8217;t find a time that suits?</span><span class="wlbar__title">Join the waiting list</span></div><a class="wlbar__btn" href="/waiting-list/">Join the list</a></div>
 </div>
 </section>
 
@@ -4970,6 +5016,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
   place(pos);
 })();
 </script>
+<p class="team-hire" id="teamHire">Like the sound of our team? <b>We&#8217;re hiring</b> a Senior Hairdresser and apprentices, all years. <a href="/work-with-us/">See the roles<span class="chev" aria-hidden="true"> &rsaquo;</span></a></p>
 </div>
 </section>
 
@@ -5340,6 +5387,13 @@ window.addEventListener('load', function() {
             <span class="faq-item__icon">+</span>
 </summary>
 <div class="faq-item__a"><div class="faq-item__a-inner">You can book online 24/7 through our Phorest booking system — just click any "Book Now" button on our website. You can also call us directly at 0449 801 937, or simply walk in! Online booking lets you choose your preferred stylist, service, date, and time.</div></div>
+</details>
+<details class="faq-item" id="faqWl">
+<summary class="faq-item__q">
+            What if I can&#8217;t find a time that suits?
+            <span class="faq-item__icon">+</span>
+</summary>
+<div class="faq-item__a"><div class="faq-item__a-inner">Join our waiting list. Tell us what you&#8217;d like done and when you&#8217;re free, and we&#8217;ll contact you if a time opens up. Joining the list doesn&#8217;t hold a booking, so it&#8217;s worth checking online booking too. <a href="/waiting-list/">Join the waiting list</a></div></div>
 </details>
 <details class="faq-item">
 <summary class="faq-item__q">
@@ -6226,7 +6280,7 @@ window.addEventListener('load', function() {
   tr.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd(); })();
 </script>
 <script>/* counts clicks on the hiring banner and the Join Our Team button in Google Analytics */
-document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("#hireBanner a, #careers .careers__cta-primary"); if (a && typeof gtag === "function") gtag("event", "job_banner_click", { link: a.closest("#careers") ? "join-our-team" : "banner" }); });</script>
+document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("#hireBanner a, #teamHire a, #careers .careers__cta-primary"); if (a && typeof gtag === "function") gtag("event", "job_banner_click", { link: a.closest("#careers") ? "join-our-team" : a.closest("#teamHire") ? "team-line" : "banner" }); });</script>
 </body>
 
 </html>
