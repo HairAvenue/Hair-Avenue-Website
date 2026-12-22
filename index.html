@@ -3955,8 +3955,11 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
   if ((mo && mo[1] === 'done') || (!mo && n >= new Date(2026, 11, 22).getTime())) d.classList.add('xmas-done');
   if (x) d.classList.add('xmas'); if (h) d.classList.add('hols'); if (g) d.classList.add('merry'); })();</script>
 <style>/* Quiet hiring and waiting list links (22 Dec 2026): the hiring banner is off and the waiting list card is gone. */
-/* "Work with us" shows in the menu bar at every desktop width: with "Rewards" out of the bar (owner, 22 Dec 2026) there is room for it. */
-@media (min-width: 769px) and (max-width: 1099px) { .nav__li-jobs { display: list-item; } }
+/* Menu bar spacing (22 Dec 2026). From 769 to 1099px the bar is tight, so the links share its free room evenly: the space beside the logo
+   and the search button is always a little wider than the space between the links, at any width and with any device font.
+   "Work with us" shows from 900px wide (narrower, it crowded the logo): below that it is in the phone menu, the line under the team and the footer. */
+@media (min-width: 769px) and (max-width: 1099px) { .nav__links { flex: 1 1 auto; justify-content: space-evenly; gap: 10px; margin: 0 16px; } }
+@media (min-width: 900px) and (max-width: 1099px) { .nav__li-jobs { display: list-item; } }
 .team-hire{max-width:640px;margin:34px auto 0;padding:20px 16px 0;border-top:1px solid rgba(232,212,154,.3);text-align:center;font-size:.98rem;line-height:1.6;color:rgba(255,255,255,.9);text-shadow:0 1px 6px rgba(0,0,0,.35)}
 .team-hire b{color:#fff;font-weight:700}
 .team-hire a{color:#E8D49A;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(232,212,154,.6);white-space:nowrap}
