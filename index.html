@@ -3955,9 +3955,8 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
   if ((mo && mo[1] === 'done') || (!mo && n >= new Date(2026, 11, 22).getTime())) d.classList.add('xmas-done');
   if (x) d.classList.add('xmas'); if (h) d.classList.add('hols'); if (g) d.classList.add('merry'); })();</script>
 <style>/* Quiet hiring and waiting list links (22 Dec 2026): the hiring banner is off and the waiting list card is gone. */
-/* "Work with us" shows in the menu bar from 900px wide; from 900 to 1099 the links sit a little closer to make room.
-   Narrower than that (a tablet held upright) there is no room in the bar: the footer link and the Join Our Team section cover it. */
-@media (min-width: 900px) and (max-width: 1099px) { .nav__li-jobs { display: list-item; } .nav__links { gap: clamp(12px, calc(12px + (100vw - 900px) * 0.1), 32px); } .nav__link { font-size: 0.78rem; } }
+/* "Work with us" shows in the menu bar at every desktop width: with "Rewards" out of the bar (owner, 22 Dec 2026) there is room for it. */
+@media (min-width: 769px) and (max-width: 1099px) { .nav__li-jobs { display: list-item; } }
 .team-hire{max-width:640px;margin:34px auto 0;padding:20px 16px 0;border-top:1px solid rgba(232,212,154,.3);text-align:center;font-size:.98rem;line-height:1.6;color:rgba(255,255,255,.9);text-shadow:0 1px 6px rgba(0,0,0,.35)}
 .team-hire b{color:#fff;font-weight:700}
 .team-hire a{color:#E8D49A;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(232,212,154,.6);white-space:nowrap}
@@ -3966,6 +3965,10 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 .menu-wl:hover{color:#142a18;text-decoration-color:#2E5339}
 @media(max-width:600px){.menu-wl{display:block;margin:12px 0 0}.menu-wl + p{margin-top:14px}}
 .faq-item__a-inner a{color:#2E7D42;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+/* the waiting list line at the foot of the services card (the -10px cancels the list's bottom padding, so the band reaches the card's edge) */
+.menu-wlline{margin:0 0 -10px;padding:15px 20px 17px;border-top:1px solid rgba(201,169,110,.5);background:#fbf9f3;text-align:center;font-size:.9rem;line-height:1.5;color:#5f5f63}
+.menu-wlline a{color:#2E5339;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(46,83,57,.4);white-space:nowrap}
+.menu-wlline a:hover{color:#142a18;text-decoration-color:#2E5339}
 </style>
 </head>
 
@@ -3977,7 +3980,6 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <ul class="nav__links" id="navLinks">
 <li><a class="nav__link" href="#products">Our Products</a></li>
 <li><a class="nav__link" href="#services">Services &amp; Pricing</a></li>
-<li><a class="nav__link" href="#loyalty">Rewards</a></li>
 <li><a class="nav__link" href="#team">Our Team</a></li>
 <li class="nav__li-work"><a class="nav__link" href="/our-work/">Our Work</a></li>
 <li><a class="nav__link" href="/reviews/">Reviews</a></li>
@@ -4691,6 +4693,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 </div>
 </details>
 </div>
+<p class="menu-wlline" id="menuWl">Can&#8217;t find a time that suits? <a href="/waiting-list/">Join the waiting list<span class="chev" aria-hidden="true"> &rsaquo;</span></a></p>
 </div>
 </div>
 <div class="length-strip" id="length-guide">
