@@ -3915,6 +3915,16 @@
       .rv-ed--q, a.rv-ed--more { flex-basis: 100%; }
     }
     /* home-review-categories:css:end */
+
+    /* ===== "We're hiring" banner (19 Dec 2026) =====
+       To switch it off: search this file for data-hiring="on" and change on to off. */
+    .hire { position: relative; z-index: 3; grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 18px; padding: 9px 20px; background: linear-gradient(90deg, #C9A96E 0%, #E8D49A 50%, #C9A96E 100%); color: #1d1d1f; font-size: 0.86rem; line-height: 1.4; text-align: center; }
+    .hire[data-hiring="off"] { display: none; }
+    .hire__btn { display: inline-block; white-space: nowrap; background: #142a18; color: #E8D49A; font-weight: 600; font-size: 0.8rem; letter-spacing: 0.02em; border-radius: 980px; padding: 6px 18px; transition: background 0.2s ease; }
+    .hire__btn:hover { background: #2E7D42; color: #ffffff; }
+    @media (max-width: 768px) { .hire { padding: 10px 16px; font-size: 0.82rem; gap: 8px 14px; } }
+    /* the menu link needs room: on narrower desktops it stays in the banner and the footer only */
+    @media (min-width: 769px) and (max-width: 1099px) { .nav__li-jobs { display: none; } }
 </style>
   <noscript>
     <style>
@@ -3944,6 +3954,14 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
   if ((mo && mo[1] === 'one') || (!mo && n >= new Date(2026, 11, 15).getTime() && n < new Date(2026, 11, 22).getTime())) d.classList.add('xmas-one');
   if ((mo && mo[1] === 'done') || (!mo && n >= new Date(2026, 11, 22).getTime())) d.classList.add('xmas-done');
   if (x) d.classList.add('xmas'); if (h) d.classList.add('hols'); if (g) d.classList.add('merry'); })();</script>
+<style>/* Waiting list card at the bottom of the services section (22 Dec 2026) */
+.wlbar{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:620px;margin:30px auto 0;padding:14px 16px 14px 26px;text-align:left;background:rgba(253,252,249,.97);border:1px solid rgba(201,169,110,.55);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.wlbar__eyebrow{display:block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9a7b3c}
+.wlbar__title{display:block;margin-top:3px;font-weight:700;font-size:1.08rem;line-height:1.25;color:#1d1d1f}
+.wlbar__btn{flex:0 0 auto;background:#2E7D42;color:#fff;border:1.5px solid #C9A96E;border-radius:980px;padding:11px 22px;font-size:.9rem;font-weight:600;white-space:nowrap;transition:background .25s}
+.wlbar__btn:hover{background:#388E4C;color:#fff}
+@media(max-width:600px){.wlbar{padding:14px 14px 14px 20px}.wlbar__btn{padding:10px 16px}}
+</style>
 </head>
 
 <body>
@@ -3958,6 +3976,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <li><a class="nav__link" href="#team">Our Team</a></li>
 <li class="nav__li-work"><a class="nav__link" href="/our-work/">Our Work</a></li>
 <li><a class="nav__link" href="/reviews/">Reviews</a></li>
+<li class="nav__li-jobs"><a class="nav__link" href="/work-with-us/">Work with us</a></li>
 <li><a class="nav__book" href="#services">Book Now</a></li>
 </ul>
 <button class="nav__search" id="navSearchBtn" aria-label="Search, or ask me anything"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.4" y2="16.4"></line></svg><span class="nav__ask-txt">Ask us</span></button>
@@ -4017,6 +4036,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 </div>
 </div>
 </header>
+<div class="hire hire--below" id="hireBanner" data-hiring="on" role="note" aria-label="We&#8217;re hiring"><span class="hire__txt"><b>We&#8217;re hiring:</b> Senior Hairdresser and apprentices. Among the best pay in Canberra.</span><a class="hire__btn" href="/work-with-us/">See the roles</a></div>
 <section class="work-band" id="work" aria-labelledby="work-title">
 <div class="container">
 <div class="work-band__head reveal">
@@ -4631,6 +4651,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <p class="length-strip__line length-strip__line--note">For an exact price, ask your stylist when you&#8217;re in the chair.</p>
 <p class="length-strip__line length-strip__line--muted">Only premium, professional salon-grade products ever touch your hair &#8212; so it looks beautiful and stays healthy. <a href="#products">See our products<span class="chev" aria-hidden="true">&rsaquo;</span></a></p>
 </div>
+<div class="wlbar" id="waitingListLink"><div><span class="wlbar__eyebrow">Can&#8217;t find a time that suits?</span><span class="wlbar__title">Join the waiting list</span></div><a class="wlbar__btn" href="/waiting-list/">Join the list</a></div>
 </div>
 </section>
 
@@ -5387,8 +5408,8 @@ window.addEventListener('load', function() {
 <li>Prime Braddon location with great foot traffic</li>
 </ul>
 <div class="careers__contact">
-<a class="btn careers__cta-primary" href="mailto:hairavenueatbraddon@gmail.com">Email Your Resume</a>
-<a class="btn careers__cta-secondary" href="tel:0449801937">0449 801 937</a>
+<a class="btn careers__cta-primary" href="/work-with-us/">See the roles</a>
+<a class="btn careers__cta-secondary" href="tel:0401864086">0401 864 086</a>
 </div>
 </div>
 <div class="careers__roles">
@@ -5433,7 +5454,7 @@ window.addEventListener('load', function() {
 <li><a class="footer__link" href="#team">Our Team</a></li>
 <li><a class="footer__link" href="/our-work/">Our Work</a></li>
 <li><a class="footer__link" href="/reviews/">Reviews</a></li>
-<li><a class="footer__link" href="#careers">Careers</a></li>
+<li><a class="footer__link" href="/work-with-us/">Work with us</a></li>
 <li><a class="footer__link" href="#faq">FAQ</a></li>
 <li><a class="footer__link" href="/guides/">Hair Guides</a></li>
 <li><a class="footer__link" href="/terms-and-conditions/" rel="noopener" target="_blank">Terms &amp; Conditions</a></li>
@@ -6204,6 +6225,8 @@ window.addEventListener('load', function() {
   n.addEventListener('click', function(){ tr.scrollBy({ left: step(), behavior: 'smooth' }); });
   tr.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd(); })();
 </script>
+<script>/* counts clicks on the hiring banner and the Join Our Team button in Google Analytics */
+document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("#hireBanner a, #careers .careers__cta-primary"); if (a && typeof gtag === "function") gtag("event", "job_banner_click", { link: a.closest("#careers") ? "join-our-team" : "banner" }); });</script>
 </body>
 
 </html>

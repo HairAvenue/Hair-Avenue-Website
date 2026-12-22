@@ -1,5 +1,11 @@
 /terms-and-conditions    /hair-avenue-policy.html    200
 /terms-and-conditions/   /hair-avenue-policy.html    200
 
+# Short addresses for the Work with us page
+/careers     /work-with-us/    301
+/careers/    /work-with-us/    301
+/jobs        /work-with-us/    301
+/jobs/       /work-with-us/    301
+
 # The assistant's code lives in /netlify/edge-functions/ and runs on Netlify's servers; never show it as a page
 /netlify/*    /404.html    404!
