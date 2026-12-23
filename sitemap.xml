@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://hairavenue.com.au/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -30,16 +30,10 @@
     <image:image>
       <image:loc>https://hairavenue.com.au/images/work-thumbs/14-caramel-honey-curls.webp</image:loc>
     </image:image>
-    <image:image>
-      <image:loc>https://hairavenue.com.au/images/work-thumbs/04-golden-balayage-curls.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://hairavenue.com.au/images/work-thumbs/34-espresso-glossy-curls.webp</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://hairavenue.com.au/hair-colour-canberra/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -49,7 +43,7 @@
       <image:loc>https://hairavenue.com.au/images/work-thumbs/39-vivid-red-curls.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://hairavenue.com.au/images/work-thumbs/34-espresso-glossy-curls.webp</image:loc>
+      <image:loc>https://hairavenue.com.au/images/work-thumbs/33-blunt-brunette-lob.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://hairavenue.com.au/images/work-thumbs/38-rose-copper-waves.webp</image:loc>
@@ -69,14 +63,14 @@
   </url>
   <url>
     <loc>https://hairavenue.com.au/balayage-canberra/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://hairavenue.com.au/images/work-thumbs/04-golden-balayage-curls.webp</image:loc>
+      <image:loc>https://hairavenue.com.au/images/work-thumbs/13-golden-blonde-fringe.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://hairavenue.com.au/images/work-thumbs/05-rooted-blonde-curls.webp</image:loc>
+      <image:loc>https://hairavenue.com.au/images/work-thumbs/06-ash-blonde-waves.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://hairavenue.com.au/images/work-thumbs/14-caramel-honey-curls.webp</image:loc>
@@ -88,7 +82,7 @@
       <image:loc>https://hairavenue.com.au/images/work-thumbs/21-bronde-waves.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://hairavenue.com.au/images/work-thumbs/31-brunette-ash-waves.webp</image:loc>
+      <image:loc>https://hairavenue.com.au/images/work-thumbs/36-brunette-caramel-ribbons.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://hairavenue.com.au/images/work-thumbs/11-mushroom-blonde-curls.webp</image:loc>
@@ -99,7 +93,7 @@
   </url>
   <url>
     <loc>https://hairavenue.com.au/blonde-specialist-canberra/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -118,10 +112,10 @@
       <image:loc>https://hairavenue.com.au/images/work-thumbs/18-long-golden-highlights.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://hairavenue.com.au/images/work-thumbs/16-bright-blonde-shadow-root.webp</image:loc>
+      <image:loc>https://hairavenue.com.au/images/work-thumbs/10-long-ash-blonde.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://hairavenue.com.au/images/work-thumbs/12-beige-blonde-bouncy-ends.webp</image:loc>
+      <image:loc>https://hairavenue.com.au/images/work-thumbs/03-honey-blonde-curls.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://hairavenue.com.au/images/work-thumbs/08-blonde-blunt-lob.webp</image:loc>
@@ -129,7 +123,7 @@
   </url>
   <url>
     <loc>https://hairavenue.com.au/foils-canberra/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -145,7 +139,7 @@
       <image:loc>https://hairavenue.com.au/images/work-thumbs/15-sleek-blonde-highlights.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://hairavenue.com.au/images/work-thumbs/17-golden-highlights-straight.webp</image:loc>
+      <image:loc>https://hairavenue.com.au/images/work-thumbs/19-bronde-flicked-ends.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://hairavenue.com.au/images/work-thumbs/30-sleek-ash-highlights.webp</image:loc>
@@ -237,7 +231,7 @@
   </url>
   <url>
     <loc>https://hairavenue.com.au/guides/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -297,7 +291,7 @@
   </url>
   <url>
     <loc>https://hairavenue.com.au/our-work/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -323,12 +317,6 @@
     </image:image>
     <image:image>
       <image:loc>https://hairavenue.com.au/images/work/14-caramel-honey-curls.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://hairavenue.com.au/images/work/04-golden-balayage-curls.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://hairavenue.com.au/images/work/34-espresso-glossy-curls.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://hairavenue.com.au/images/work/38-rose-copper-waves.webp</image:loc>
@@ -358,16 +346,7 @@
       <image:loc>https://hairavenue.com.au/images/work/18-long-golden-highlights.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://hairavenue.com.au/images/work/31-brunette-ash-waves.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://hairavenue.com.au/images/work/37-copper-bob.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://hairavenue.com.au/images/work/12-beige-blonde-bouncy-ends.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://hairavenue.com.au/images/work/35-brunette-copper-curls.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://hairavenue.com.au/images/work/22-blonde-balayage-glossy-curls.webp</image:loc>
@@ -397,22 +376,10 @@
       <image:loc>https://hairavenue.com.au/images/work/48-silver-low-chignon.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://hairavenue.com.au/images/work/16-bright-blonde-shadow-root.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://hairavenue.com.au/images/work/29-glossy-bronde-waves.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://hairavenue.com.au/images/work/21-bronde-waves.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://hairavenue.com.au/images/work/32-straight-brunette-highlights.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://hairavenue.com.au/images/work/41-golden-copper-lob.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://hairavenue.com.au/images/work/05-rooted-blonde-curls.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://hairavenue.com.au/images/work/08-blonde-blunt-lob.webp</image:loc>
@@ -433,9 +400,6 @@
       <image:loc>https://hairavenue.com.au/images/work/50-brunette-curly-updo.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://hairavenue.com.au/images/work/20-long-golden-bronde.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://hairavenue.com.au/images/work/46-blonde-pink-purple-ends.webp</image:loc>
     </image:image>
     <image:image>
@@ -449,9 +413,6 @@
     </image:image>
     <image:image>
       <image:loc>https://hairavenue.com.au/images/work/47-short-defined-curls.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://hairavenue.com.au/images/work/17-golden-highlights-straight.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -540,7 +501,7 @@
   </url>
   <url>
     <loc>https://hairavenue.com.au/guides/balayage-vs-foils/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -564,7 +525,7 @@
   </url>
   <url>
     <loc>https://hairavenue.com.au/work-with-us/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
